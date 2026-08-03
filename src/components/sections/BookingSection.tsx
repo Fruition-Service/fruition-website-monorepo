@@ -223,6 +223,25 @@ function CalendlyEmbed({ calendlyUrl }: { calendlyUrl?: string }) {
     ? calendlyUrl
     : CALENDLY_ACCOUNT
 
+  // Listen for Calendly booking completion — fire the OpenAI Ads conversion
+  // event so every consultation booked through the inline widget is attributed.
+  useEffect(() => {
+    const onMessage = (e: MessageEvent) => {
+      if (
+        e.data &&
+        e.data.event === "calendly.event_scheduled" &&
+        typeof window !== "undefined" &&
+        typeof (window as any).oaiq === "function"
+      ) {
+        ;(window as any).oaiq("measure", "appointment_scheduled", {
+          type: "customer_action",
+        })
+      }
+    }
+    window.addEventListener("message", onMessage)
+    return () => window.removeEventListener("message", onMessage)
+  }, [src])
+
   useEffect(() => {
     const embedUrl = `${src}${src.includes("?") ? "&" : "?"}hide_gdpr_banner=1&embed_type=Inline`
     const init = () => {
