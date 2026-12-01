@@ -17,6 +17,10 @@ const auditRedirects: Redirect[] = [
   { source: "/integrations/aircall", destination: "/partnerships/aircall-partner", permanent: true },
   { source: "/monday-consulting-solutions/aircall", destination: "/partnerships/aircall-partner", permanent: true },
   { source: "/integrations/make", destination: "/partnerships/make-partners", permanent: true },
+  // Wix "copy-of" duplicates still visited (PostHog, Nov 2026): the Make one answered 200 with an
+  // empty partnerships shell, the About one 404'd.
+  { source: "/partnerships/copy-of-certified-make-partner", destination: "/partnerships/make-partners", permanent: true },
+  { source: "/copy-of-about", destination: "/about-us", permanent: true },
   // Accidental duplicate blog post.
   { source: "/post/monday-com-vs-clickup-1", destination: "/post/monday-com-vs-clickup", permanent: true },
   // n8n service page folded into the certified-partner page (Aircall pattern).
