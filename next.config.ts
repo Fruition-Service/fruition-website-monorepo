@@ -97,12 +97,12 @@ const auditRedirects: Redirect[] = [
   { source: "/post/monday-crm-sales-teams-implementing-strategies", destination: "/post/monday-crm-for-sales-teams-implementing-strategies", permanent: true },
   { source: "/post/monday-crm-consultants", destination: "/post/monday-crm-for-sales-teams-implementing-strategies", permanent: true },
   { source: "/post/monday-crm-implementation", destination: "/monday-implementation-consultants", permanent: true },
-  { source: "/post/monday-crm-consultant", destination: "/post/how-to-find-the-right-monday-crm-consultant", permanent: true },
-  { source: "/post/monday-consultants", destination: "/post/how-to-find-the-right-monday-crm-consultant", permanent: true },
-  { source: "/post/monday-com-partner-fruition-services", destination: "/post/how-to-find-the-right-monday-crm-consultant", permanent: true },
-  { source: "/post/monday-com-implementation-certified-experts", destination: "/post/how-to-find-the-right-monday-crm-consultant", permanent: true },
-  { source: "/post/how-can-you-find-a-reliable-monday-com-certified-partner-for-your-business", destination: "/post/how-to-find-the-right-monday-crm-consultant", permanent: true },
-  { source: "/post/hire-mondaycom-partner-questions", destination: "/post/how-to-find-the-right-monday-crm-consultant", permanent: true },
+  { source: "/post/monday-crm-consultant", destination: "/post/finding-monday-com-certified-partner", permanent: true },
+  { source: "/post/monday-consultants", destination: "/post/finding-monday-com-certified-partner", permanent: true },
+  { source: "/post/monday-com-partner-fruition-services", destination: "/post/finding-monday-com-certified-partner", permanent: true },
+  { source: "/post/monday-com-implementation-certified-experts", destination: "/post/finding-monday-com-certified-partner", permanent: true },
+  { source: "/post/how-can-you-find-a-reliable-monday-com-certified-partner-for-your-business", destination: "/post/finding-monday-com-certified-partner", permanent: true },
+  { source: "/post/hire-mondaycom-partner-questions", destination: "/post/finding-monday-com-certified-partner", permanent: true },
   { source: "/post/monday-com-implementation", destination: "/post/mondaycom-consulting-packages-vs-diy", permanent: true },
   { source: "/post/hire-monday-com-experts", destination: "/post/mondaycom-consulting-packages-vs-diy", permanent: true },
   { source: "/post/monday-com-consultants-help", destination: "/monday-crm-consulting", permanent: true },
@@ -305,6 +305,22 @@ const auditRedirects: Redirect[] = [
   // literal; the second entry covers the percent-encoded colon.
   { source: "/monday-partner-ukhttps\\::rest(.*)", destination: "/monday-partner-uk", permanent: true },
   { source: "/monday-partner-ukhttps%3A:rest(.*)", destination: "/monday-partner-uk", permanent: true },
+
+  // monday 2912577113 (Vadim, 18 Nov 2026): eight old posts folded into
+  // stronger pages, as literal 301s. Each source's Sanity blogPost is
+  // unpublished; a JSON backup is at
+  // scripts/data/blog-archive/vadim-2026-11-18-removed-posts.json.
+  { source: "/post/how-to-find-the-right-monday-crm-consultant", destination: "/post/finding-monday-com-certified-partner", statusCode: 301 },
+  { source: "/post/diy-vs-expert-when-you-need-to-hire-consultants", destination: "/post/mondaycom-consulting-packages-vs-diy", statusCode: 301 },
+  { source: "/post/diy-monday-crm-setups-fail", destination: "/post/mondaycom-consulting-packages-vs-diy", statusCode: 301 },
+  { source: "/post/mondaycom-implementation-process-fruition-steps", destination: "/monday-partner-australia", statusCode: 301 },
+  { source: "/post/fruition-monday-silver-partner", destination: "/certifications-and-awards", statusCode: 301 },
+  { source: "/post/fruition-monday-gold-partnership", destination: "/certifications-and-awards", statusCode: 301 },
+  { source: "/post/monday-partners-us-fruition", destination: "/monday-partner-us", statusCode: 301 },
+  { source: "/post/fruition-goes-global-uk", destination: "/monday-partner-uk", statusCode: 301 },
+  // A Wix slug (src/redirects.ts) that pointed at the silver-partner post,
+  // sent straight to the final page so it is one hop, not two.
+  { source: "/post/fruition-services-becomes-an-official-monday-silver-partner", destination: "/certifications-and-awards", statusCode: 301 },
 ];
 
 const nextConfig: NextConfig = {
