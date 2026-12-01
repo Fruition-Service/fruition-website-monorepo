@@ -81,4 +81,12 @@ export const REDIRECTED_POST_SLUGS: ReadonlySet<string> = new Set([
   "monday-dev-vs-jira-review-comparison",
   "remote-team-collaboration-with-monday-com-tools-and-strategies",
   "setting-your-business-up-for-success-role-of-an-expert-monday-com-consultant",
+  "how-to-find-the-right-monday-crm-consultant",
+  "diy-vs-expert-when-you-need-to-hire-consultants",
+  "diy-monday-crm-setups-fail",
+  "mondaycom-implementation-process-fruition-steps",
+  "fruition-monday-silver-partner",
+  "fruition-monday-gold-partnership",
+  "monday-partners-us-fruition",
+  "fruition-goes-global-uk",
 ])
