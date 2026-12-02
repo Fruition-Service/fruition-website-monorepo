@@ -270,7 +270,18 @@ export const vcProducts = defineType({
   name: 'vcProducts',
   title: 'Product screenshots',
   type: 'object',
-  fields: [...sectionBase, head(), defineField({ name: 'items', title: 'Screens', type: 'array', of: [defineArrayMember({ type: 'vcItem' })] })],
+  fields: [
+    ...sectionBase,
+    head(),
+    defineField({
+      name: 'layout',
+      title: 'Layout',
+      type: 'string',
+      description: 'Empty: two large screenshots per row (uses each card\'s Image). "grid3": three small cards per row with the product logo top left (uses each card\'s Logo).',
+      options: { list: [{ title: 'Two screenshots per row', value: '' }, { title: 'Three logo cards per row', value: 'grid3' }] },
+    }),
+    defineField({ name: 'items', title: 'Screens', type: 'array', of: [defineArrayMember({ type: 'vcItem' })] }),
+  ],
   preview: preview('Product screenshots'),
 })
 

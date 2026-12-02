@@ -68,7 +68,11 @@ export interface VcSolutionFinderData extends Base {
 }
 export interface VcAuditData extends Base { _type: "vcAudit"; heading?: string; text?: string; cta?: VcCtaData }
 export interface VcCardsData extends Base { _type: "vcCards"; head?: VcHeadData; layout?: string; imageFrame?: string; listClass?: string; titleClass?: string; tagClass?: string; sectionClass?: string; items?: VcItemData[] }
-export interface VcProductsData extends Base { _type: "vcProducts"; head?: VcHeadData; items?: VcItemData[] }
+export interface VcProductsData extends Base {
+  _type: "vcProducts"; head?: VcHeadData; items?: VcItemData[]
+  /** Empty: two big screenshots per row (prod2). "grid3": three small cards per row, each with a product logo top left. */
+  layout?: string
+}
 export interface VcUseCasesData extends Base { _type: "vcUseCases"; head?: VcHeadData; source?: string; linkLabel?: string; moreLabel?: string }
 export interface VcProofData extends Base {
   _type: "vcProof"; layout?: string; filters?: { _key?: string; label?: string; key?: string }[]; badge?: string; heading?: string; lead?: string; ctas?: VcCtaData[]; quotes?: VcQuoteData[]
