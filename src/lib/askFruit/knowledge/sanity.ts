@@ -70,7 +70,7 @@ function urlFor(doc: SanityDoc): string | null {
     case "mondayTrainingPage":
       return "/training"
     case "mondayImplementationConsultantsPage":
-      return "/monday-implementation-consultants"
+      return "/monday-partner-australia"
     case "makePartnersPage":
       return "/partnerships/make-partners"
     case "caseStudy":

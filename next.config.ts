@@ -3,6 +3,7 @@ import type { Redirect } from "next/dist/lib/load-custom-routes";
 import { wixRedirects } from "./src/redirects";
 import { tagPostRedirects } from "./src/tagRedirects";
 import { retiredUseCaseRedirects } from "./src/features/ai-use-cases/retired";
+import { RETIRED_MONDAY_DESTINATION, RETIRED_MONDAY_PATHS } from "./src/lib/retiredLinks";
 
 // Redirects added after the Wix migration (e.g. from SEO/technical audits).
 // src/redirects.ts is auto-generated from the migration import — add new
@@ -53,6 +54,11 @@ const auditRedirects: Redirect[] = [
   // The old Atlassian partner page is retired into the hub too: its copy is the #partner section
   // (RETIRED_PARTNERSHIP_SLUGS, Edward 13 Nov 2026).
   { source: "/partnerships/certified-atlassian-partner", destination: "/atlassian-consulting#partner", statusCode: 301 },
+  // monday item 2918501227 (Dec 2026): the monday.com implementation consultants page and the monday.com
+  // partner page are consolidated into /monday-partner-australia, whose sections now carry their content
+  // (scripts/vc/monday-consolidation-2026-12.ts). Retired in src/lib/retiredLinks.ts.
+  { source: "/monday-implementation-consultants", destination: "/monday-partner-australia", statusCode: 301 },
+  { source: "/partnerships/monday-consulting-partner", destination: "/monday-partner-australia", statusCode: 301 },
   // The 12 /ai-use-cases/<industry> pages are retired: each industry's use cases
   // now sit in the #ai-use-cases section of its landing page; cross-industry
   // goes to the hub (13 Nov 2026, Edward). Mapping in src/features/ai-use-cases.
@@ -80,7 +86,7 @@ const auditRedirects: Redirect[] = [
   // Titled "monday.com Consultants" on the old site. It has no route file here,
   // so /partnerships/[slug] was serving it as a 200 with an empty shell — a
   // soft 404 that a status-code sweep cannot see (see /page-authoring).
-  { source: "/partnerships/consultants", destination: "/monday-implementation-consultants", permanent: true },
+  { source: "/partnerships/consultants", destination: "/monday-partner-australia", permanent: true },
   // The Wix site published per-type sitemaps. scripts/import-blog.ts and
   // scripts/MIGRATION-REPORT.md reference these two; both now 404, so send
   // crawlers and old Search Console entries to the single sitemap.
@@ -100,7 +106,7 @@ const auditRedirects: Redirect[] = [
   { source: "/post/monday-crm-implementation-consultant", destination: "/post/monday-crm-for-sales-teams-implementing-strategies", permanent: true },
   { source: "/post/monday-crm-sales-teams-implementing-strategies", destination: "/post/monday-crm-for-sales-teams-implementing-strategies", permanent: true },
   { source: "/post/monday-crm-consultants", destination: "/post/monday-crm-for-sales-teams-implementing-strategies", permanent: true },
-  { source: "/post/monday-crm-implementation", destination: "/monday-implementation-consultants", permanent: true },
+  { source: "/post/monday-crm-implementation", destination: "/monday-partner-australia", permanent: true },
   { source: "/post/monday-crm-consultant", destination: "/post/finding-monday-com-certified-partner", permanent: true },
   { source: "/post/monday-consultants", destination: "/post/finding-monday-com-certified-partner", permanent: true },
   { source: "/post/monday-com-partner-fruition-services", destination: "/post/finding-monday-com-certified-partner", permanent: true },
@@ -133,7 +139,7 @@ const auditRedirects: Redirect[] = [
   { source: "/agenda", destination: "/", permanent: true },
   { source: "/thank-you-page-1", destination: "/", permanent: true },
   // Broken trailing-dot variant seen in analytics.
-  { source: "/monday-implementation-consultants.", destination: "/monday-implementation-consultants", permanent: true },
+  { source: "/monday-implementation-consultants.", destination: "/monday-partner-australia", permanent: true },
   {
     source: "/_files/ugd/a280a5_11fba06999d94082af98412eb473461c.pdf",
     destination: "/legal/deprecated/uk",
@@ -207,7 +213,7 @@ const auditRedirects: Redirect[] = [
   // 5: monday Service explainer → the monday Service solution page.
   { source: "/post/monday-service-everything-you-need-to-know-2024", destination: "/monday-consulting-solutions/monday-service", statusCode: 301 },
   // 6: deleted; → the monday consulting partner page.
-  { source: "/post/monday-partner", destination: "/partnerships/monday-consulting-partner", statusCode: 301 },
+  { source: "/post/monday-partner", destination: "/monday-partner-australia", statusCode: 301 },
   // 7: marketing post → the monday-for-marketing solution page.
   { source: "/post/monday-com-for-marketing", destination: "/monday-for-marketing", statusCode: 301 },
   // 8-12: the construction cluster → the monday-for-construction page.
@@ -241,7 +247,7 @@ const auditRedirects: Redirect[] = [
   // that now carries the topic.
 
   // The Platinum-partner announcement post; the partnership page covers it.
-  { source: "/post/mondaycom-platinum-partner-fruition", destination: "/partnerships/monday-consulting-partner", statusCode: 301 },
+  { source: "/post/mondaycom-platinum-partner-fruition", destination: "/monday-partner-australia", statusCode: 301 },
 
   // monday 2894768426: the Quick Implementation Packages post was consolidated
   // into the implementation/pricing page, so its URL forwards there.
@@ -267,11 +273,12 @@ const auditRedirects: Redirect[] = [
   { source: "/consulting-blog/hashtags/:slug*", destination: "/consulting-blog", permanent: true },
   // Retired duplicate solution pages (October 2026 SEO review, Vadim)
   // The hub and its six suffix-numbered duplicates came from the early Wix import: thin
-  // copies that competed with the real service pages. The hub redirects to the
-  // implementation consultants page; each duplicate redirects to its clean sibling.
-  { source: "/monday-consulting-solutions", destination: "/monday-implementation-consultants", permanent: true },
-  { source: "/monday-consulting-solutions/monday-service-1", destination: "/monday-implementation-consultants", permanent: true },
-  { source: "/monday-consulting-solutions/monday-product-management-5", destination: "/monday-implementation-consultants", permanent: true },
+  // copies that competed with the real service pages. The hub redirects to
+  // /monday-partner-australia (it went to the implementation consultants page until that was
+  // consolidated in Dec 2026); each duplicate redirects to its clean sibling.
+  { source: "/monday-consulting-solutions", destination: "/monday-partner-australia", permanent: true },
+  { source: "/monday-consulting-solutions/monday-service-1", destination: "/monday-partner-australia", permanent: true },
+  { source: "/monday-consulting-solutions/monday-product-management-5", destination: "/monday-partner-australia", permanent: true },
   { source: "/monday-consulting-solutions/monday-for-hr-2", destination: "/monday-consulting-solutions/monday-for-hr", permanent: true },
   { source: "/monday-consulting-solutions/monday-project-management-0", destination: "/monday-consulting-solutions/monday-project-management", permanent: true },
   { source: "/monday-consulting-solutions/monday-for-finance-4", destination: "/industries/financial-services", permanent: true },
@@ -280,12 +287,12 @@ const auditRedirects: Redirect[] = [
 
   // November 2026 site cleanup: thin or duplicate pages removed, each sent to
   // the closest live page. Sanity documents are kept (ids in the PR body).
-  { source: "/monday-consulting-solutions/monday-for-cabinetry-renovation", destination: "/monday-implementation-consultants", permanent: true },
+  { source: "/monday-consulting-solutions/monday-for-cabinetry-renovation", destination: "/monday-partner-australia", permanent: true },
   { source: "/partnerships/certified-guidde-partner", destination: "/training", permanent: true },
   { source: "/partnerships/langgraph-partner", destination: "/ai-consulting/agent-development", permanent: true },
   { source: "/monday-consulting-solutions/monday-for-finance", destination: "/industries/financial-services", permanent: true },
   { source: "/monday-consulting-solutions/solar-crm-solution", destination: "/industries/solar-renewables", permanent: true },
-  { source: "/monday-consulting-solutions/monday-product-management", destination: "/monday-implementation-consultants", permanent: true },
+  { source: "/monday-consulting-solutions/monday-product-management", destination: "/monday-partner-australia", permanent: true },
   // Duplicate author pages.
   { source: "/author/ishani-chowdhury", destination: "/author/ishani-dhar-chowdhury", permanent: true },
   { source: "/author/ishani-dhar-chowdury", destination: "/author/ishani-dhar-chowdhury", permanent: true },
@@ -352,9 +359,14 @@ const nextConfig: NextConfig = {
       r.source.startsWith("/consulting-blog/tags/") ||
       r.source.startsWith("/consulting-blog/hashtags/");
 
+    // Generated Wix entries that pointed at a page retired since (RETIRED_MONDAY_PATHS) go straight to
+    // its replacement, one hop instead of two.
+    const retiredMonday = (r: Redirect): Redirect =>
+      RETIRED_MONDAY_PATHS.has(r.destination) ? { ...r, destination: RETIRED_MONDAY_DESTINATION } : r;
+
     const laterRedirects = [
       ...auditRedirects,
-      ...wixRedirects.filter((r) => !supersededTagRedirect(r)),
+      ...wixRedirects.filter((r) => !supersededTagRedirect(r)).map(retiredMonday),
     ];
 
     // Some posts a tag names were themselves consolidated into another page by

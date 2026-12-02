@@ -10,9 +10,10 @@
       "note": "Money page: monday CRM consulting"
     },
     {
-      "path": "/monday-implementation-consultants",
-      "keywords": ["monday.com implementation consultants", "monday.com implementation consultant", "monday implementation consultants", "monday.com implementation", "monday implementation"],
-      "note": "Money page: monday.com implementation"
+      "path": "/monday-partner-australia",
+      "keywords": ["monday.com implementation consultants", "monday.com implementation consultant", "monday implementation consultants", "monday.com certified partner", "certified monday.com partner", "monday.com implementation", "monday implementation", "monday.com partner"],
+      "aliases": ["/monday-implementation-consultants", "/partnerships/monday-consulting-partner"],
+      "note": "Money page: monday.com implementation and partner credentials (both old pages consolidated here, Dec 2026)"
     },
     {
       "path": "/monday-consulting-solutions/monday-project-management",
@@ -41,11 +42,6 @@
       "path": "/licence-procurement",
       "keywords": ["monday.com licences", "monday.com licenses", "monday.com licensing", "licence procurement"],
       "note": "Licence resale page"
-    },
-    {
-      "path": "/partnerships/monday-consulting-partner",
-      "keywords": ["monday.com certified partner", "certified monday.com partner", "monday.com partner"],
-      "note": "Partner credentials page"
     },
     {
       "path": "/customer-testimonials",

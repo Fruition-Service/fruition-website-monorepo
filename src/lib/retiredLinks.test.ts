@@ -4,6 +4,8 @@ import {
   RETIRED_SOLUTION_SLUGS,
   RETIRED_PARTNERSHIP_SLUGS,
   RETIRED_AUTHOR_SLUGS,
+  RETIRED_MONDAY_DESTINATION,
+  RETIRED_MONDAY_PATHS,
   dropRetiredHubNavLinks,
   retiredLinkHref,
   rewriteRetiredLinks,
@@ -12,7 +14,7 @@ import {
 describe("retiredLinkHref", () => {
   it("rewrites the relative hub URL", () => {
     expect(retiredLinkHref("/monday-consulting-solutions")).toBe(RETIRED_HUB_DESTINATION)
-    expect(RETIRED_HUB_DESTINATION).toBe("/monday-implementation-consultants")
+    expect(RETIRED_HUB_DESTINATION).toBe("/monday-partner-australia")
   })
 
   it("rewrites trailing slash, query and hash variants", () => {
@@ -85,11 +87,11 @@ describe("dropRetiredHubNavLinks", () => {
   it("drops a nav item stored with the hub href and keeps the canonical one", () => {
     const nav = [
       { label: "monday.com solutions", href: "/monday-consulting-solutions" },
-      { label: "monday.com solutions", href: "/monday-implementation-consultants" },
+      { label: "monday.com solutions", href: "/monday-partner-australia" },
       { label: "Contact", href: "/contact-us" },
     ]
     expect(dropRetiredHubNavLinks(nav)).toEqual([
-      { label: "monday.com solutions", href: "/monday-implementation-consultants" },
+      { label: "monday.com solutions", href: "/monday-partner-australia" },
       { label: "Contact", href: "/contact-us" },
     ])
     expect(nav).toHaveLength(3)
@@ -113,7 +115,7 @@ describe("dropRetiredHubNavLinks", () => {
             heading: "Work platforms",
             items: [
               { label: "monday.com solutions", href: "/monday-consulting-solutions", icon: "monday" },
-              { label: "Implementation consultants", href: "/monday-implementation-consultants" },
+              { label: "Australia", href: "/monday-partner-australia" },
             ],
           },
           { heading: "Legacy", items: [{ label: "Hub", href: "/monday-consulting-solutions/" }] },
@@ -132,7 +134,7 @@ describe("dropRetiredHubNavLinks", () => {
         sections: [
           {
             heading: "Work platforms",
-            items: [{ label: "Implementation consultants", href: "/monday-implementation-consultants" }],
+            items: [{ label: "Australia", href: "/monday-partner-australia" }],
           },
           { heading: "Legacy", items: [] },
         ],
@@ -185,12 +187,20 @@ describe("RETIRED_SOLUTION_SLUGS", () => {
 
 describe("RETIRED_PARTNERSHIP_SLUGS and RETIRED_AUTHOR_SLUGS", () => {
   it("cover only the cleaned-up pages", () => {
-    expect([...RETIRED_PARTNERSHIP_SLUGS].sort()).toEqual(["certified-atlassian-partner", "certified-guidde-partner", "certified-hubspot-partner", "langgraph-partner"])
+    expect([...RETIRED_PARTNERSHIP_SLUGS].sort()).toEqual(["certified-atlassian-partner", "certified-guidde-partner", "certified-hubspot-partner", "langgraph-partner", "monday-consulting-partner"])
     expect([...RETIRED_AUTHOR_SLUGS].sort()).toEqual([
       "fruition-services",
       "ishani-chowdhury",
       "ishani-dhar-chowdury",
     ])
     expect(RETIRED_AUTHOR_SLUGS.has("fruition-editorial")).toBe(false)
+  })
+})
+
+describe("RETIRED_MONDAY_PATHS (monday 2918501227)", () => {
+  it("lists the two pages consolidated into /monday-partner-australia", () => {
+    expect([...RETIRED_MONDAY_PATHS].sort()).toEqual(["/monday-implementation-consultants", "/partnerships/monday-consulting-partner"])
+    expect(RETIRED_MONDAY_DESTINATION).toBe("/monday-partner-australia")
+    expect(RETIRED_MONDAY_PATHS.has("/au/monday-implementation-consultants")).toBe(false)
   })
 })

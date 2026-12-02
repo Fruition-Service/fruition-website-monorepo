@@ -3,6 +3,7 @@ import {
   RETIRED_SOLUTION_SLUGS,
   RETIRED_PARTNERSHIP_SLUGS,
   RETIRED_AUTHOR_SLUGS,
+  RETIRED_MONDAY_PATHS,
 } from "@/lib/retiredLinks"
 import { REDIRECTED_POST_SLUGS } from "@/lib/redirectedPostSlugs"
 import {
@@ -74,7 +75,6 @@ const STATIC_PATHS: string[] = [
   "/monday-for-professional-services",
   "/monday-for-real-estate",
   "/monday-for-retail",
-  "/monday-implementation-consultants",
   "/monday-partner-australia",
   "/monday-partner-india",
   "/monday-partner-philippines",
@@ -96,7 +96,6 @@ const STATIC_PATHS: string[] = [
   "/partnerships/meta-muse-partner",
   "/partnerships/microsoft-azure-partner",
   "/partnerships/microsoft-copilot-partner",
-  "/partnerships/monday-consulting-partner",
   "/partnerships/n8n-integration-partner",
   "/partnerships/openai-chatgpt-partner",
   "/partnerships/openclaw-partner",
@@ -145,7 +144,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   }
 
-  for (const p of STATIC_PATHS) add(p)
+  // Consolidated pages (they 301) stay out even if someone adds them back to the list above.
+  for (const p of STATIC_PATHS) if (!RETIRED_MONDAY_PATHS.has(p)) add(p)
   // A post whose URL redirects is not a canonical page, so keep it out.
   for (const p of posts) if (p?.slug && !REDIRECTED_POST_SLUGS.has(p.slug)) add(`/post/${p.slug}`, p.publishedAt)
   for (const a of authors) if (a?.slug && !RETIRED_AUTHOR_SLUGS.has(a.slug)) add(`/author/${a.slug}`, a.latestPublishedAt)

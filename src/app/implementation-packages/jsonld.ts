@@ -98,7 +98,7 @@ export function buildPricingJsonLd(page: VcPageData, seo: { title?: string; desc
         "@id": `${PAGE_URL}#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: "monday.com consulting", item: `${SITE_URL}/partnerships/monday-consulting-partner` },
+          { "@type": "ListItem", position: 2, name: "monday.com consulting", item: `${SITE_URL}/monday-partner-australia` },
           { "@type": "ListItem", position: 3, name: "Pricing", item: PAGE_URL },
         ],
       },

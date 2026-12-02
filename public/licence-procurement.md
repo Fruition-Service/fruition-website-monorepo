@@ -32,7 +32,7 @@ Four steps, in this order.
 
 ## After procurement: the implementation side
 
-- [monday.com implementation](https://www.fruitionservices.io/monday-implementation-consultants): single-team builds through enterprise multi-department deployments.
+- [monday.com implementation](https://www.fruitionservices.io/monday-partner-australia): single-team builds through enterprise multi-department deployments.
 - [Atlassian consulting](https://www.fruitionservices.io/atlassian-consulting): Jira, Confluence and JSM implementation and migration.
 - [HubSpot consulting](https://www.fruitionservices.io/hubspot-consulting): CRM implementation and cross-platform migration.
 - [Training and enablement](https://www.fruitionservices.io/monday-training): team workshops and structured enablement programs.

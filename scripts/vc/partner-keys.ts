@@ -4,7 +4,7 @@
  */
 export const PARTNER_RULES: { key: string; name: string; href?: string; label: RegExp; hrefs?: string[] }[] = [
   { key: 'monday-advanced-delivery', name: 'monday.com Advanced Delivery Partner', label: /^Advanced Delivery/i },
-  { key: 'monday', name: 'monday.com', href: '/partnerships/monday-consulting-partner', label: /^monday\.com( Platinum Partner)?$/i, hrefs: ['/partnerships/monday-consulting-partner'] },
+  { key: 'monday', name: 'monday.com', href: '/monday-partner-australia', label: /^monday\.com( Platinum Partner)?$/i, hrefs: ['/partnerships/monday-consulting-partner'] },
   { key: 'atlassian', name: 'Atlassian', href: '/atlassian-consulting', label: /^Atlassian/i, hrefs: ['/atlassian-consulting'] },
   { key: 'hubspot', name: 'HubSpot', href: '/hubspot-consulting', label: /^HubSpot( Solutions?)?( Partner)?$/i, hrefs: ['/hubspot-consulting'] },
   { key: 'clickup', name: 'ClickUp', href: '/partnerships/certified-clickup-partner', label: /^ClickUp/i, hrefs: ['/partnerships/certified-clickup-partner'] },

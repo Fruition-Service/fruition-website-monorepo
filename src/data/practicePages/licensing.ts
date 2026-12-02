@@ -86,7 +86,7 @@ export const LICENSING_PAGES: Record<string, PracticePage> = {
       {
         label: 'monday.com implementation',
         description: 'Single-team builds through enterprise multi-department deployments.',
-        href: '/monday-implementation-consultants',
+        href: '/monday-partner-australia',
       },
       {
         label: 'Atlassian consulting',

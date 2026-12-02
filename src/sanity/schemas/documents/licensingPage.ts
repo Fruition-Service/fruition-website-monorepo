@@ -98,7 +98,7 @@ export default defineType({
       name: 'childLinks',
       title: 'Linked Practice Pages',
       type: 'array',
-      description: 'Internal paths only, e.g. /monday-implementation-consultants.',
+      description: 'Internal paths only, e.g. /monday-partner-australia.',
       group: 'children',
       of: [
         defineArrayMember({

@@ -198,7 +198,7 @@ export const NAV_VC: NavVcItem[] = [
         columns: 1,
         grow: 1,
         items: [
-          { label: 'monday.com', href: '/partnerships/monday-consulting-partner', description: 'Platinum Partner · Rising Star 2026 · Advanced Delivery Partner', icon: 'monday-com', tier: 'Platinum' },
+          { label: 'monday.com', href: '/monday-partner-australia', description: 'Platinum Partner · Rising Star 2026 · Advanced Delivery Partner', icon: 'monday-com', tier: 'Platinum' },
           { label: 'Atlassian', href: '/atlassian-consulting', description: 'Platinum Partner · Rising Star 2026', icon: 'atlassian', tier: 'Platinum' },
           { label: 'ClickUp', href: '/partnerships/certified-clickup-partner', description: 'Workspaces, migration and automation', icon: 'clickup' },
         ],
