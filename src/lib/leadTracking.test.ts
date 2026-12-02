@@ -43,7 +43,22 @@ describe("trackLead", () => {
     const oaiq = vi.fn()
     window.oaiq = oaiq
     trackLead("cro-audit")
-    expect(oaiq.mock.calls).toEqual([["measure", "lead_created", { type: "customer_action" }]])
+    expect(oaiq).toHaveBeenCalledTimes(1)
+    const [cmd, ev, data, opts] = oaiq.mock.calls[0]
+    expect([cmd, ev, data]).toEqual(["measure", "lead_created", { type: "customer_action" }])
+    expect(opts.event_id).toEqual(expect.any(String))
+    expect(opts.event_id.length).toBeGreaterThan(0)
+  })
+
+  it("gives each accepted lead its own event_id", () => {
+    window.dataLayer = []
+    const oaiq = vi.fn()
+    window.oaiq = oaiq
+    trackLead("cro-audit")
+    trackLead("cro-audit")
+    const ids = oaiq.mock.calls.map((c) => c[3].event_id)
+    expect(ids).toHaveLength(2)
+    expect(ids[0]).not.toEqual(ids[1])
   })
 
   it("skips OpenAI when the pixel is absent (consent declined)", () => {
