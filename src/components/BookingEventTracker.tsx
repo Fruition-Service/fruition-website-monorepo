@@ -3,7 +3,7 @@
 import { useEffect } from "react"
 import { trackClarityEnquiry } from "@/lib/clarity"
 import { trackRyzeLead } from "@/lib/ryzePixel"
-import { trackOpenAiConversion } from "@/lib/openaiPixel"
+import { calendlyBookingEventId, trackOpenAiConversion } from "@/lib/openaiPixel"
 
 /**
  * Records a completed Calendly booking as a `booking_scheduled` PostHog event,
@@ -35,7 +35,7 @@ export default function BookingEventTracker() {
       } catch {
         // Same rule for Ryze.
       }
-      trackOpenAiConversion("appointment_scheduled")
+      trackOpenAiConversion("appointment_scheduled", calendlyBookingEventId(e.data))
       // A booking is an enquiry: tag the Clarity recording like a lead form does.
       trackClarityEnquiry("calendly_booking")
     }

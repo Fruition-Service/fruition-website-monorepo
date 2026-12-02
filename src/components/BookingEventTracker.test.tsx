@@ -28,7 +28,14 @@ afterEach(() => {
   root = null
   container = null
   delete (window as { clarity?: unknown }).clarity
+  delete window.oaiq
 })
+
+function postData(origin: string, data: unknown) {
+  act(() => {
+    window.dispatchEvent(new MessageEvent("message", { origin, data }))
+  })
+}
 
 describe("BookingEventTracker", () => {
   it("fires the Clarity enquiry_submitted event on a completed Calendly booking", () => {
@@ -52,5 +59,32 @@ describe("BookingEventTracker", () => {
   it("does nothing when Clarity is not loaded", () => {
     mount()
     expect(() => post("https://calendly.com", "calendly.event_scheduled")).not.toThrow()
+  })
+
+  it("sends appointment_scheduled with the invitee URI as event_id", () => {
+    const oaiq = vi.fn()
+    window.oaiq = oaiq
+    mount()
+    const invitee = "https://api.calendly.com/scheduled_events/E1/invitees/I1"
+    postData("https://calendly.com", {
+      event: "calendly.event_scheduled",
+      payload: { invitee: { uri: invitee }, event: { uri: "https://api.calendly.com/scheduled_events/E1" } },
+    })
+    expect(oaiq).toHaveBeenCalledTimes(1)
+    expect(oaiq).toHaveBeenCalledWith(
+      "measure",
+      "appointment_scheduled",
+      { type: "customer_action" },
+      { event_id: `calendly:${invitee}` },
+    )
+  })
+
+  it("sends nothing to OpenAI for another origin or a different Calendly event", () => {
+    const oaiq = vi.fn()
+    window.oaiq = oaiq
+    mount()
+    postData("https://evil.example", { event: "calendly.event_scheduled", payload: {} })
+    postData("https://calendly.com", { event: "calendly.date_and_time_selected" })
+    expect(oaiq).not.toHaveBeenCalled()
   })
 })
