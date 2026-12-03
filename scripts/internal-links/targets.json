@@ -134,7 +134,8 @@
       "note": "Blog: CRM integrations guide"
     },
     {
-      "path": "/post/hire-mondaycom-partner-questions",
+      "path": "/post/finding-monday-com-certified-partner",
+      "aliases": ["/post/hire-mondaycom-partner-questions"],
       "keywords": ["monday.com implementation partner", "implementation partner"],
       "note": "Blog: how to vet an implementation partner"
     },
