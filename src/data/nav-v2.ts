@@ -116,12 +116,6 @@ export const NAV_V2: NavV2Item[] = [
             description: 'Role-based monday.com enablement',
           },
           {
-            label: 'Implementation Consultants',
-            href: '/monday-implementation-consultants',
-            icon: 'wrench',
-            description: 'Certified consultants, end to end',
-          },
-          {
             label: 'Licence procurement',
             href: '/licence-procurement',
             icon: 'dollar',
@@ -228,7 +222,7 @@ export const NAV_V2: NavV2Item[] = [
         items: [
           {
             label: 'monday.com',
-            href: '/partnerships/monday-consulting-partner',
+            href: '/monday-partner-australia',
             icon: 'monday',
             description: 'Platinum Partner · Rising Star 2026 · Advanced Delivery Partner',
             featured: true,

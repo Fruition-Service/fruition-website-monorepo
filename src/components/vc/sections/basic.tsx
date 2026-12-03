@@ -629,6 +629,28 @@ export function VcCards({ s }: { s: VcCardsData }) {
 /* -------------------------------------------------------------- products */
 
 export function VcProducts({ s }: { s: VcProductsData }) {
+  if (vercelStegaClean(s.layout ?? "") === "grid3") {
+    // Three small cards per row (/monday-partner-australia "monday.com products we implement"):
+    // the product logo top left, then the name and one line.
+    return (
+      <Sec tone={s.tone} pageSpecific={s.pageSpecific} anchor={s.anchor} cls={s.sectionClass} dataSec="product">
+        <Head head={s.head} />
+        <div className="prod3">
+          {(s.items ?? []).map((it, i) => (
+            <article className="pc3" key={it._key ?? i}>
+              {it.logo?.asset && (
+                <div className="pc3-logo">
+                  <SImg image={it.logo} width={200} height={52} fit="max" alt={it.logo?.alt ?? `${vercelStegaClean(it.title ?? "")} logo`} />
+                </div>
+              )}
+              {it.title && <h3 className="title">{it.title}</h3>}
+              {it.body && <p className="body">{it.body}</p>}
+            </article>
+          ))}
+        </div>
+      </Sec>
+    )
+  }
   return (
     <Sec tone={s.tone} pageSpecific={s.pageSpecific} anchor={s.anchor} cls={s.sectionClass} dataSec="product">
       <Head head={s.head} />

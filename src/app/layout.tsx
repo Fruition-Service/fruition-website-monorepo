@@ -309,7 +309,7 @@ export default async function RootLayout({
           itemListElement: [
             {
               "@type": "Offer",
-              itemOffered: { "@type": "Service", name: "monday.com consulting & implementation", url: `${BASE}/monday-implementation-consultants` },
+              itemOffered: { "@type": "Service", name: "monday.com consulting & implementation", url: `${BASE}/monday-partner-australia` },
             },
             {
               "@type": "Offer",
@@ -373,7 +373,7 @@ export default async function RootLayout({
         "@id": `${BASE}/#service-monday-consulting`,
         name: "monday.com consulting and implementation",
         serviceType: "monday.com consulting and implementation",
-        url: `${BASE}/monday-implementation-consultants`,
+        url: `${BASE}/monday-partner-australia`,
         description:
           "Discovery, solution design, build, data migration, go-live and enablement on monday.com and monday CRM, delivered as fixed-fee phases by a monday.com Platinum Partner.",
         provider: { "@id": `${BASE}/#organization` },

@@ -8,8 +8,21 @@
  */
 export const RETIRED_HUB_PATH = "/monday-consulting-solutions"
 
-/** Where links to the retired hub are sent instead. */
-export const RETIRED_HUB_DESTINATION = "/monday-implementation-consultants"
+/**
+ * The monday.com pages consolidated into /monday-partner-australia (monday item 2918501227,
+ * Dec 2026). Their routes are deleted, they 301 in next.config.ts, and the sitemap omits them.
+ */
+export const RETIRED_MONDAY_DESTINATION = "/monday-partner-australia"
+export const RETIRED_MONDAY_PATHS: ReadonlySet<string> = new Set([
+  "/monday-implementation-consultants",
+  "/partnerships/monday-consulting-partner",
+])
+
+/**
+ * Where links to the retired hub are sent instead. It was /monday-implementation-consultants
+ * until that page was consolidated into /monday-partner-australia.
+ */
+export const RETIRED_HUB_DESTINATION = RETIRED_MONDAY_DESTINATION
 
 /**
  * Solution page slugs whose Sanity documents still exist but must never be
@@ -42,6 +55,9 @@ export const RETIRED_PARTNERSHIP_SLUGS: ReadonlySet<string> = new Set([
   "certified-hubspot-partner",
   // Folded into /atlassian-consulting#partner (Edward, 13 Nov 2026).
   "certified-atlassian-partner",
+  // Folded into /monday-partner-australia (monday 2918501227, Dec 2026). Its vcPage is deleted;
+  // this keeps the [slug] route and the sitemap from serving a partnershipPage of the same slug.
+  "monday-consulting-partner",
 ])
 
 /**
@@ -111,9 +127,9 @@ function pruneRetiredHubEntries(value: unknown): unknown {
 /**
  * Removes nav entries that link to the retired hub, at every depth (sections,
  * items, columns, children, whatever the key). A CMS nav item saved with the
- * hub URL would be rewritten into a second link to
- * /monday-implementation-consultants beside the existing "Implementation
- * consultants" one, so the nav drops it rather than duplicating it. Groups
+ * hub URL would be rewritten into a second link to /monday-partner-australia
+ * beside the existing "Australia" one, so the nav drops it rather than
+ * duplicating it. Groups
  * left empty stay in place with an empty array, and subpaths of the hub are
  * kept. Applied only to siteSettings.navigation (see sanity/client.ts);
  * everywhere else the hub is rewritten by rewriteRetiredLinks, not removed.

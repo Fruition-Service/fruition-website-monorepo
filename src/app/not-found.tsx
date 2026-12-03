@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const QUICK_LINKS = [
   { href: "/consulting-blog", label: "Consulting blog" },
   { href: "/implementation-packages", label: "Implementation packages" },
-  { href: "/monday-implementation-consultants", label: "Consulting solutions" },
+  { href: "/monday-partner-australia", label: "Consulting solutions" },
 ]
 
 export default function NotFound() {

@@ -61,7 +61,7 @@ export const PARTNERS_HUB = {
         { label: 'Training', href: '/training' },
       ],
       cta: 'monday.com services →',
-      href: '/partnerships/monday-consulting-partner',
+      href: '/monday-partner-australia',
     },
     {
       group: 'Work platform',

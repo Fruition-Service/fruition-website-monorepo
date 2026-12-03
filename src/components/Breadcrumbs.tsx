@@ -53,7 +53,7 @@ const VIRTUAL_PARENTS: Record<string, { label: string; href?: string }> = {
   '/monday-partner-philippines': REGIONS_PARENT,
   '/ai-capability-assessment': AI_PARENT,
   '/ai-strategy-and-execution': AI_PARENT,
-  '/implementation-packages': { label: 'monday.com consulting', href: '/partnerships/monday-consulting-partner' },
+  '/implementation-packages': { label: 'monday.com consulting', href: '/monday-partner-australia' },
 }
 
 /**

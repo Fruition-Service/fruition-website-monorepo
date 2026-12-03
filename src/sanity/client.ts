@@ -40,14 +40,13 @@ const editBase = createClient({
  *
  * Results also pass through rewriteRetiredLinks, which points any field whose
  * value is the retired /monday-consulting-solutions hub at
- * /monday-implementation-consultants. The homepage "Our monday.com services"
+ * /monday-partner-australia (RETIRED_HUB_DESTINATION). The homepage "Our monday.com services"
  * CTA (and any body copy) still links to the hub, and there is no Sanity write
  * access today, so the read layer rewrites it without a CMS edit.
  *
  * Navigation is the one exception: on the siteSettings payload, `navigation`
  * entries linking to the hub are dropped (dropRetiredHubNavLinks) before the
- * rewrite, because the Services menu already lists
- * /monday-implementation-consultants as "Implementation consultants" and a
+ * rewrite, because the menu already lists /monday-partner-australia and a
  * rewritten entry would duplicate it.
  */
 export const client = {

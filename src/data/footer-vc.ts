@@ -39,7 +39,6 @@ export const FOOTER_VC_COLUMNS: FooterVcColumn[] = [
       { label: 'Implementation packages', href: '/implementation-packages' },
       { label: 'Licence procurement', href: '/licence-procurement' },
       { label: 'Implementation calculator', href: '/ask-fruit' },
-      { label: 'Implementation consultants', href: '/monday-implementation-consultants' },
       { label: 'CRM consulting', href: '/monday-crm-consulting' },
       { label: 'Training', href: '/training' },
       { label: 'monday Service (ITSM)', href: '/monday-consulting-solutions/monday-service' },
@@ -62,7 +61,7 @@ export const FOOTER_VC_COLUMNS: FooterVcColumn[] = [
     // AI platforms that live only here.
     heading: 'Partnership',
     links: [
-      { label: 'monday.com', href: '/partnerships/monday-consulting-partner' },
+      { label: 'monday.com', href: '/monday-partner-australia' },
       { label: 'Atlassian', href: '/atlassian-consulting' },
       { label: 'HubSpot', href: '/hubspot-consulting' },
       { label: 'ClickUp', href: '/partnerships/certified-clickup-partner' },

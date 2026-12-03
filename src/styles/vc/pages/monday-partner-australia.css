@@ -908,6 +908,44 @@
   .vc .ogrid>.omap{aspect-ratio:auto;min-width:0;min-height:440px}
 }
 
+/* monday 2918501227 (Dec 2026): the consolidated page.
+   1. "monday.com products we implement" (vcProducts, layout "grid3"): three
+      small cards per row, each with the product logo top left, then the name
+      and one line. Two per row on tablet, one on phone. */
+.vc-p-monday-partner-australia .prod3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.vc-p-monday-partner-australia .pc3{display:flex;flex-direction:column;gap:12px;min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r3);padding:24px}
+.vc-p-monday-partner-australia section:not(.alt) .pc3{background:var(--paper-2)}
+.vc-p-monday-partner-australia .pc3-logo{display:flex;align-items:center;justify-content:flex-start;height:28px;margin-bottom:4px}
+.vc-p-monday-partner-australia .pc3-logo img{display:block;height:28px;width:auto;max-width:100%;object-fit:contain}
+.vc-p-monday-partner-australia .pc3 .title{margin:0}
+.vc-p-monday-partner-australia .pc3 .body{margin:0}
+@media (max-width:1023px){.vc-p-monday-partner-australia .prod3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){.vc-p-monday-partner-australia .prod3{grid-template-columns:minmax(0,1fr);gap:16px}}
+
+/* 2. Services cards with product screenshots (vcCards, sectionClass
+      "cards-tight"): a shorter screenshot (2.4/1, not 16/9) and tighter
+      padding, so the text is not dwarfed by the image. */
+.vc-p-monday-partner-australia .cards-tight .cards3{gap:20px}
+.vc-p-monday-partner-australia .cards-tight .card{padding:20px;gap:10px}
+.vc-p-monday-partner-australia .cards-tight .card .shot{aspect-ratio:2.4/1;margin-bottom:6px}
+.vc-p-monday-partner-australia .cards-tight .card .shot img{object-position:50% 0}
+.vc-p-monday-partner-australia .cards-tight .card .body{font-size:15px}
+
+/* 3. "Meet the consultants" grid (vcTeam, sectionClass "team-4"): four cards
+      per row from 1024px, three on tablet; phones keep the shared one-column
+      card (team-card.css). Josh leads the section above in his own block. */
+@media (min-width:768px){.vc-p-monday-partner-australia .team-4 .tgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+@media (min-width:1024px){.vc-p-monday-partner-australia .team-4 .tgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* 4. One case card (vcCases with a single case, "Australian teams, real
+      builds."): from 768px the lone card spans the row, image left and text
+      right, instead of filling half the grid. Phones keep the stacked card. */
+@media (min-width:768px){
+  .vc-p-monday-partner-australia .cs2>.csc:only-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  .vc-p-monday-partner-australia .cs2>.csc:only-child .csc-img{aspect-ratio:auto;min-height:100%}
+  .vc-p-monday-partner-australia .cs2>.csc:only-child .csc-b{padding:32px;justify-content:center}
+}
+
 /* SHARED TEAM CARD (appended to every monday-partner-* page by build-css.mjs).
    The region pages' "Meet the team" grid (vcTeam -> VcTeamCard) uses the same
    card as /fruition-team: a square photo inset in a bordered card, role label,

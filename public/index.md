@@ -17,7 +17,7 @@ Homepage: https://www.fruitionservices.io/
 
 Six practices, one operating model, designed to make platforms fit your business.
 
-- Platform implementation: monday.com, Atlassian and HubSpot discovery, solution design, build, data migration and go-live. See [monday.com implementation consultants](https://www.fruitionservices.io/monday-implementation-consultants).
+- Platform implementation: monday.com, Atlassian and HubSpot discovery, solution design, build, data migration and go-live. See [monday.com implementation consultants](https://www.fruitionservices.io/monday-partner-australia).
 - Integrations and automation: native integrations, API and middleware work on n8n, and migrations off current tools or spreadsheets. See [integrations](https://www.fruitionservices.io/integrations).
 - AI advisory and implementation: readiness, adoption frameworks and agent builds on Claude, OpenAI and Copilot, plus platform-native AI. See [AI consulting](https://www.fruitionservices.io/ai-consulting).
 - Change management and adoption: stakeholder engagement, training, comms and measurement, the reason implementations stick. See [monday.com training](https://www.fruitionservices.io/training).

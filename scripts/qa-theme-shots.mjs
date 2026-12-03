@@ -18,11 +18,10 @@ const PAGES = [
   ['industry', '/monday-for-government'],
   ['industry-practice', '/industries/healthcare'],
   ['region', '/monday-partner-australia'],
-  ['partnership', '/partnerships/monday-consulting-partner'],
+  ['partnership', '/partnerships/aircall-partner'],
   ['team', '/fruition-team'],
   ['about', '/about-us'],
   ['blog-post', '/post/base44-vs-lovable'],
-  ['implementation-consultants', '/monday-implementation-consultants'],
   ['marketing', '/monday-for-marketing'],
   ['testimonials', '/customer-testimonials'],
 ]

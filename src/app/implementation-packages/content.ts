@@ -416,7 +416,6 @@ export const REGIONS = {
     { href: "/monday-partner-us", label: "monday.com partner US" },
     { href: "/monday-partner-india", label: "monday.com partner India" },
     { href: "/monday-partner-singapore", label: "monday.com partner Singapore" },
-    { href: "/monday-implementation-consultants", label: "monday.com implementation consultants" },
     { href: "/training", label: "monday.com training" },
   ],
 }
@@ -636,7 +635,7 @@ export function buildJsonLd(c: PageContent = DEFAULT_CONTENT) {
         "@id": `${PAGE_URL}#breadcrumb`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: "monday.com consulting", item: `${SITE_URL}/partnerships/monday-consulting-partner` },
+          { "@type": "ListItem", position: 2, name: "monday.com consulting", item: `${SITE_URL}/monday-partner-australia` },
           { "@type": "ListItem", position: 3, name: "Pricing", item: PAGE_URL },
         ],
       },

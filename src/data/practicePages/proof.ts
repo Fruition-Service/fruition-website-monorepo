@@ -79,7 +79,7 @@ export const PROOF_PAGES: Record<string, PracticePage> = {
       {
         label: 'monday.com: Platinum Partner',
         description: 'Highest partner tier: 900+ implementations, Rising Star 2026.',
-        href: '/partnerships/monday-consulting-partner',
+        href: '/monday-partner-australia',
       },
       {
         label: 'Atlassian',
