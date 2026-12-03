@@ -96,10 +96,14 @@ export default function LeadForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       })
-      const body = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string }
+      const body = (await r.json().catch(() => ({}))) as {
+        ok?: boolean
+        spam?: boolean
+        error?: string
+      }
       if (r.ok && body.ok) {
         setStatus("done")
-        trackLead(source)
+        if (!body.spam) trackLead(source)
         stashThankYouMessage(successMessage)
         router.push(THANK_YOU_PATH)
       } else {

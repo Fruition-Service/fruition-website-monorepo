@@ -6,6 +6,18 @@ describe("trackLead", () => {
     delete window.dataLayer
     delete window.clarity
     delete window.oaiq
+    delete window.posthog
+  })
+
+  it("sends PostHog lead_submitted with the form source", () => {
+    window.dataLayer = []
+    const capture = vi.fn()
+    window.posthog = { capture } as unknown as typeof window.posthog
+    trackLead("cro-audit")
+    expect(capture).toHaveBeenCalledWith("lead_submitted", {
+      form_source: "cro-audit",
+      page_path: window.location.pathname,
+    })
   })
 
   it("pushes generate_lead with the form source", () => {

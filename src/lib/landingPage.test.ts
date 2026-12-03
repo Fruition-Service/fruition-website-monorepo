@@ -26,6 +26,9 @@ describe("withLandingPageTracking", () => {
     const out = withLandingPageTracking(legal, opts)
     expect(out).toContain("fetch('/api/leads'")
     expect(out).toContain("event:'generate_lead'")
+    // Honeypot-trapped bots (API answers spam:true) must not count as conversions.
+    expect(out).toContain("if(!j.spam)try{(window.dataLayer")
+    expect(out).toContain("if(!j.spam)try{if(window.fruitionOpenAiLead)")
     expect(out).toContain('var SOURCE="adwords-lp-au-test"')
   })
 

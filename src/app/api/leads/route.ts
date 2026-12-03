@@ -26,9 +26,11 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "Invalid JSON." }, { status: 400 })
   }
 
-  // Honeypot — silently accept bots without doing anything.
+  // Honeypot: silently accept bots without doing anything. `spam: true` tells
+  // the client to skip conversion tracking, so a trapped bot is never counted
+  // as a lead in Google Ads, GA4 or OpenAI Ads.
   if (p.website && p.website.trim()) {
-    return NextResponse.json({ ok: true })
+    return NextResponse.json({ ok: true, spam: true })
   }
 
   const name = (p.name ?? "").trim()
