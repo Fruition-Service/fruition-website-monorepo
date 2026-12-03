@@ -1,15 +1,14 @@
-// Serves robots.txt from the app so we control the Content-Signal line.
+// Serves robots.txt from the app so the team controls its exact contents.
 // Cloudflare's managed robots.txt (Security > Settings > "block training in
 // robots.txt") must stay OFF for this zone, or Cloudflare will prepend its own
 // conflicting Content-Signal block (its managed content is fixed at
 // ai-train=no with no ai-input signal and cannot be customized).
 //
-// Per the 2026-07 technical audit (Vadim, ai-train=yes approved by Josh):
-// search=yes, ai-train=yes, ai-input=yes, use=reference.
+// Contents follow the file Vadim supplied on 2026-11-25 (monday 2920400177):
+// no Content-Signal lines, no Bingbot entry, no Host line. One change from his
+// file: the AI crawler group keeps its Allow/Disallow lines (see AI_CRAWLERS).
 
 const BASE = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.fruitionservices.io'
-
-const CONTENT_SIGNAL = 'search=yes, ai-train=yes, ai-input=yes, use=reference'
 
 // Deliberately NOT disallowed:
 // - /consulting-blog/{tags,hashtags,search}/ — Wix-era URLs with a stale
@@ -24,15 +23,12 @@ const DISALLOW = ['/internal/', '/studio/', '/s/', '/api/ask-fruit/']
 
 // Answer-engine and model crawlers, named explicitly.
 //
-// The policy is permissive by design (Content-Signal ai-train=yes, approved in
-// the 2026-07 audit above), so these agents would already be covered by
-// `User-agent: *`. The group exists so each one gets an explicit Allow and
-// reads the content signals instead of falling through to the wildcard, which
-// agent-readiness scanners treat as "no stated AI policy".
+// These agents would already be covered by `User-agent: *`. The group exists
+// so each one gets an explicit Allow, which agent-readiness scanners look for.
 //
 // They share ONE group: a crawler that matches a named group ignores the
-// wildcard group entirely, so the Content-Signal and Disallow lines have to be
-// repeated here or /internal/, /studio/ and /s/ would silently open up.
+// wildcard group entirely, so the Disallow lines have to be repeated here or
+// /internal/, /studio/ and /s/ would silently open up (Googlebot included).
 const AI_CRAWLERS = [
   // OpenAI: training, live browsing, ChatGPT search.
   'GPTBot',
@@ -54,8 +50,6 @@ const AI_CRAWLERS = [
   'Bytespider',
   'Amazonbot',
   'Meta-ExternalAgent',
-  // Bing, which also feeds Copilot.
-  'Bingbot',
 ]
 
 const POLICY_PREAMBLE = `# As a condition of accessing this website, you agree to abide by the following
@@ -91,7 +85,6 @@ export function GET(): Response {
     POLICY_PREAMBLE,
     [
       'User-agent: *',
-      `Content-Signal: ${CONTENT_SIGNAL}`,
       'Allow: /',
       ...DISALLOW.map((path) => `Disallow: ${path}`),
     ].join('\n'),
@@ -99,11 +92,10 @@ export function GET(): Response {
       '# Explicit policy for AI answer engines and model crawlers. Same rules as',
       '# the wildcard group above, restated so each agent sees its own Allow.',
       ...AI_CRAWLERS.map((agent) => `User-agent: ${agent}`),
-      `Content-Signal: ${CONTENT_SIGNAL}`,
       'Allow: /',
       ...DISALLOW.map((path) => `Disallow: ${path}`),
     ].join('\n'),
-    `Host: ${BASE}\nSitemap: ${BASE}/sitemap.xml`,
+    `Sitemap: ${BASE}/sitemap.xml`,
   ].join('\n\n')
 
   return new Response(`${body}\n`, {
