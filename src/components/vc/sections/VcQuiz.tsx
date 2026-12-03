@@ -81,9 +81,9 @@ export default function VcQuiz({ s }: { s: VcQuizData }) {
           fields: { blueprint: blueprint.summaryForLead },
         }),
       })
-      const j = (await r.json()) as { ok?: boolean }
+      const j = (await r.json()) as { ok?: boolean; spam?: boolean }
       if (!j.ok) throw new Error("lead failed")
-      trackLead("ai-readiness-blueprint")
+      if (!j.spam) trackLead("ai-readiness-blueprint")
       setLead("done")
     } catch {
       setLead("error")
