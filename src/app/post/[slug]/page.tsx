@@ -3,6 +3,7 @@ import { getBlogPostBySlug, getBlogPosts, getRelatedBlogPosts } from "@/sanity/q
 import { getVcPage } from "@/sanity/vcQueries"
 import { vercelStegaClean } from "@vercel/stega"
 import { buildOgMetadata } from "@/lib/metadata"
+import { blogOgImage } from "@/lib/blogOg"
 import { BOOKING_ANCHOR } from "@/lib/bookingLink"
 import BlogPostTemplate from "@/components/BlogPostTemplate"
 import type { VcClosingData } from "@/components/vc/types"
@@ -50,6 +51,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!post) return {}
   const title = post.seoTitle || post.title || slug
   const description = post.seoDescription || post.excerpt || ""
+  // The post's own photo with the Fruition logo (static JPEG). Until one exists for the current cover, use the cover crop.
+  const preview = blogOgImage(slug, post.coverImage)
   return {
     alternates: { canonical: `/post/${slug}` },
     title,
@@ -59,7 +62,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title,
       description,
       path: `/post/${slug}`,
-      ogImageSource: post.coverImage,
+      ...(preview ? { image: preview } : { ogImageSource: post.coverImage }),
       extra: {
         openGraph: {
           type: "article",

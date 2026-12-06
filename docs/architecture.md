@@ -285,6 +285,13 @@ Pages without their own image get a card from the separate `fruition-og-card` Wo
 `buildOgMetadata()` in `src/lib/metadata.ts`. Cards are immutable per URL: bump `OG_CARD_VERSION`
 after a design change. The Worker is deployed by hand.
 
+Blog posts (`/post/<slug>`) share their own cover photo with the Fruition logo top left: a static
+1200x630 JPEG in `public/og/blog/<slug>.jpg`, listed in `src/lib/blogOgManifest.json` (slug to short
+cover id) and picked by `blogOgImage()` in `src/lib/blogOg.ts`. Static files, so nothing is added to
+the Worker. After publishing new posts or changing a cover, run `node scripts/og-blog.mjs` on a laptop
+with Chrome and `~/Images/Logos/_tools/og_blog.py` (it only makes new or changed posts), then commit
+the JPEGs and the manifest. Until then a new post keeps the live cover crop as its preview.
+
 ---
 
 ## 8. Integrations
