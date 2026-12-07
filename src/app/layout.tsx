@@ -114,15 +114,22 @@ ${POSTHOG_INTERNAL_TAG}
 // for two GA4 properties and Google Ads, 696 KiB) cost 533 ms of blocking time
 // on the mobile homepage (TBT 720 ms, perf 68 on 30 Oct 2026).
 //
-// Now one bootstrap holds all of them (plus the Ryze pixel), GTM included, until the visitor first
-// interacts (scroll, pointer, key, touch) or until 7 s after the load event,
-// whichever comes first. Anyone who reads the page triggers it within a second
-// or two, so tracking still covers them; the page is already interactive by
-// then. A visitor who leaves within 7 s without touching the page is no longer
-// recorded by GA4, which is the trade for a fast first load. The dataLayer is
-// created up front, so CTA and lead events pushed before GTM arrives are queued
-// and replayed when it loads (the Ryze queue window.ryzeq likewise), and gtm.start keeps the real page start time.
-// Consent gate and per-path exclusions still live inside each loader.
+// Now one bootstrap holds all of them (plus the Ryze pixel), GTM included,
+// until the page has finished loading (the load event plus a short idle slot,
+// requestIdleCallback where available, else a ~200 ms timeout). Interactions
+// no longer arm it early: a real visitor scrolls about a second in, while the
+// hero images and fonts are still arriving on the same connection, so arming on
+// scroll dropped GTM's 696 KiB of script into the middle of first load and
+// pushed completion from ~4 s to ~10 s on a throttled mobile connection
+// (measured 2026-12-07 on /monday-partner-australia). Once loading is done an
+// interaction still starts it immediately, so anyone who engages is tracked.
+// The 7 s-after-load timer and the 15 s last-resort timer remain as fallbacks,
+// and a stalled subresource still cannot hold analytics off forever. The trade:
+// nothing is recorded during the first few seconds of a visit, which is the
+// price of a fast first load. The dataLayer is created up front, so CTA and lead
+// events pushed before GTM arrives are queued and replayed when it loads (the
+// Ryze queue window.ryzeq likewise), and gtm.start keeps the real page start
+// time. Consent gate and per-path exclusions still live inside each loader.
 const DEFERRED_ANALYTICS = `(function(){
 window.dataLayer=window.dataLayer||[];
 window.ryzeq=window.ryzeq||[];
@@ -131,8 +138,11 @@ function start(){window.dataLayer.push({'gtm.start':t0,event:'gtm.js'});${GTM_LO
 var ran=false;
 var EVENTS=["scroll","pointerdown","keydown","touchstart","mousemove","wheel"];
 function arm(){if(ran)return;ran=true;for(var i=0;i<EVENTS.length;i++)window.removeEventListener(EVENTS[i],arm,true);start();}
-for(var i=0;i<EVENTS.length;i++)window.addEventListener(EVENTS[i],arm,{capture:true,passive:true,once:true});
-function later(){setTimeout(arm,7000);}
+// Interactions are only listened for once the page has loaded, so a scroll or
+// tap during first load no longer pulls the third parties in early.
+function permit(){for(var i=0;i<EVENTS.length;i++)window.addEventListener(EVENTS[i],arm,{capture:true,passive:true,once:true});
+if(window.requestIdleCallback)window.requestIdleCallback(function(){arm();},{timeout:2500});else setTimeout(arm,200);}
+function later(){permit();setTimeout(arm,7000);}
 if(document.readyState==="complete")later();else window.addEventListener("load",later,{once:true});
 // Last resort: a stalled subresource must not stop analytics loading forever.
 setTimeout(arm,15000);
