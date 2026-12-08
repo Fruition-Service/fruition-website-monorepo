@@ -1,3 +1,9 @@
+<!-- ez-banner:start -->
+<p align="center">
+  <a href="https://fruitionservices.io"><img src=".github/assets/banner.png" alt="Fruition Website Monorepo, by Fruition" width="100%"></a>
+</p>
+<!-- ez-banner:end -->
+
 # fruition-website-monorepo
 
 The website and staff portal for **Fruition Services**, live at **https://www.fruitionservices.io**.
@@ -118,3 +124,20 @@ docs/               architecture, hosting and topic notes; docs/archive is histo
 | `marketa-monorepo` (private, Vercel) | The AI blog and outbound pipeline. Publishes blog posts into the same Sanity dataset and shares the portal Supabase `portal_drafts` table. Read [docs/architecture.md §9](docs/architecture.md#9-marketa-contracts) before changing blog schemas or the portal blog editor |
 | `oglabs-website-monorepo` | Sister site (oglabs.io), being rebuilt on the same stack |
 | `ile-regional-linker`, `supabase-keepalive` | Small Cloudflare Workers around the lead pipeline and Supabase free tier |
+
+<!-- ez-footer:start -->
+---
+
+<p align="center">
+  <a href="https://fruitionservices.io"><img src=".github/assets/footer.png" alt="Fruition" width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="https://fruitionservices.io">Website</a> &nbsp;&middot;&nbsp;
+  <a href="https://github.com/Fruition-Service">GitHub</a>
+</p>
+
+<p align="center">
+  <sub>Built by <a href="https://fruitionservices.io">Fruition</a>.</sub>
+</p>
+<!-- ez-footer:end -->
