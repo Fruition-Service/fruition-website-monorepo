@@ -280,6 +280,9 @@ export default async function RootLayout({
   } catch {
     logoUrl = `${BASE}/og-image.png`
   }
+  const partnerMemberships = partners
+    .filter((p) => p.name && p.href)
+    .map((p) => ({ "@type": "Organization", name: p.name, url: p.href!.startsWith("http") ? p.href : `${BASE}${p.href}` }))
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -367,6 +370,9 @@ export default async function RootLayout({
             }
           : {}),
         ...(socials.length ? { sameAs: socials } : {}),
+        // Every partnership in the Partners registry, so the organisation is not
+        // described as a monday.com partner only (monday 2932033365).
+        ...(partnerMemberships.length ? { memberOf: partnerMemberships } : {}),
       },
       {
         "@type": "WebSite",

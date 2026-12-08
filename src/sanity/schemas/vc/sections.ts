@@ -365,6 +365,12 @@ export const vcPractitioners = defineType({
       ],
     }),
     defineField({
+      name: 'leaderHeading',
+      title: 'Heading for this page',
+      type: 'string',
+      description: 'Only with "Leader for this page": replaces the shared heading ("Founded by an ex-monday.com alumni."). Wrap the accent words in *stars*.',
+    }),
+    defineField({
       name: 'leaderPills',
       title: 'Leader badges (optional)',
       type: 'array',

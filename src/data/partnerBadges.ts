@@ -59,7 +59,9 @@ const ROUTE_BADGES: Array<[prefix: string, badges: PartnerBadgeKey[]]> = [
   ["/atlassian-consulting", ["atlassian", "monday"]],
   ["/partnerships/certified-clickup-partner", ["clickup"]],
   ["/partnerships/make-partners", ["make"]],
-  ["/partnerships/aws-partner", ["aws"]],
+  // Keep the AWS page in the directory, but do not display a partnership badge
+  // until Fruition reaches Cloud Select Partner status.
+  ["/partnerships/aws-partner", []],
   ["/partnerships/google-cloud-partner", ["googleCloud"]],
   ["/partnerships/google-gemini-vertex-ai-partner", ["googleCloud"]],
   ["/partnerships/openai-chatgpt-partner", ["openai"]],

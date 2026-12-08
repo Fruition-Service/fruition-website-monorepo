@@ -80,7 +80,6 @@ const BADGES: { src: string; alt: string; width: number; height: number }[] = [
   { src: "/images/home/partner-hubspot.png", alt: "HubSpot Solutions Partner", width: 124, height: 124 },
   { src: "/images/home/partner-claude.png", alt: "Claude Select Services Partner", width: 253, height: 80 },
   { src: "/images/home/partner-openai.png", alt: "OpenAI Select Partner", width: 331, height: 156 },
-  { src: "/images/home/partner-aws.png", alt: "AWS Partner", width: 123, height: 124 },
   { src: "/images/home/partner-googlecloud.png", alt: "Google Cloud Partner", width: 598, height: 147 },
   { src: "/images/home/partner-make.png", alt: "Make Partner", width: 357, height: 92 },
   { src: "/images/home/partner-clickup.png", alt: "ClickUp Registered Partner", width: 124, height: 124 },

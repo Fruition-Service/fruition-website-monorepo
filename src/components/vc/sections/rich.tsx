@@ -109,6 +109,7 @@ export function VcPractitioners({ s, shared }: { s: VcPractitionersData; shared?
   const p = l
     ? {
         ...sharedP,
+        heading: s.leaderHeading || sharedP.heading,
         photo: l.photo,
         name: l.name,
         role: role ? `${role} · Fruition` : "Fruition",

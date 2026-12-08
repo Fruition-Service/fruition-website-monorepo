@@ -56,6 +56,10 @@ export default function PartnerBadgeRow({ badges = [], explicitOnly = false, cla
   const pathname = usePathname()
   const cms = usePartnerBadges()
 
+  // Hide any legacy Sanity override as well as the bundled badge until Cloud
+  // Select status is confirmed.
+  if (pathname === "/partnerships/aws-partner") return null
+
   const rows: Row[] = badges.length > 0
     ? badges.flatMap((b, i) => {
         const src = cmsBadgeSrc(b.name, b.image)
