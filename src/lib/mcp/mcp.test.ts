@@ -22,7 +22,7 @@ describe("fruition MCP server", () => {
     for (const { name } of TOOLS) {
       const result = callTool(name, name === "get_case_study" ? { slug: "givergy" } : {});
       expect(result.isError, name).toBeUndefined();
-      expect(result.content[0].text, name).not.toMatch(/[–—]/);
+      expect(result.content[0].text, name).not.toMatch(/[\u2013\u2014]/);
       for (const url of result.content[0].text.match(/https?:\/\/[^"\s)]+/g) ?? []) {
         expect(url).toMatch(/^https:\/\/(www\.fruitionservices\.io|www\.linkedin\.com\/company\/fruition-services)/);
       }
