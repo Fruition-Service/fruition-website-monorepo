@@ -491,7 +491,7 @@ export const tagPostRedirects: Redirect[] = [
   },
   {
     "source": "/consulting-blog/tags/monday-com-pro-vs-enterprise",
-    "destination": "/post/monday-com-pro-vs-enterprise",
+    "destination": "/post/monday-com-enterprise-pricing",
     "permanent": true
   },
   {
@@ -951,7 +951,7 @@ export const tagPostRedirects: Redirect[] = [
   },
   {
     "source": "/consulting-blog/tags/mondaycom-enterprise-pricing-plan-vs-pro",
-    "destination": "/post/mondaycom-enterprise-pricing-plan-vs-pro",
+    "destination": "/post/monday-com-enterprise-pricing",
     "permanent": true
   },
   {
