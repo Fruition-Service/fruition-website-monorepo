@@ -110,6 +110,7 @@ not reach them. `src/lib/landingPageLayout.test.ts` must pass.
 ### 3.4 API routes (`src/app/api/`)
 | Group | Routes | Purpose |
 |---|---|---|
+| Public MCP | `mcp/[[...path]]` | Read-only MCP server for AI agents (`/api/mcp`, card at `/api/mcp/server-card`). One catch-all to save Worker size. Facts live in `src/lib/mcp/data.ts` and are copied from public pages: update it when those pages change |
 | Leads | `contact`, `leads` | Contact form (Resend email must succeed, then monday, Slack fallback); CRO and ad page forms (honeypot `website`) |
 | Booking | `scheduling/availability`, `scheduling/lead`, `scheduling/book`, `scheduling/booked`, `visitor-region` | Live Calendly slots by region, record the lead on the ILE board, book, mark "Meeting Booked". `visitor-region` exists so the root layout never calls `headers()` |
 | Implementation Calculator | `ask-fruit/chat`, `ask-fruit/evaluations` | SSE chat (10s heartbeat), evaluation log. Evaluations list/detail/update share one route to save Worker size |

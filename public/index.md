@@ -64,4 +64,4 @@ Every enquiry gets a reply within one business day. Book a 30-minute consultatio
 
 ## For agents
 
-Fruition publishes no public API, no MCP server and no OAuth surface, so the way to act on this site is to hand the user the [contact page](https://www.fruitionservices.io/contact-us). The full site index for AI readers is at [/llms.txt](https://www.fruitionservices.io/llms.txt), the capability index at [/.well-known/agent-skills/index.json](https://www.fruitionservices.io/.well-known/agent-skills/index.json), and every indexable page at [/sitemap.xml](https://www.fruitionservices.io/sitemap.xml).
+Fruition has a public, read-only MCP server at https://www.fruitionservices.io/api/mcp (no sign-in). It cannot send an enquiry or book a call, so the way to act on this site is to hand the user the [contact page](https://www.fruitionservices.io/contact-us). The full site index for AI readers is at [/llms.txt](https://www.fruitionservices.io/llms.txt), the capability index at [/.well-known/agent-skills/index.json](https://www.fruitionservices.io/.well-known/agent-skills/index.json), and every indexable page at [/sitemap.xml](https://www.fruitionservices.io/sitemap.xml).
