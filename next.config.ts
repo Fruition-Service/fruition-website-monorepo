@@ -329,6 +329,12 @@ const auditRedirects: Redirect[] = [
   { source: "/post/fruition-monday-gold-partnership", destination: "/certifications-and-awards", statusCode: 301 },
   { source: "/post/monday-partners-us-fruition", destination: "/monday-partner-us", statusCode: 301 },
   { source: "/post/fruition-goes-global-uk", destination: "/monday-partner-uk", statusCode: 301 },
+  // monday 2930537212 (Vadim, 4 Dec 2026): the two Enterprise vs Pro posts are
+  // folded into the main Enterprise pricing post. Both Sanity blogPosts are
+  // unpublished; a JSON backup is at
+  // scripts/data/blog-archive/vadim-2026-12-04-removed-posts.json.
+  { source: "/post/mondaycom-enterprise-pricing-plan-vs-pro", destination: "/post/monday-com-enterprise-pricing", statusCode: 301 },
+  { source: "/post/monday-com-pro-vs-enterprise", destination: "/post/monday-com-enterprise-pricing", statusCode: 301 },
   // A Wix slug (src/redirects.ts) that pointed at the silver-partner post,
   // sent straight to the final page so it is one hop, not two.
   { source: "/post/fruition-services-becomes-an-official-monday-silver-partner", destination: "/certifications-and-awards", statusCode: 301 },

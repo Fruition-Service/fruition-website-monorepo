@@ -89,4 +89,6 @@ export const REDIRECTED_POST_SLUGS: ReadonlySet<string> = new Set([
   "fruition-monday-gold-partnership",
   "monday-partners-us-fruition",
   "fruition-goes-global-uk",
+  "mondaycom-enterprise-pricing-plan-vs-pro",
+  "monday-com-pro-vs-enterprise",
 ])
