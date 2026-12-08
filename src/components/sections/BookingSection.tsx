@@ -8,6 +8,12 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import type { ChangeEvent, CSSProperties, ReactNode } from "react"
 import { useOfficeStrap } from "@/components/OfficeStrapProvider"
 import { useSiteCopy } from "@/components/SiteCopyProvider"
+import { useExperimentVariant } from "@/lib/experiments/useExperimentVariant"
+import {
+  BOOKING_SHORT_FORM_FLAG,
+  exposeBookingShortForm,
+  isBookingShortFormVariant,
+} from "@/lib/experiments/bookingShortForm"
 
 /**
  * Unified contact + booking section — dark brand band, big left copy, and a
@@ -677,6 +683,15 @@ export function BookingCard({ duration, askTeamSize, calendlyUrl, forceRegion, t
   /** On a fixed desk, the one consultant every slot belongs to. */
   const [deskHost, setDeskHost] = useState<{ name: string; photoUrl?: string | null } | null>(null)
 
+  // A/B test `booking-short-form` (see lib/experiments/bookingShortForm.ts):
+  // in the short arm the details step asks for name, email and company, and the
+  // platform chips and message sit behind the optional-details toggle. Control
+  // is the step as it was.
+  const shortForm = useExperimentVariant(BOOKING_SHORT_FORM_FLAG, isBookingShortFormVariant) === "short"
+  useEffect(() => {
+    if (step === 2) exposeBookingShortForm()
+  }, [step])
+
   /* auto-detect timezone once. Set in an effect, not a lazy initial state, so
      server and client render the same thing on first paint. */
   useEffect(() => {
@@ -772,7 +787,7 @@ export function BookingCard({ duration, askTeamSize, calendlyUrl, forceRegion, t
         ? "Check your work email to continue"
         : !f.company?.trim()
           ? "Add your company to continue"
-          : platforms.length === 0
+          : platforms.length === 0 && !shortForm
             ? "Pick what we should prepare for"
             : null
   const ready = missing === null
@@ -823,6 +838,13 @@ export function BookingCard({ duration, askTeamSize, calendlyUrl, forceRegion, t
     if (!ready || !slot || sending) return
     setSending(true)
     setSubmitError("")
+    // Mid-funnel signal for the booking A/B test: the details were valid and
+    // sent on, before the visitor confirms on the calendar.
+    try {
+      window.posthog?.capture("booking_details_submitted", { page_path: window.location.pathname })
+    } catch {
+      // Analytics must never break the booking flow.
+    }
     try {
       const r = await fetch("/api/scheduling/lead", {
         method: "POST",
@@ -934,6 +956,40 @@ export function BookingCard({ duration, askTeamSize, calendlyUrl, forceRegion, t
   /* ---- step 2: details, slot pinned on top ---- */
   if (step === 2 && slot && dayKey) {
     const dd = partsOf(dayKey)
+    // Asked up front in control: the one thing that most changes how the call
+    // goes. In the short arm of `booking-short-form` both sit behind the toggle.
+    const prepareBlock = (
+      <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
+        <span id="prepare-for" style={label}>{t("card-prepare")}</span>
+        <div role="group" aria-labelledby="prepare-for" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          {PLATFORMS.map(({ name, logo }) => (
+            <button
+              key={name} type="button" aria-pressed={platforms.includes(name)}
+              onClick={() => setPlatforms((prev) => prev.includes(name) ? prev.filter((n) => n !== name) : [...prev, name])}
+              style={chip(platforms.includes(name))}
+            >
+              {logo && (
+                // Decorative: the chip already names the product, so an alt
+                // would just have a screen reader say it twice.
+                <Image src={logo} alt="" aria-hidden width={16} height={16} unoptimized
+                  style={{ width: 15, height: 15, objectFit: "contain", flex: "none" }} />
+              )}
+              {name}
+            </button>
+          ))}
+        </div>
+      </div>
+    )
+    const messageBlock = (
+      <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+        <label htmlFor="message" style={label}>{t("card-message")}</label>
+        <textarea
+          id="message" name="message" rows={3} value={f.message || ""} onChange={onField}
+          placeholder="We run sales in spreadsheets and quotes in email…"
+          style={{ ...field, height: "auto", padding: "12px 16px", resize: "vertical", lineHeight: 1.55 }}
+        />
+      </div>
+    )
     return (
       <form
         onSubmit={(e) => { e.preventDefault(); onContinue() }}
@@ -966,43 +1022,16 @@ export function BookingCard({ duration, askTeamSize, calendlyUrl, forceRegion, t
             <Field label={t("card-field-email")} name="email" type="email" placeholder="you@company.com" value={f.email || ""} onChange={onField} error={emailError} />
             <Field label={t("card-field-company")} name="company" placeholder="Acme Pty Ltd" value={f.company || ""} onChange={onField} />
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
-            <span id="prepare-for" style={label}>{t("card-prepare")}</span>
-            <div role="group" aria-labelledby="prepare-for" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-              {PLATFORMS.map(({ name, logo }) => (
-                <button
-                  key={name} type="button" aria-pressed={platforms.includes(name)}
-                  onClick={() => setPlatforms((prev) => prev.includes(name) ? prev.filter((n) => n !== name) : [...prev, name])}
-                  style={chip(platforms.includes(name))}
-                >
-                  {logo && (
-                    // Decorative: the chip already names the product, so an alt
-                    // would just have a screen reader say it twice.
-                    <Image src={logo} alt="" aria-hidden width={16} height={16} unoptimized
-                      style={{ width: 15, height: 15, objectFit: "contain", flex: "none" }} />
-                  )}
-                  {name}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* The one thing that most changes how the call goes — asked up front,
-              not buried behind a disclosure. */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-            <label htmlFor="message" style={label}>{t("card-message")}</label>
-            <textarea
-              id="message" name="message" rows={3} value={f.message || ""} onChange={onField}
-              placeholder="We run sales in spreadsheets and quotes in email…"
-              style={{ ...field, height: "auto", padding: "12px 16px", resize: "vertical", lineHeight: 1.55 }}
-            />
-          </div>
+          {!shortForm && prepareBlock}
+          {!shortForm && messageBlock}
 
           {/* Everything the call can proceed without. Title and phone are
               genuinely useful to the consultant but asking for them up front
               makes a booking form look like a qualification form. */}
           {showOptional && (
             <div style={{ display: "flex", flexDirection: "column", gap: 14, paddingTop: 2 }}>
+              {shortForm && prepareBlock}
+              {shortForm && messageBlock}
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
                 <Field label="Title" name="title" placeholder="Head of Operations" value={f.title || ""} onChange={onField} />
                 <Field label="Phone" name="phone" placeholder="+61 400 000 000" value={f.phone || ""} onChange={onField} />
@@ -1023,6 +1052,7 @@ export function BookingCard({ duration, askTeamSize, calendlyUrl, forceRegion, t
           <button type="button" onClick={() => setShowOptional((v) => !v)} style={{ alignSelf: "flex-start", background: "none", border: "none", padding: "2px 0", fontFamily: "var(--font-sans)", fontSize: 13, fontWeight: 600, color: "var(--cta-blue)", cursor: "pointer" }}>
             {showOptional
               ? "− Hide extra details"
+              : shortForm ? "+ Add details (optional)"
               : askTeamSize ? "+ Add title, phone or team size (optional)" : "+ Add title or phone (optional)"}
           </button>
         </div>

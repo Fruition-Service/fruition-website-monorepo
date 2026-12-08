@@ -37,9 +37,9 @@ import { VcBlogList, VcFaqHub, VcStories, VcFormEmbed, VcRemote, VcChannels, VcL
  * pageSpecific: true exists on that page only and renders with
  * data-page-specific. See docs/version-c.md "Page-specific sections".
  */
-function Section({ s, shared }: { s: VcSection; shared: VcSharedData | null }) {
+function Section({ s, shared, home = false }: { s: VcSection; shared: VcSharedData | null; home?: boolean }) {
   switch (s._type) {
-    case "vcHero": return <VcHero s={s} />
+    case "vcHero": return <VcHero s={s} homeExperiment={home} />
     case "vcLogos": return <VcLogos s={s} />
     case "vcSteps": return <VcSteps s={s} />
     case "vcCases": return <VcCases s={s} />
@@ -96,7 +96,7 @@ export async function VcPage({ path, slug, page: given }: { path: string; slug: 
   return (
     <div className={`vc vc-p-${slug}`} data-price-base={PAGE_PRICE_BASE[path]}>
       {(page.sections ?? []).map((s) => (
-        <Section key={s._key} s={s} shared={shared} />
+        <Section key={s._key} s={s} shared={shared} home={path === "/"} />
       ))}
     </div>
   )

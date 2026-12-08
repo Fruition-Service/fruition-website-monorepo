@@ -6,6 +6,13 @@ import CtaButton from "@/components/CtaButton"
 import { useReportStickyCtaBar } from "@/components/sections/StickyCtaContext"
 import { bookingHrefForPath } from "@/lib/bookingLink"
 import { BOOKING_SECTION_ID } from "@/lib/inPageBooking"
+import { useExperimentVariant } from "@/lib/experiments/useExperimentVariant"
+import {
+  STICKY_CTA_LINE_FLAG,
+  STICKY_CTA_TALK_HEADING,
+  exposeStickyCtaLine,
+  isStickyCtaLineVariant,
+} from "@/lib/experiments/stickyCtaLine"
 
 interface StickyCtaBarProps {
   /** Site-wide headline. Falls back to the copy the design ships with. */
@@ -84,6 +91,15 @@ export default function StickyCtaBar({
   // registers, already carries the same value.
   const ctaHref = bookingHrefForPath(href, pathname)
   const showing = Boolean(label) && Boolean(href) && visible && !dismissed
+  // A/B test `sticky-cta-line` (see lib/experiments/stickyCtaLine.ts). Control
+  // keeps the Site Settings heading; the bar is hidden until scrolled, so the
+  // swap is never seen.
+  const lineVariant = useExperimentVariant(STICKY_CTA_LINE_FLAG, isStickyCtaLineVariant)
+  const shownHeading = lineVariant === "talk" ? STICKY_CTA_TALK_HEADING : heading
+
+  useEffect(() => {
+    if (showing) exposeStickyCtaLine()
+  }, [showing])
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > showAfter && !bookingInView())
@@ -186,7 +202,7 @@ export default function StickyCtaBar({
               at level 2 with no H1 (ora.ai check content-no-js). Styling is
               fully explicit, so the rendered bar is unchanged. */}
           <p className="m-0 min-w-0 flex-1 pt-2 text-[19px] leading-[1.35] font-semibold tracking-[-0.01em] text-white md:pt-[5px] md:text-[23px] md:leading-[1.3] lg:pt-0 lg:text-[clamp(19px,1.6vw,23px)]" style={{ textWrap: "pretty" }}>
-            {heading}
+            {shownHeading}
           </p>
           {closeButton("lg:hidden", 15)}
         </div>
