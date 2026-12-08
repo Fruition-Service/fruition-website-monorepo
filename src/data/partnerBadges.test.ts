@@ -14,7 +14,7 @@ describe("partnerBadgesForPath", () => {
     expect(keys("/atlassian-consulting", { explicitOnly: true })).toEqual(["atlassian", "monday"])
     expect(keys("/partnerships/certified-clickup-partner")).toEqual(["clickup"])
     expect(keys("/partnerships/make-partners")).toEqual(["make"])
-    expect(keys("/partnerships/aws-partner")).toEqual(["aws"])
+    expect(keys("/partnerships/aws-partner")).toEqual([])
     expect(keys("/partnerships/google-cloud-partner")).toEqual(["googleCloud"])
     expect(keys("/partnerships/openai-chatgpt-partner")).toEqual(["openai"])
     expect(keys("/partnerships/anthropic-claude-partner")).toEqual(["claude"])

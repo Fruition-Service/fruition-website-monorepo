@@ -83,6 +83,8 @@ export interface VcPractitionersData extends Base {
   leader?: VcTeamMember | null
   leaderFacts?: { _key?: string; label?: string; value?: string }[]
   leaderPills?: string[]
+  /** This page's own heading when it names a leader, replacing the shared "Founded by an ex-monday.com alumni." */
+  leaderHeading?: string
 }
 export interface VcBookingData extends Base {
   _type: "vcBooking"; badge?: string; heading?: string; lead?: string; calTitle?: string; tag?: string

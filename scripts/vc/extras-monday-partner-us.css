@@ -10,3 +10,9 @@
 @media (min-width:1024px){
   .vc .ogrid>.omap{aspect-ratio:auto;min-width:0;min-height:440px}
 }
+
+/* monday 2918501227 (Vadim, 3 Dec 2026), extended to every region page: below 1024px the
+   hero image took most of the first screen, so it is hidden there; desktop keeps it. */
+@media (max-width:1023px){
+  .vc-p-monday-partner-us .hero .hero-art{display:none}
+}

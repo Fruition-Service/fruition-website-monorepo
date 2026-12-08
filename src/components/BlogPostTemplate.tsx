@@ -67,6 +67,8 @@ export interface BlogPostData {
   author?: string
   authorPhotoUrl?: string
   publishedAt?: string
+  /** Sanity `_updatedAt`: moves every time the post is saved and published. */
+  updatedAt?: string
   coverImage?: SanityImage
   excerpt?: string
   seoDescription?: string
@@ -105,6 +107,16 @@ const OTHER_CATEGORY = "General"
 function formatDate(iso?: string): string {
   if (!iso) return ""
   return new Date(iso).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
+}
+
+/**
+ * The date to show as "Last updated", or undefined for a post that was never
+ * edited after publishing (saved within a day of its published date).
+ */
+function lastUpdated(post: Pick<BlogPostData, "publishedAt" | "updatedAt">): string | undefined {
+  if (!post.publishedAt || !post.updatedAt) return undefined
+  const gap = new Date(post.updatedAt).getTime() - new Date(post.publishedAt).getTime()
+  return gap > 24 * 60 * 60 * 1000 ? post.updatedAt : undefined
 }
 
 function estimateReadingTime(body?: PortableTextBlock[]): string {
@@ -382,6 +394,14 @@ function Hero({ post, url, readingTime }: { post: BlogPostData; url: string; rea
                 </dd>
               </div>
             )}
+            {lastUpdated(post) && (
+              <div>
+                <dt className="label">Last updated</dt>
+                <dd>
+                  <time dateTime={lastUpdated(post)}>{formatDate(lastUpdated(post))}</time>
+                </dd>
+              </div>
+            )}
             <div>
               <dt className="label">Reading time</dt>
               <dd>{readingTime}</dd>
@@ -556,6 +576,7 @@ export default function BlogPostTemplate({ post, relatedPosts = [], closing }: B
     ...(post.excerpt ? { description: post.excerpt } : {}),
     ...(post.author ? { author: { "@type": "Person", name: post.author } } : {}),
     ...(post.publishedAt ? { datePublished: post.publishedAt } : {}),
+    ...(lastUpdated(post) ? { dateModified: lastUpdated(post) } : {}),
     publisher: { "@type": "Organization", name: "Fruition" },
   }
 

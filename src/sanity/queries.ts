@@ -68,6 +68,7 @@ export async function getBlogPostBySlug(slug: string) {
       title,
       "slug": slug.current,
       publishedAt,
+      "updatedAt": _updatedAt,
       author,
       excerpt,
       "coverImage": coalesce(coverImage, mainImage, featuredImage, heroImage, body[_type == "image"][0]),
