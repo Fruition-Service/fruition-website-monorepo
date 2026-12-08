@@ -67,18 +67,18 @@ export async function POST(req: Request, ctx: Ctx) {
     return rpcError(-32700, "Parse error", 400);
   }
 
-  const ctx = { ip: clientIp(req), country: req.headers.get("cf-ipcountry") ?? undefined };
+  const caller = { ip: clientIp(req), country: req.headers.get("cf-ipcountry") ?? undefined };
 
   if (Array.isArray(body)) {
     if (!body.length || body.length > MAX_BATCH) return rpcError(-32600, "Invalid Request", 400);
     const replies: RpcResponse[] = [];
     for (const m of body) {
-      const r = await handleMessage(m, ctx);
+      const r = await handleMessage(m, caller);
       if (r) replies.push(r);
     }
     return replies.length ? json(replies) : new Response(null, { status: 202, headers: CORS });
   }
 
-  const reply = await handleMessage(body, ctx);
+  const reply = await handleMessage(body, caller);
   return reply ? json(reply) : new Response(null, { status: 202, headers: CORS });
 }
