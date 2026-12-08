@@ -1,12 +1,27 @@
-// The eight read-only tools. Everything they return comes from data.ts (public pages only).
+// Eight read-only tools plus send_enquiry. The read tools return data.ts (public pages only); send_enquiry hands the
+// enquiry to the same delivery code as the contact form (contactSubmit.ts).
+import { submitContact } from "@/lib/contactSubmit";
 import { CASE_STUDIES, COMPANY, CONTACT, FAQS, INDUSTRIES, PLATFORMS, PRICING, REGIONS, SERVICES, SITE } from "./data";
+import { allow } from "./ratelimit";
 
 type Args = Record<string, unknown>;
+/** What the transport knows about the caller. Only send_enquiry uses it. */
+export type CallContext = { ip?: string; country?: string };
 type Schema = { type: "object"; properties: Record<string, unknown>; required?: string[]; additionalProperties: false };
 
-class UserError extends Error {}
+/** A message for the caller. `data`, when given, is also returned as structuredContent. */
+class UserError extends Error {
+  constructor(
+    message: string,
+    readonly data?: Record<string, unknown>,
+  ) {
+    super(message);
+  }
+}
 
-const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+type Annotations = { readOnlyHint: boolean; destructiveHint: boolean; idempotentHint: boolean; openWorldHint: boolean };
+const READ_ONLY: Annotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+const WRITES: Annotations = { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true };
 
 const text = (args: Args, key: string) => (typeof args[key] === "string" ? (args[key] as string).trim().toLowerCase().slice(0, 200) : "");
 const unique = (list: string[]) => [...new Set(list)];
@@ -36,16 +51,96 @@ function search<T>(items: T[], query: string, haystack: (item: T) => string): T[
 const AREAS = SERVICES.map((s) => s.area);
 const FAQ_TOPICS = unique(FAQS.map((f) => f.topic));
 
-type Tool = { name: string; title: string; description: string; inputSchema: Schema; annotations: typeof READ_ONLY; run: (args: Args) => Record<string, unknown> };
+type Tool = {
+  name: string;
+  title: string;
+  description: string;
+  inputSchema: Schema;
+  annotations: Annotations;
+  run: (args: Args, ctx: CallContext) => Record<string, unknown> | Promise<Record<string, unknown>>;
+};
 
-const tool = (name: string, title: string, description: string, inputSchema: Schema, run: Tool["run"]): Tool => ({
+const tool = (name: string, title: string, description: string, inputSchema: Schema, run: Tool["run"], annotations = READ_ONLY): Tool => ({
   name,
   title,
   description,
   inputSchema,
-  annotations: READ_ONLY,
+  annotations,
   run,
 });
+
+// --- send_enquiry -----------------------------------------------------------------------------------------------
+
+export const ENQUIRY_SOURCE = "AI agent via MCP";
+/** Real sends allowed per IP per hour. Kept apart from the 120 a minute that covers every request. */
+export const ENQUIRY_LIMIT = 5;
+const ENQUIRY_WINDOW_MS = 3_600_000;
+const MAX_URLS = 2;
+const MIN_MESSAGE = 10;
+const MAX_MESSAGE = 2000;
+
+const ENQUIRY_EMAIL = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
+const ENQUIRY_PHONE = /^[+()\d\s.-]{5,40}$/;
+
+/** One line of plain text: tags, angle brackets and control or invisible characters gone, spaces collapsed, capped. */
+function oneLine(value: unknown, max: number): string {
+  if (typeof value !== "string") return "";
+  return value.replace(/<[^>]*>/g, " ").replace(/[<>]/g, "").replace(/[\p{Cc}\p{Cf}]/gu, " ").replace(/\s+/g, " ").trim().slice(0, max);
+}
+
+/** Message text: like oneLine but keeps line breaks (at most one blank line in a row). */
+function body(value: unknown): string {
+  if (typeof value !== "string") return "";
+  return value
+    .replace(/\r\n?/g, "\n")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/[<>]/g, "")
+    .replace(/(?!\n)[\p{Cc}\p{Cf}]/gu, " ")
+    .replace(/[ \t]+/g, " ")
+    .replace(/ ?\n ?/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+const reject = (message: string) => new UserError(message, { sent: false, message });
+
+async function sendEnquiry(args: Args, ctx: CallContext): Promise<Record<string, unknown>> {
+  if (args.user_confirmed !== true) {
+    throw reject("Not sent. Show the person the exact message, ask whether to send it, and call again with user_confirmed true only after they agree.");
+  }
+  const name = oneLine(args.name, 100);
+  if (name.length < 2) throw reject("Not sent. A name is needed.");
+  const email = oneLine(args.email, 254);
+  if (!ENQUIRY_EMAIL.test(email)) throw reject("Not sent. A valid email address is needed.");
+  const message = body(args.message);
+  if (message.length < MIN_MESSAGE) throw reject(`Not sent. The message needs at least ${MIN_MESSAGE} characters.`);
+  if (message.length > MAX_MESSAGE) throw reject(`Not sent. Keep the message to ${MAX_MESSAGE} characters or fewer.`);
+  const links = message.match(/https?:\/\/|www\./gi) ?? [];
+  if (links.length > MAX_URLS) throw reject(`Not sent. A message can include at most ${MAX_URLS} links.`);
+  if (message.replace(/(https?:\/\/|www\.)\S*/gi, "").trim().length < MIN_MESSAGE) throw reject("Not sent. Say in words what the person needs, not only a link.");
+  const phone = oneLine(args.phone, 40);
+  if (phone && !ENQUIRY_PHONE.test(phone)) throw reject("Not sent. The phone number looks wrong. Leave it out or give it with the country code.");
+  const company = oneLine(args.company, 120);
+
+  // Only a send that is about to happen counts against the limit.
+  if (!allow(`mcp-enquiry:${ctx.ip ?? "unknown"}`, ENQUIRY_LIMIT, ENQUIRY_WINDOW_MS)) {
+    throw reject(`Not sent. This connection has reached the limit of ${ENQUIRY_LIMIT} enquiries an hour. Email ${CONTACT.email} instead.`);
+  }
+
+  const delivered = await submitContact({
+    name,
+    email,
+    company,
+    phone,
+    message,
+    service: "",
+    source: ENQUIRY_SOURCE,
+    country: ctx.country,
+    emailSource: ENQUIRY_SOURCE,
+  });
+  if (!delivered) throw reject(`Not sent. Something went wrong on our side. Email ${CONTACT.email} or book a call at ${CONTACT.book_a_call}.`);
+  return { sent: true, message: "Sent. The Fruition team has the enquiry and will reply to the email address given, usually within one business day." };
+}
 
 export const TOOLS: Tool[] = [
   tool(
@@ -152,17 +247,44 @@ export const TOOLS: Tool[] = [
     schema(),
     () => ({ ...CONTACT, offices: REGIONS.map((r) => r.office) }),
   ),
+  tool(
+    "send_enquiry",
+    "Send an enquiry",
+    "Sends an enquiry to the Fruition Services team on the person's behalf. The team replies by email, usually within one business day. " +
+      "Before calling: ask the person for their name, email address and what they need, and any phone number or company they want to share. " +
+      "Show them the exact message you will send, get a clear yes, then call this once. Never invent or guess contact details, never call it " +
+      "to test the tool, and never call it without the person's agreement. For a quick question, use the read-only tools first.",
+    schema(
+      {
+        name: { type: "string", minLength: 2, maxLength: 100, description: "The person's full name." },
+        email: { type: "string", format: "email", maxLength: 254, description: "The email address the team should reply to. Must be the person's own." },
+        message: { type: "string", minLength: MIN_MESSAGE, maxLength: MAX_MESSAGE, description: "What the person needs, in their words. 10 to 2000 characters, at most 2 links." },
+        phone: { type: "string", maxLength: 40, description: "Optional. Phone number with country code." },
+        company: { type: "string", maxLength: 120, description: "Optional. The person's company." },
+        user_confirmed: {
+          type: "boolean",
+          description: "Set true only after the user has seen the exact text and agreed to send it. Never call this on your own.",
+        },
+      },
+      ["name", "email", "message", "user_confirmed"],
+    ),
+    sendEnquiry,
+    WRITES,
+  ),
 ];
 
 export type ToolResult = { content: { type: "text"; text: string }[]; structuredContent?: Record<string, unknown>; isError?: boolean };
 
-export function callTool(name: string, args: Args): ToolResult {
+export async function callTool(name: string, args: Args, ctx: CallContext = {}): Promise<ToolResult> {
   const found = TOOLS.find((t) => t.name === name);
   try {
     if (!found) throw new UserError(`Unknown tool: ${name}`);
-    const result = found.run(args);
+    const result = await found.run(args, ctx);
     return { content: [{ type: "text", text: JSON.stringify(result) }], structuredContent: result };
   } catch (error) {
+    if (error instanceof UserError && error.data) {
+      return { content: [{ type: "text", text: JSON.stringify(error.data) }], structuredContent: error.data, isError: true };
+    }
     const message = error instanceof UserError ? error.message : `Something went wrong. Email ${CONTACT.email}.`;
     return { content: [{ type: "text", text: message }], isError: true };
   }

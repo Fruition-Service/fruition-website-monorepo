@@ -1,4 +1,4 @@
-// Public, read-only MCP server (Streamable HTTP, JSON) at /api/mcp, with its server card at /api/mcp/server-card.
+// Public MCP server, read-only except the send_enquiry tool (Streamable HTTP, JSON) at /api/mcp, with its server card at /api/mcp/server-card.
 // One optional catch-all route serves both, which keeps the Worker bundle small (docs/architecture.md section 7.3).
 import { SERVER_CARD } from "@/lib/mcp/card";
 import { SITE } from "@/lib/mcp/data";
@@ -67,12 +67,18 @@ export async function POST(req: Request, ctx: Ctx) {
     return rpcError(-32700, "Parse error", 400);
   }
 
+  const caller = { ip: clientIp(req), country: req.headers.get("cf-ipcountry") ?? undefined };
+
   if (Array.isArray(body)) {
     if (!body.length || body.length > MAX_BATCH) return rpcError(-32600, "Invalid Request", 400);
-    const replies = body.map((m) => handleMessage(m)).filter((r): r is RpcResponse => r !== null);
+    const replies: RpcResponse[] = [];
+    for (const m of body) {
+      const r = await handleMessage(m, caller);
+      if (r) replies.push(r);
+    }
     return replies.length ? json(replies) : new Response(null, { status: 202, headers: CORS });
   }
 
-  const reply = handleMessage(body);
+  const reply = await handleMessage(body, caller);
   return reply ? json(reply) : new Response(null, { status: 202, headers: CORS });
 }
