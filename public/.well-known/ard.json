@@ -75,7 +75,7 @@
       "displayName": "Fruition Services contact and booking",
       "type": "text/html",
       "url": "https://www.fruitionservices.io/contact-us",
-      "description": "Email, regional phone numbers and a 30-minute consultation booking form, intended for a human to complete. The public MCP server at https://www.fruitionservices.io/api/mcp is read-only except its send_enquiry tool, which sends an enquiry to the team once the user has agreed to it.",
+      "description": "Email, regional phone numbers and a 30-minute consultation booking form, intended for a human to complete. The public MCP server at https://www.fruitionservices.io/api/mcp is read-only except send_enquiry and book_call, which send an enquiry or book a discovery call once the user has agreed to it.",
       "tags": ["contact", "booking", "referral"],
       "representativeQueries": [
         "how do I contact Fruition Services",

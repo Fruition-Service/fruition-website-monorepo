@@ -3,6 +3,13 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const submitContact = vi.hoisted(() => vi.fn(async () => true));
 vi.mock("@/lib/contactSubmit", () => ({ submitContact }));
+// Two free slots: one in an hour or so, one a day later. Calendly itself is never called.
+const SLOT_A = vi.hoisted(() => new Date(Math.ceil((Date.now() + 2 * 3_600_000) / 1_800_000) * 1_800_000).toISOString());
+const SLOT_B = vi.hoisted(() => new Date(Date.parse(SLOT_A) + 86_400_000).toISOString());
+const getAvailableSlots = vi.hoisted(() => vi.fn(async (_region: string) => [SLOT_A, SLOT_B].map((start) => ({ start, url: "https://calendly.com/x" }))));
+vi.mock("@/lib/calendlyClient", () => ({ getAvailableSlots }));
+const pushSchedulerLead = vi.hoisted(() => vi.fn(async (_lead: unknown) => "123"));
+vi.mock("@/lib/leadNotify", async (importOriginal) => ({ ...(await importOriginal<typeof import("@/lib/leadNotify")>()), pushSchedulerLead }));
 
 import { GET, POST } from "@/app/api/mcp/[[...path]]/route";
 import { SITE } from "./data";
@@ -14,13 +21,16 @@ const post = (body: string, path?: string[]) => POST(new Request(`${SITE}/api/mc
 const rpc = (method: string, params?: unknown) => JSON.stringify({ jsonrpc: "2.0", id: 1, method, params });
 
 describe("fruition MCP server", () => {
-  it("initialises and lists eight read-only tools and send_enquiry", async () => {
+  it("initialises and lists nine read-only tools, send_enquiry and book_call", async () => {
     const init = await (await post(rpc("initialize", { protocolVersion: "2025-06-18" }))).json();
     expect(init.result.protocolVersion).toBe("2025-06-18");
     const list = await (await post(rpc("tools/list"))).json();
-    expect(list.result.tools).toHaveLength(9);
+    expect(list.result.tools).toHaveLength(11);
     for (const t of list.result.tools) {
-      if (t.name === "send_enquiry") {
+      if (t.name === "book_call") {
+        expect(t.annotations.readOnlyHint).toBe(false);
+        expect(t.inputSchema.required).toEqual(["start", "timezone", "region", "name", "email", "user_confirmed"]);
+      } else if (t.name === "send_enquiry") {
         expect(t.title).toBe("Send an enquiry");
         expect(t.annotations).toEqual({ readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true });
         expect(t.inputSchema.required).toEqual(["name", "email", "message", "user_confirmed"]);
@@ -138,5 +148,81 @@ describe("send_enquiry", () => {
     const result = await call(good);
     expect(result.isError).toBe(true);
     expect(result.structuredContent?.sent).toBe(false);
+  });
+});
+
+describe("send_enquiry routing", () => {
+  it("prefers the person's country or timezone over the agent's connection", async () => {
+    submitContact.mockClear();
+    const good = { name: "Sam Lee", email: "sam@example.com", message: "We want help setting up monday.com for our sales team.", user_confirmed: true };
+    await callTool("send_enquiry", { ...good, country: "sg" }, { ip: "10.1.1.1", country: "US" });
+    expect(submitContact).toHaveBeenLastCalledWith(expect.objectContaining({ country: "SG", timezone: undefined }));
+    await callTool("send_enquiry", { ...good, timezone: "Europe/London" }, { ip: "10.1.1.2", country: "US" });
+    expect(submitContact).toHaveBeenLastCalledWith(expect.objectContaining({ country: undefined, timezone: "Europe/London" }));
+    await callTool("send_enquiry", good, { ip: "10.1.1.3", country: "US" });
+    expect(submitContact).toHaveBeenLastCalledWith(expect.objectContaining({ country: "US" }));
+  });
+});
+
+describe("booking", () => {
+  let n = 0;
+  const ip = () => `10.2.0.${++n}`;
+  const good = { start: SLOT_A, timezone: "Asia/Singapore", region: "SEA", name: "Sam Lee", email: "sam@example.com", company: "Acme", services: ["monday.com"], message: "CRM for 20 people", user_confirmed: true };
+
+  beforeEach(() => {
+    pushSchedulerLead.mockClear();
+    getAvailableSlots.mockClear();
+  });
+
+  it("lists free times in the person's zone for their region", async () => {
+    const r = (await callTool("get_booking_times", { timezone: "Asia/Singapore" }, { ip: ip(), country: "US" })).structuredContent as Record<string, unknown>;
+    expect(r.region).toBe("SEA");
+    expect(getAvailableSlots).toHaveBeenCalledWith("SEA");
+    expect(r.timezone).toBe("Asia/Singapore");
+    const times = r.times as { start: string; local: string }[];
+    expect(times.map((t) => t.start)).toEqual([SLOT_A, SLOT_B]);
+    expect(times[0].local).toMatch(/\d{2}:\d{2}$/);
+    const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Singapore" }).format(new Date(SLOT_B));
+    const one = (await callTool("get_booking_times", { region: "UK", date: day, timezone: "Asia/Singapore" }, { ip: ip() })).structuredContent as { region: string; times: { start: string }[] };
+    expect(one.region).toBe("UK");
+    expect(one.times.map((t) => t.start)).toEqual([SLOT_B]);
+  });
+
+  it("records the lead and returns the prefilled Calendly link for that slot", async () => {
+    const result = await callTool("book_call", good, { ip: ip(), country: "US" });
+    expect(result.isError).toBeUndefined();
+    const r = result.structuredContent as Record<string, string>;
+    expect(r.confirm_url).toMatch(/^https:\/\/calendly\.com\//);
+    expect(r.confirm_url).toContain("email=sam%40example.com");
+    expect(JSON.stringify(r)).not.toMatch(/monday\.com\/boards|[\u2013\u2014]/);
+    expect(pushSchedulerLead).toHaveBeenCalledTimes(1);
+    expect(pushSchedulerLead).toHaveBeenCalledWith(
+      expect.objectContaining({ name: "Sam Lee", email: "sam@example.com", company: "Acme", region: "SEA", source: "AI agent via MCP", meetingStart: SLOT_A, timezone: "Asia/Singapore" }),
+    );
+  });
+
+  it("refuses without consent, a free slot or valid details, and records nothing", async () => {
+    const bad: Record<string, unknown>[] = [
+      { ...good, user_confirmed: "true" },
+      { ...good, region: "MARS" },
+      { ...good, timezone: "Not/AZone" },
+      { ...good, start: new Date(Date.parse(SLOT_A) + 15 * 60_000).toISOString() },
+      { ...good, start: "2020-01-01T00:00:00Z" },
+      { ...good, email: "nope" },
+      { ...good, phone: "call me" },
+    ];
+    for (const args of bad) {
+      const result = await callTool("book_call", args, { ip: ip() });
+      expect(result.isError, JSON.stringify(args)).toBe(true);
+      expect(result.structuredContent?.booked).toBe(false);
+    }
+    expect(pushSchedulerLead).not.toHaveBeenCalled();
+  });
+
+  it("limits bookings to five an hour per IP", async () => {
+    const same = "10.3.3.3";
+    for (let i = 0; i < 5; i++) expect((await callTool("book_call", good, { ip: same })).isError, `booking ${i + 1}`).toBeUndefined();
+    expect((await callTool("book_call", good, { ip: same })).isError).toBe(true);
+    expect(pushSchedulerLead).toHaveBeenCalledTimes(5);
   });
 });

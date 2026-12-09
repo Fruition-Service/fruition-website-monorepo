@@ -37,6 +37,8 @@ export interface ContactSubmission {
   source: string
   /** ISO 3166-1 alpha-2 visitor country (Cloudflare's cf-ipcountry), drives regional routing */
   country?: string
+  /** IANA timezone, for regional routing when there is no country */
+  timezone?: string
   /** When set, the notification email carries a Source row with this text */
   emailSource?: string
 }
@@ -122,6 +124,7 @@ export async function submitContact(s: ContactSubmission): Promise<boolean> {
     company: company || undefined,
     source,
     country: s.country,
+    timezone: s.timezone,
     fields,
   }
   const mondayId = await pushToMonday(lead)

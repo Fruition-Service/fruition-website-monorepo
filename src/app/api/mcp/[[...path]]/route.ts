@@ -1,4 +1,4 @@
-// Public MCP server, read-only except the send_enquiry tool (Streamable HTTP, JSON) at /api/mcp, with its server card at /api/mcp/server-card.
+// Public MCP server, read-only except the send_enquiry and book_call tools (Streamable HTTP, JSON) at /api/mcp, with its server card at /api/mcp/server-card.
 // One optional catch-all route serves both, which keeps the Worker bundle small (docs/architecture.md section 7.3).
 import { SERVER_CARD } from "@/lib/mcp/card";
 import { SITE } from "@/lib/mcp/data";
