@@ -379,6 +379,12 @@
 .vc .audit::after{content:"";position:absolute;right:-48px;top:78%;width:440px;height:400px;transform:translateY(-50%) rotate(-8deg);background:url(/vc/fruit-mark.svg) no-repeat center/contain;opacity:.09;pointer-events:none}
 @media (max-width:767px){.vc .audit::after{width:300px;height:280px;right:-80px;top:auto;bottom:-60px;transform:rotate(-8deg)}}
 
+/* slim, quiet CTA high in the article (monday 2933588514) */
+.vc .slim-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:32px 0;padding:14px 20px;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r4)}
+.vc .slim-cta p{margin:0;font-size:15px;line-height:1.4;color:var(--ink)}
+.vc .slim-cta a{flex:none;font:500 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.02em;color:var(--accent);min-height:44px;display:inline-flex;align-items:center}
+.vc .slim-cta a:hover{color:var(--accent-press)}
+@media (max-width:767px){.vc .slim-cta{flex-direction:column;align-items:flex-start;gap:0;padding:14px 16px}}
 .vc .soc{display:flex;gap:5px;flex-wrap:wrap}
 .vc .soc a{width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:background .2s,transform .2s}
 .vc .soc a:hover{background:var(--accent-tint);transform:translateY(-1px)}

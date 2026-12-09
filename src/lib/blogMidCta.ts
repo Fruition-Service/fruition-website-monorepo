@@ -114,3 +114,24 @@ const COPY_BY_SLUG: Record<string, MidCtaCopy> = {
 export function midCtaCopyFor(post: PostTopic): MidCtaCopy | null {
   return (post.slug && COPY_BY_SLUG[post.slug]) || null
 }
+
+/** Posts shorter than this get no slim CTA near the top. */
+export const SLIM_CTA_MIN_BLOCKS = 6
+
+/**
+ * Index to insert the slim, high CTA before (monday 2933588514): the first safe
+ * gap at or after the third block, no later than a quarter of the way in, and
+ * always before the mid-article band. Returns -1 when the post is too short or
+ * has no safe gap.
+ */
+export function slimCtaIndex<T extends BodyNode>(body: T[] | undefined | null, midIndex = -1): number {
+  if (!body || body.length < SLIM_CTA_MIN_BLOCKS) return -1
+  const n = body.length
+  const lo = 3
+  const hi = Math.max(lo, Math.ceil(n * 0.25))
+  for (let i = lo; i <= hi && i < n; i++) {
+    if (midIndex >= 0 && i >= midIndex) return -1
+    if (canSplitAt(body, i)) return i
+  }
+  return -1
+}
