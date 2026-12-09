@@ -36,8 +36,17 @@ declare global {
   }
 }
 
-/** The class every CTA on the site carries, whatever renders it. */
-export const CTA_SELECTOR = "a.cta-btn, a[data-cta-variant]"
+/**
+ * What counts as a CTA, whatever renders it: the older `cta-btn` anchors, the
+ * Version C `btn` anchors (most pages since the 11 Nov rollout render only
+ * these), links that name their variant or location in a data attribute (the
+ * Implementation Calculator launcher), and any link to a booking section.
+ */
+export const CTA_SELECTOR =
+  'a.cta-btn, a.btn, a[data-cta-variant], a[data-cta-location], a[href$="#book"]'
+
+/** Version C `btn` modifier classes that name a variant; a bare `btn` is primary. */
+const BTN_VARIANTS = ["outline", "ghost", "inverse"]
 
 /**
  * Build the event for a clicked CTA anchor. Pure, so the payload shape the GA4
@@ -66,7 +75,14 @@ function isHidden(el: HTMLElement): boolean {
 function readLabel(anchor: HTMLAnchorElement): string {
   const labelEl = anchor.querySelector(".cta-btn-label")
   const clean = (text: string) => text.trim().replace(/\s+/g, " ")
-  if (!labelEl) return clean(anchor.textContent ?? "")
+  if (!labelEl) {
+    // Version C roll-up buttons repeat their text in an aria-hidden copy for the
+    // hover animation; read only what a screen reader would.
+    const copy = anchor.cloneNode(true) as HTMLAnchorElement
+    copy.querySelectorAll('[aria-hidden="true"]').forEach((el) => el.remove())
+    // Icon-only links (the launcher) carry their name in aria-label.
+    return clean(copy.textContent ?? "") || clean(anchor.getAttribute("aria-label") ?? "")
+  }
 
   const spans = Array.from(labelEl.children).filter(
     (c): c is HTMLElement => c instanceof HTMLElement,
@@ -86,7 +102,9 @@ export function ctaEventFromAnchor(anchor: HTMLAnchorElement): CtaClickEvent {
     Array.from(anchor.classList)
       .find((c) => c.startsWith("cta-btn-") && c !== "cta-btn-label" && c !== "cta-btn-icon")
       ?.replace("cta-btn-", "") ??
-    ""
+    (anchor.classList.contains("btn")
+      ? (BTN_VARIANTS.find((v) => anchor.classList.contains(v)) ?? "primary")
+      : "")
 
   // A button can name its own label (the Version C roll-up buttons repeat their
   // text inside, so reading it back would double it).

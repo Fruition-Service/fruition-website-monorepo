@@ -102,6 +102,35 @@ describe("ctaEventFromAnchor", () => {
     expect(ctaEventFromAnchor(el).href).toBe("/contact-us#book")
   })
 
+  // Version C pages render their CTAs as plain `btn` anchors with no data
+  // attribute. Missing them left cta_click at about one click in eight.
+  it("matches a Version C btn anchor and reads its roll-up label once", () => {
+    const el = anchor('<a href="#book" class="btn"><span class="roll"><span>Book a Consultation</span><span aria-hidden="true">Book a Consultation</span></span></a>')
+    expect(el.matches(CTA_SELECTOR)).toBe(true)
+    expect(ctaEventFromAnchor(el)).toEqual({
+      label: "Book a Consultation",
+      href: "#book",
+      variant: "primary",
+      location: "inline",
+    })
+  })
+
+  it("names the Version C btn modifier as the variant", () => {
+    expect(ctaEventFromAnchor(anchor('<a href="#services" class="btn outline">Explore</a>')).variant).toBe("outline")
+    expect(ctaEventFromAnchor(anchor('<a href="#book" class="btn inverse sm">Book</a>')).variant).toBe("inverse")
+  })
+
+  it("matches the icon-only launcher and names it from aria-label", () => {
+    const el = anchor('<a href="/ask-fruit/workspace" aria-label="Implementation Calculator" data-cta-location="ask-fruit-launcher"><span aria-hidden="true"></span></a>')
+    expect(el.matches(CTA_SELECTOR)).toBe(true)
+    expect(ctaEventFromAnchor(el).label).toBe("Implementation Calculator")
+  })
+
+  it("treats any link to a booking section as a CTA", () => {
+    expect(anchor('<a href="/contact-us#book" class="rounded-full">Book a call</a>').matches(CTA_SELECTOR)).toBe(true)
+    expect(anchor('<a href="/contact-us" class="nd-tab">Contact</a>').matches(CTA_SELECTOR)).toBe(false)
+  })
+
   // The roll-up buttons repeat their text for the hover animation, so a button
   // can name its own label; the home hero test relies on it.
   it("uses data-cta-label over the doubled roll-up text", () => {
