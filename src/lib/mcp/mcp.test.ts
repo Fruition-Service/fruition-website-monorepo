@@ -6,9 +6,9 @@ vi.mock("@/lib/contactSubmit", () => ({ submitContact }));
 // Two free slots: one in an hour or so, one a day later. Calendly itself is never called.
 const SLOT_A = vi.hoisted(() => new Date(Math.ceil((Date.now() + 2 * 3_600_000) / 1_800_000) * 1_800_000).toISOString());
 const SLOT_B = vi.hoisted(() => new Date(Date.parse(SLOT_A) + 86_400_000).toISOString());
-const getAvailableSlots = vi.hoisted(() => vi.fn(async (_region: string) => [SLOT_A, SLOT_B].map((start) => ({ start, url: "https://calendly.com/x" }))));
+const getAvailableSlots = vi.hoisted(() => vi.fn(async () => [SLOT_A, SLOT_B].map((start) => ({ start, url: "https://calendly.com/x" }))));
 vi.mock("@/lib/calendlyClient", () => ({ getAvailableSlots }));
-const pushSchedulerLead = vi.hoisted(() => vi.fn(async (_lead: unknown) => "123"));
+const pushSchedulerLead = vi.hoisted(() => vi.fn(async () => "123"));
 vi.mock("@/lib/leadNotify", async (importOriginal) => ({ ...(await importOriginal<typeof import("@/lib/leadNotify")>()), pushSchedulerLead }));
 
 import { GET, POST } from "@/app/api/mcp/[[...path]]/route";
