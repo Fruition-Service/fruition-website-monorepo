@@ -6,7 +6,7 @@ import Link from "next/link"
 import { urlFor } from "@/sanity/image"
 import { authorSlug } from "@/sanity/authorSlug"
 import { parseInlineMarkdown } from "@/lib/inlineMarkdown"
-import { midCtaCopyFor, splitBodyForMidCta } from "@/lib/blogMidCta"
+import { midArticleSplitIndex, midCtaCopyFor, slimCtaIndex, splitBodyForMidCta } from "@/lib/blogMidCta"
 import { extractBlogFaq, type BlogFaq } from "@/lib/blogFaq"
 import { answerToPlainText, generateFaqJsonLdFromPairs } from "@/lib/faqSchema"
 import { parseVideoUrl, videoEmbedSrc } from "@/lib/videoEmbed"
@@ -14,6 +14,7 @@ import ArticleBodyImage from "@/components/ArticleBodyImage"
 import YouTubeEmbed from "@/components/YouTubeEmbed"
 import BlogShareRow from "@/components/blog/BlogShareRow"
 import BlogAuditBand from "@/components/blog/BlogAuditBand"
+import BlogSlimCta from "@/components/blog/BlogSlimCta"
 import VcFaqTabs from "@/components/vc/sections/VcFaqTabs"
 import { VcClosing } from "@/components/vc/sections/basic"
 import { Badge } from "@/components/vc/primitives"
@@ -606,6 +607,8 @@ export default function BlogPostTemplate({ post, relatedPosts = [], closing }: B
   // One audit band per post: at the mid-article split on long posts, else at the end of the column.
   const { before, after, hasMidCta } = splitBodyForMidCta(body)
   const mid = midCtaCopyFor(post)
+  // A slim, quiet CTA sits higher up, above the mid-article band (or alone on posts with no band).
+  const slimAt = slimCtaIndex(body, hasMidCta ? midArticleSplitIndex(body) : -1)
   const band = <BlogAuditBand heading={mid?.heading} body={mid?.body} ctaLabel={mid?.ctaLabel} />
   const videos = (post.videoUrls ?? []).filter((u) => parseVideoUrl(u))
 
@@ -628,7 +631,15 @@ export default function BlogPostTemplate({ post, relatedPosts = [], closing }: B
         <div className="wrap ab-grid">
           <Toc entries={toc} />
           <article className="prose">
-            {before.length > 0 && <PortableText value={before} components={blogPortableTextComponents} />}
+            {slimAt > 0 ? (
+              <>
+                <PortableText value={body.slice(0, slimAt)} components={blogPortableTextComponents} />
+                <BlogSlimCta />
+                <PortableText value={body.slice(slimAt, hasMidCta ? before.length : body.length)} components={blogPortableTextComponents} />
+              </>
+            ) : (
+              before.length > 0 && <PortableText value={before} components={blogPortableTextComponents} />
+            )}
             {hasMidCta && band}
             {after.length > 0 && <PortableText value={after} components={blogPortableTextComponents} />}
             {videos.map((u, i) => (

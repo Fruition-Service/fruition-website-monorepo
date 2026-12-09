@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { MID_CTA_MIN_BLOCKS, midArticleSplitIndex, midCtaCopyFor, splitBodyForMidCta } from "./blogMidCta"
+import { MID_CTA_MIN_BLOCKS, midArticleSplitIndex, midCtaCopyFor, slimCtaIndex, splitBodyForMidCta } from "./blogMidCta"
 
 type Node = { _key: string; _type: string; style?: string; listItem?: string }
 const p = (k: string): Node => ({ _key: k, _type: "block", style: "normal" })
@@ -99,5 +99,31 @@ describe("midCtaCopyFor", () => {
     for (const slug of ["monday-ai-pricing-model-2026", "mondaycom-and-whatsapp-integration", "ai-adoption-framework"]) {
       expect(JSON.stringify(midCtaCopyFor({ slug }))).not.toMatch(/[\u2013\u2014]/)
     }
+  })
+})
+
+describe("slimCtaIndex", () => {
+  it("skips short posts", () => {
+    expect(slimCtaIndex(undefined)).toBe(-1)
+    expect(slimCtaIndex([p("a"), p("b"), p("c"), p("d")])).toBe(-1)
+  })
+
+  it("goes after the third block on a plain post", () => {
+    const body = Array.from({ length: 12 }, (_, i) => p(`b${i}`))
+    expect(slimCtaIndex(body, midArticleSplitIndex(body))).toBe(3)
+  })
+
+  it("never splits a list or follows a heading", () => {
+    const body = [p("a"), p("b"), h2("c"), p("d"), p("e"), p("f"), p("g"), p("h"), p("i"), p("j")]
+    // The only gap in range follows the heading, so there is no safe place.
+    expect(slimCtaIndex(body)).toBe(-1)
+    const list = [p("a"), p("b"), li("c"), li("d"), li("e"), p("f"), p("g"), p("h"), p("i"), p("j"), p("k"), p("l")]
+    // The only gap in range is inside the list.
+    expect(slimCtaIndex(list)).toBe(-1)
+  })
+
+  it("stays above the mid-article band", () => {
+    const body = Array.from({ length: 8 }, (_, i) => p(`b${i}`))
+    expect(slimCtaIndex(body, 3)).toBe(-1)
   })
 })
