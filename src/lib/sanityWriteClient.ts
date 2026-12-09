@@ -309,7 +309,8 @@ function splitTableRow(line: string): string[] {
   let s = line.trim()
   if (s.startsWith("|")) s = s.slice(1)
   if (s.endsWith("|")) s = s.slice(0, -1)
-  return s.split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, "|"))
+  // `<br>` is how portableTextToMarkdown writes a cell's line breaks (GFM rows are one line).
+  return s.split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, "|").replace(/\s*<br\s*\/?>\s*/gi, "\n"))
 }
 
 /** True for a GFM header/body separator like `| --- | :--: |`. */

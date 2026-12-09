@@ -64,9 +64,9 @@ function blockText(b: PTBlock): string {
   return (b.children ?? []).map((s) => spanToMd(s, b.markDefs ?? [])).join("")
 }
 
-/** Escape unescaped pipes so cell text survives the GFM row format. */
+/** Escape pipes and turn line breaks into `<br>` so cell text survives the one-line GFM row format. */
 function tableCell(cell: string): string {
-  return cell.replace(/\|/g, "\\|")
+  return cell.replace(/\|/g, "\\|").replace(/\n/g, "<br>")
 }
 
 export function portableTextToMarkdown(body: unknown): string {
