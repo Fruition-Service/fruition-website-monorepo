@@ -1,11 +1,16 @@
-// Eight read-only tools plus send_enquiry. The read tools return data.ts (public pages only); send_enquiry hands the
-// enquiry to the same delivery code as the contact form (contactSubmit.ts).
+// Read-only tools plus two that act. The read tools return data.ts (public pages only) and live booking times.
+// send_enquiry hands the enquiry to the same delivery code as the contact form (contactSubmit.ts); book_call records the
+// lead and builds the Calendly link exactly as the site's booking card does (bookingLead.ts).
+import { BOOKING_REGIONS, prepareBookingLead, resolveBookingRegion } from "@/lib/bookingLead";
+import { getAvailableSlots } from "@/lib/calendlyClient";
 import { submitContact } from "@/lib/contactSubmit";
+import { pushSchedulerLead, type LeadRegion } from "@/lib/leadNotify";
+import { REGION_BOOKING, SERVICE_CHOICES } from "@/lib/regionBooking";
 import { CASE_STUDIES, COMPANY, CONTACT, FAQS, INDUSTRIES, PLATFORMS, PRICING, REGIONS, SERVICES, SITE } from "./data";
 import { allow } from "./ratelimit";
 
 type Args = Record<string, unknown>;
-/** What the transport knows about the caller. Only send_enquiry uses it. */
+/** What the transport knows about the caller: the agent's connection, which is not always where the person is. */
 export type CallContext = { ip?: string; country?: string };
 type Schema = { type: "object"; properties: Record<string, unknown>; required?: string[]; additionalProperties: false };
 
@@ -104,6 +109,38 @@ function body(value: unknown): string {
 
 const reject = (message: string) => new UserError(message, { sent: false, message });
 
+/** A valid IANA timezone, or "" when absent or unknown. */
+function zone(value: unknown): string {
+  const z = oneLine(value, 64);
+  if (!z) return "";
+  try {
+    new Intl.DateTimeFormat("en", { timeZone: z });
+    return z;
+  } catch {
+    return "";
+  }
+}
+
+const countryCode = (value: unknown) => {
+  const c = oneLine(value, 2).toUpperCase();
+  return /^[A-Z]{2}$/.test(c) ? c : "";
+};
+
+/**
+ * Where the person is, for regional routing. A hosted agent (ChatGPT, Claude.ai) connects from its own servers, so the
+ * connection's country is only a last resort: the person's own country or timezone wins whenever the agent gives one.
+ */
+function personPlace(args: Args, ctx: CallContext): { country?: string; timezone?: string } {
+  const country = countryCode(args.country);
+  const timezone = zone(args.timezone);
+  return { country: country || (timezone ? undefined : ctx.country), timezone: timezone || undefined };
+}
+
+const PLACE_PROPS = {
+  country: { type: "string", minLength: 2, maxLength: 2, description: "Optional. The person's country as a two letter ISO code, for example AU, SG, GB or US. Decides which regional team replies." },
+  timezone: { type: "string", maxLength: 64, description: "Optional. The person's IANA timezone, for example Australia/Sydney." },
+};
+
 async function sendEnquiry(args: Args, ctx: CallContext): Promise<Record<string, unknown>> {
   if (args.user_confirmed !== true) {
     throw reject("Not sent. Show the person the exact message, ask whether to send it, and call again with user_confirmed true only after they agree.");
@@ -135,11 +172,125 @@ async function sendEnquiry(args: Args, ctx: CallContext): Promise<Record<string,
     message,
     service: "",
     source: ENQUIRY_SOURCE,
-    country: ctx.country,
+    ...personPlace(args, ctx),
     emailSource: ENQUIRY_SOURCE,
   });
   if (!delivered) throw reject(`Not sent. Something went wrong on our side. Email ${CONTACT.email} or book a call at ${CONTACT.book_a_call}.`);
   return { sent: true, message: "Sent. The Fruition team has the enquiry and will reply to the email address given, usually within one business day." };
+}
+
+// --- booking ----------------------------------------------------------------------------------------------------
+
+const REGION_NAMES: Record<LeadRegion, string> = {
+  APAC: "Australia and New Zealand",
+  SEA: "South-East Asia",
+  IND: "India and the UAE",
+  UK: "UK and Europe",
+  NA: "US and Canada",
+};
+const REGION_LIST = BOOKING_REGIONS.map((r) => `${r} ${REGION_NAMES[r]}`).join(", ");
+/** Live Calendly lookups per IP per hour: each one is several API calls. */
+const TIMES_LIMIT = 30;
+/** Bookings per IP per hour, as for enquiries. */
+const BOOKING_LIMIT = 5;
+
+/** "Wed 10 Dec 2026, 14:00" in the given zone, and the zone's YYYY-MM-DD for the same instant. */
+function inZone(iso: string, timeZone: string): { label: string; day: string } {
+  const d = new Date(iso);
+  const label = new Intl.DateTimeFormat("en-GB", { timeZone, weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(d);
+  const day = new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+  return { label, day };
+}
+
+async function getBookingTimes(args: Args, ctx: CallContext): Promise<Record<string, unknown>> {
+  const place = personPlace(args, ctx);
+  const region = resolveBookingRegion({ region: typeof args.region === "string" ? args.region : undefined, ...place });
+  const timezone = place.timezone ?? REGION_BOOKING[region].availabilityTimezone;
+  const date = typeof args.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(args.date) ? args.date : "";
+  const limit = typeof args.limit === "number" && Number.isFinite(args.limit) ? Math.min(50, Math.max(1, Math.floor(args.limit))) : 20;
+  const team = { region, team: REGION_NAMES[region], timezone, booking_page: CONTACT.book_a_call };
+
+  if (!allow(`mcp-times:${ctx.ip ?? "unknown"}`, TIMES_LIMIT, ENQUIRY_WINDOW_MS)) {
+    throw new UserError("Too many lookups from this connection this hour.", { ...team, times: [], message: `Too many lookups this hour. Book at ${CONTACT.book_a_call}.` });
+  }
+  const slots = await getAvailableSlots(region);
+  const times = slots
+    .map((s) => ({ start: s.start, ...inZone(s.start, timezone) }))
+    .filter((s) => !date || s.day === date)
+    .slice(0, limit)
+    .map(({ start, label }) => ({ start, local: label }));
+  if (!slots.length) {
+    return { ...team, times, message: `No times came back from the calendar just now. Book at ${CONTACT.book_a_call} or email ${CONTACT.email}.` };
+  }
+  return {
+    ...team,
+    times,
+    ...(times.length ? {} : { message: "No free times on that day. Try another date or leave date out." }),
+    note: "A free 30 minute discovery call. Times are in the timezone shown. Use book_call with the start value and this region.",
+  };
+}
+
+const refuse = (message: string) => new UserError(message, { booked: false, message });
+
+async function bookCall(args: Args, ctx: CallContext): Promise<Record<string, unknown>> {
+  if (args.user_confirmed !== true) {
+    throw refuse("Not booked. Show the person the time and details, ask whether to book it, and call again with user_confirmed true only after they agree.");
+  }
+  const region = typeof args.region === "string" && BOOKING_REGIONS.includes(args.region as LeadRegion) ? (args.region as LeadRegion) : null;
+  if (!region) throw refuse(`Not booked. Pass the region get_booking_times returned: one of ${BOOKING_REGIONS.join(", ")}.`);
+  const timezone = zone(args.timezone);
+  if (!timezone) throw refuse("Not booked. A valid IANA timezone is needed, for example Asia/Singapore.");
+  const startMs = typeof args.start === "string" ? Date.parse(args.start) : NaN;
+  if (Number.isNaN(startMs) || startMs <= Date.now()) throw refuse("Not booked. Pick a future time from get_booking_times.");
+  const name = oneLine(args.name, 100);
+  if (name.length < 2) throw refuse("Not booked. A name is needed.");
+  const email = oneLine(args.email, 254);
+  if (!ENQUIRY_EMAIL.test(email)) throw refuse("Not booked. A valid email address is needed.");
+  const phone = oneLine(args.phone, 40);
+  if (phone && !ENQUIRY_PHONE.test(phone)) throw refuse("Not booked. The phone number looks wrong. Leave it out or give it with the country code.");
+  const company = oneLine(args.company, 120);
+  const message = body(args.message).slice(0, MAX_MESSAGE);
+  if ((message.match(/https?:\/\/|www\./gi) ?? []).length > MAX_URLS) throw refuse(`Not booked. The message can include at most ${MAX_URLS} links.`);
+  const services = (Array.isArray(args.services) ? args.services : []).map((s) => oneLine(s, 60)).filter(Boolean).slice(0, 6);
+
+  // The time must still be free on the calendar, or the link would open on "no longer available".
+  const slots = await getAvailableSlots(region);
+  if (!slots.some((s) => Date.parse(s.start) === startMs)) {
+    throw refuse("Not booked. That time is no longer free. Call get_booking_times again and offer the person another time.");
+  }
+  if (!allow(`mcp-booking:${ctx.ip ?? "unknown"}`, BOOKING_LIMIT, ENQUIRY_WINDOW_MS)) {
+    throw refuse(`Not booked. This connection has reached the limit of ${BOOKING_LIMIT} bookings an hour. Book at ${CONTACT.book_a_call}.`);
+  }
+
+  const prepared = prepareBookingLead({
+    name,
+    email,
+    company,
+    phone,
+    services,
+    notes: message,
+    timezone,
+    start: new Date(startMs).toISOString(),
+    region,
+    source: ENQUIRY_SOURCE,
+    country: countryCode(args.country) || undefined,
+  });
+  if ("error" in prepared) throw refuse(`Not booked. ${prepared.error}`);
+
+  // The team sees the lead now, whether or not the person finishes on Calendly, as on the site.
+  await pushSchedulerLead(prepared.lead).catch((err) => console.warn("[mcp] booking lead failed:", err instanceof Error ? err.message : String(err)));
+
+  const when = inZone(prepared.lead.meetingStart ?? new Date(startMs).toISOString(), timezone).label;
+  return {
+    booked: false,
+    confirm_url: prepared.bookingUrl,
+    time: `${when} (${timezone})`,
+    with: prepared.consultant.name,
+    team: REGION_NAMES[prepared.region],
+    message:
+      "Almost done. Give the person confirm_url: it opens the Fruition calendar with this time and their details filled in, and they press " +
+      "Schedule Event to confirm. The team already has their details. A calendar invite follows by email once they confirm.",
+  };
 }
 
 export const TOOLS: Tool[] = [
@@ -243,7 +394,7 @@ export const TOOLS: Tool[] = [
   tool(
     "get_contact",
     "Contact details",
-    "How to get in touch with Fruition: booking link, email, phone, offices, and the privacy and terms pages.",
+    "How to get in touch with Fruition: booking link, email, phone, offices, and the privacy and terms pages. To book a call here, use get_booking_times then book_call.",
     schema(),
     () => ({ ...CONTACT, offices: REGIONS.map((r) => r.office) }),
   ),
@@ -261,6 +412,7 @@ export const TOOLS: Tool[] = [
         message: { type: "string", minLength: MIN_MESSAGE, maxLength: MAX_MESSAGE, description: "What the person needs, in their words. 10 to 2000 characters, at most 2 links." },
         phone: { type: "string", maxLength: 40, description: "Optional. Phone number with country code." },
         company: { type: "string", maxLength: 120, description: "Optional. The person's company." },
+        ...PLACE_PROPS,
         user_confirmed: {
           type: "boolean",
           description: "Set true only after the user has seen the exact text and agreed to send it. Never call this on your own.",
@@ -269,6 +421,50 @@ export const TOOLS: Tool[] = [
       ["name", "email", "message", "user_confirmed"],
     ),
     sendEnquiry,
+    WRITES,
+  ),
+  tool(
+    "get_booking_times",
+    "Free call times",
+    "Free times for a free 30 minute discovery call with Fruition, live from the team's booking calendar for the person's region. " +
+      "Pass the person's timezone (and country if known) so the times and the regional team are right for them. Then use book_call.",
+    schema({
+      timezone: { type: "string", maxLength: 64, description: "The person's IANA timezone, for example Europe/London. Times are shown in it." },
+      country: PLACE_PROPS.country,
+      region: { type: "string", enum: BOOKING_REGIONS, description: `Optional. Pick the regional team directly: ${REGION_LIST}.` },
+      date: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$", description: "Optional. Only this day (YYYY-MM-DD, in the person's timezone)." },
+      limit: { type: "integer", minimum: 1, maximum: 50, description: "How many times to return. Default 20." },
+    }),
+    getBookingTimes,
+  ),
+  tool(
+    "book_call",
+    "Book a call",
+    "Books a free 30 minute discovery call for the person on the Fruition team's calendar. The team gets their details at once, and the " +
+      "result is a Calendly link with the time and details filled in: the person opens it and presses Schedule Event to confirm. " +
+      "Before calling: get a time from get_booking_times, ask for their name, email, company and what they need, show them the details, " +
+      "get a clear yes, then call this once. Never invent contact details or call it to test.",
+    schema(
+      {
+        start: { type: "string", maxLength: 40, description: "The slot's start exactly as get_booking_times returned it." },
+        timezone: { type: "string", maxLength: 64, description: "The person's IANA timezone, the same one used for get_booking_times." },
+        region: { type: "string", enum: BOOKING_REGIONS, description: "The region get_booking_times returned." },
+        name: { type: "string", minLength: 2, maxLength: 100, description: "The person's full name." },
+        email: { type: "string", format: "email", maxLength: 254, description: "The person's own email address." },
+        company: { type: "string", maxLength: 120, description: "The person's company." },
+        phone: { type: "string", maxLength: 40, description: "Optional. Phone number with country code." },
+        services: {
+          type: "array",
+          maxItems: 6,
+          items: { type: "string", maxLength: 60 },
+          description: `Optional. What the call is about, for example ${[...SERVICE_CHOICES].join(", ")}.`,
+        },
+        message: { type: "string", maxLength: MAX_MESSAGE, description: "Optional. What the person wants to cover, in their words." },
+        user_confirmed: { type: "boolean", description: "Set true only after the person has seen the time and details and agreed. Never call this on your own." },
+      },
+      ["start", "timezone", "region", "name", "email", "user_confirmed"],
+    ),
+    bookCall,
     WRITES,
   ),
 ];
