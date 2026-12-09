@@ -102,6 +102,13 @@ describe("ctaEventFromAnchor", () => {
     expect(ctaEventFromAnchor(el).href).toBe("/contact-us#book")
   })
 
+  // The roll-up buttons repeat their text for the hover animation, so a button
+  // can name its own label; the home hero test relies on it.
+  it("uses data-cta-label over the doubled roll-up text", () => {
+    const el = anchor('<a href="/contact-us#book" data-cta-variant="primary" data-cta-label="Book a discovery call" class="btn"><span class="roll"><span>Book a discovery call</span><span aria-hidden="true">Book a discovery call</span></span></a>')
+    expect(ctaEventFromAnchor(el).label).toBe("Book a discovery call")
+  })
+
   // CtaButton wraps its text in .cta-btn-label next to an icon span; taking the
   // whole textContent would pull the icon's text in with it.
   it("prefers the label span over the icon text in CtaButton output", () => {

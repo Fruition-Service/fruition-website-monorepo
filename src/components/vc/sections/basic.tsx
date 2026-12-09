@@ -7,6 +7,7 @@ import { VcHeroSearch } from "./hubs"
 import VcAskPrompt from "./VcAskPrompt"
 import { VcNodes } from "./nodes"
 import { ChannelRows } from "./channelRows"
+import HomeHeroCta from "../HomeHeroCta"
 import { Acc, Arrow, Badge, Btn, Ctas, Head, SImg, Sec, SvgIcon, safeSvg } from "../primitives"
 import type {
   VcAuditData,
@@ -136,7 +137,11 @@ function FrameFloatBadges({ badges }: { badges?: VcLogoData[] }) {
   )
 }
 
-export function VcHero({ s }: { s: VcHeroData }) {
+/**
+ * `homeExperiment` is set for the home page only: its first button runs the
+ * `home-hero-cta` A/B test (src/lib/experiments/homeHeroCta.ts).
+ */
+export function VcHero({ s, homeExperiment = false }: { s: VcHeroData; homeExperiment?: boolean }) {
   const variant = vercelStegaClean(s.variant ?? "")
   const artClass = vercelStegaClean(s.artClass ?? "")
   const isPh = variant === "ph"
@@ -171,7 +176,7 @@ export function VcHero({ s }: { s: VcHeroData }) {
         <Acc text={s.heading} />
       </h1>
       {s.lead && <p className="lead">{s.lead}</p>}
-      <Ctas ctas={s.ctas} />
+      <Ctas ctas={s.ctas} first={homeExperiment ? (c) => <HomeHeroCta cta={c} /> : undefined} />
       {!!s.pills?.length && (
         <div className="josh-pills">
           {s.pills.map((p, i) => (

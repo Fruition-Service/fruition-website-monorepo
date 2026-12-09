@@ -1,3 +1,4 @@
+import { Fragment } from "react"
 import Link from "next/link"
 import { vercelStegaClean, vercelStegaSplit } from "@vercel/stega"
 import { urlFor } from "@/sanity/image"
@@ -51,7 +52,7 @@ function isInternal(href: string) {
 }
 
 /** Pill button with the roll-up label from the mock-ups. */
-export function Btn({ cta, className = "" }: { cta?: VcCtaData | null; className?: string }) {
+export function Btn({ cta, className = "", attrs }: { cta?: VcCtaData | null; className?: string; attrs?: Record<`data-${string}`, string> }) {
   if (!cta?.label || !cta.href) return null
   const href = vercelStegaClean(cta.href)
   const style = vercelStegaClean(cta.style ?? "primary")
@@ -67,25 +68,32 @@ export function Btn({ cta, className = "" }: { cta?: VcCtaData | null; className
   )
   if (isInternal(href)) {
     return (
-      <Link className={cls} href={href} {...(cta.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      <Link className={cls} href={href} {...attrs} {...(cta.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
         {body}
       </Link>
     )
   }
   return (
-    <a className={cls} href={href} {...(cta.newTab || /^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+    <a className={cls} href={href} {...attrs} {...(cta.newTab || /^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
       {body}
     </a>
   )
 }
 
-export function Ctas({ ctas, className = "ctas" }: { ctas?: VcCtaData[] | null; className?: string }) {
+export function Ctas({
+  ctas,
+  className = "ctas",
+  first,
+}: {
+  ctas?: VcCtaData[] | null
+  className?: string
+  /** Renders the first button in place of the plain <Btn> (the home hero A/B test). */
+  first?: (cta: VcCtaData) => React.ReactNode
+}) {
   if (!ctas?.length) return null
   return (
     <div className={className}>
-      {ctas.map((c, i) => (
-        <Btn key={i} cta={c} />
-      ))}
+      {ctas.map((c, i) => (i === 0 && first ? <Fragment key={i}>{first(c)}</Fragment> : <Btn key={i} cta={c} />))}
     </div>
   )
 }

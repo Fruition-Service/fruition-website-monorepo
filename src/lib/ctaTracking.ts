@@ -88,7 +88,9 @@ export function ctaEventFromAnchor(anchor: HTMLAnchorElement): CtaClickEvent {
       ?.replace("cta-btn-", "") ??
     ""
 
-  const label = readLabel(anchor)
+  // A button can name its own label (the Version C roll-up buttons repeat their
+  // text inside, so reading it back would double it).
+  const label = anchor.dataset.ctaLabel ?? readLabel(anchor)
 
   return {
     label,
