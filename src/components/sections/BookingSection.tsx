@@ -1,6 +1,9 @@
 "use client"
 
 import Image from "next/image"
+import { usePathname } from "next/navigation"
+import { NavIcon } from "@/components/common/icons/NavIcons"
+import { pageProduct } from "@/lib/bookingProducts"
 import BookingCallOptions from "@/components/BookingCallOptions"
 import { FALLBACK_BOOKING_URL } from "@/lib/regionBooking"
 import { zoneAbbr } from "@/lib/meetingTime"
@@ -671,8 +674,20 @@ export function BookingCard({ duration, askTeamSize, calendlyUrl, forceRegion, t
   const [monthOffsetOverride, setMonthOffsetOverride] = useState<number | null>(null)
   const [step, setStep] = useState<1 | 2 | 3>(1)
   const [f, setF] = useState<Record<string, string>>({})
+  /**
+   * The page's own product (src/lib/bookingProducts.ts): picked from the start,
+   * and given its own chip when it is not one of the stock PLATFORMS.
+   */
+  const pathname = usePathname()
+  const product = pageProduct(pathname)
+  const chips = useMemo<{ name: string; logo?: string; pageLogo?: boolean }[]>(
+    () => !product || PLATFORMS.some((p) => p.name === product)
+      ? PLATFORMS
+      : [{ name: product, pageLogo: true }, ...PLATFORMS],
+    [product],
+  )
   /** Every platform picked — a project often spans several (monday plus Make, say). */
-  const [platforms, setPlatforms] = useState<string[]>([])
+  const [platforms, setPlatforms] = useState<string[]>(() => product ? [product] : [])
   const [size, setSize] = useState("")
   const [showOptional, setShowOptional] = useState(false)
   const [sending, setSending] = useState(false)
@@ -858,7 +873,7 @@ export function BookingCard({ duration, askTeamSize, calendlyUrl, forceRegion, t
           title: f.title ?? "",
           phone: f.phone ?? "",
           // In the picker's order, not click order, so the CRM reads consistently.
-          services: PLATFORMS.map((p) => p.name).filter((n) => platforms.includes(n)),
+          services: chips.map((p) => p.name).filter((n) => platforms.includes(n)),
           notes: f.message ?? "",
           teamSize: size,
           timezone: tz,
@@ -962,7 +977,7 @@ export function BookingCard({ duration, askTeamSize, calendlyUrl, forceRegion, t
       <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
         <span id="prepare-for" style={label}>{t("card-prepare")}</span>
         <div role="group" aria-labelledby="prepare-for" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-          {PLATFORMS.map(({ name, logo }) => (
+          {chips.map(({ name, logo, pageLogo }) => (
             <button
               key={name} type="button" aria-pressed={platforms.includes(name)}
               onClick={() => setPlatforms((prev) => prev.includes(name) ? prev.filter((n) => n !== name) : [...prev, name])}
@@ -974,6 +989,8 @@ export function BookingCard({ duration, askTeamSize, calendlyUrl, forceRegion, t
                 <Image src={logo} alt="" aria-hidden width={16} height={16} unoptimized
                   style={{ width: 15, height: 15, objectFit: "contain", flex: "none" }} />
               )}
+              {/* A page-only product uses the mark its nav link already draws. */}
+              {pageLogo && <NavIcon href={pathname} className="h-[15px] w-[15px] flex-none" />}
               {name}
             </button>
           ))}
