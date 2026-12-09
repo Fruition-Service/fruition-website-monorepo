@@ -90,6 +90,12 @@ export default {
                 },
               ],
             },
+            {
+              name: "noHeaderRow",
+              title: "No header row",
+              description: "Turn on for label/value tables: the first row is data, not column headings.",
+              type: "boolean",
+            },
           ],
           preview: {
             select: { rows: "rows" },

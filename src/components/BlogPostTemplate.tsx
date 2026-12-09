@@ -245,7 +245,7 @@ const blogPortableTextComponents: PortableTextComponents = {
     // Inline video player, placed exactly where the author dropped the URL.
     videoEmbed: ({ value }) => <BodyVideo url={value?.url} caption={value?.caption} />,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    table: ({ value }: any) => <BodyTable rows={value?.rows} />,
+    table: ({ value }: any) => <BodyTable rows={value?.rows} noHeaderRow={value?.noHeaderRow} />,
   },
 }
 
@@ -254,7 +254,7 @@ const blogPortableTextComponents: PortableTextComponents = {
  * strings (blogPost.ts), so a cell the editor showed as bold arrives as
  * `**Use case**`; parsing here also repairs every post already live.
  */
-function CellText({ text }: { text: string }) {
+function CellInline({ text }: { text: string }) {
   return (
     <>
       {parseInlineMarkdown(text).map((run, i) => {
@@ -274,10 +274,50 @@ function CellText({ text }: { text: string }) {
   )
 }
 
-/** A blog `table` block: the first row is the header, each body row's first cell labels the row. */
-function BodyTable({ rows }: { rows?: { cells?: string[] }[] }) {
+/**
+ * A table cell: one line is inline text; several lines (stored with `\n`) are
+ * separate paragraphs, and lines starting `- ` are a bullet list.
+ */
+function CellText({ text }: { text: string }) {
+  const lines = text.split("\n").filter((l) => l.trim())
+  if (lines.length <= 1) return <CellInline text={text} />
+  const groups: { list: boolean; items: string[] }[] = []
+  for (const line of lines) {
+    const list = line.startsWith("- ")
+    const item = list ? line.slice(2) : line
+    const last = groups[groups.length - 1]
+    if (last && last.list && list) last.items.push(item)
+    else groups.push({ list, items: [item] })
+  }
+  return (
+    <>
+      {groups.map((g, i) =>
+        g.list ? (
+          <ul key={i}>
+            {g.items.map((item, j) => (
+              <li key={j}>
+                <CellInline text={item} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p key={i}>
+            <CellInline text={g.items[0]} />
+          </p>
+        ),
+      )}
+    </>
+  )
+}
+
+/**
+ * A blog `table` block: the first row is the header (unless `noHeaderRow`, for
+ * label/value tables), each body row's first cell labels the row.
+ */
+function BodyTable({ rows, noHeaderRow }: { rows?: { cells?: string[] }[]; noHeaderRow?: boolean }) {
   if (!rows?.length) return null
-  const [head, ...body] = rows
+  const head = noHeaderRow ? undefined : rows[0]
+  const body = noHeaderRow ? rows : rows.slice(1)
   return (
     <figure className="tbl">
       <table>

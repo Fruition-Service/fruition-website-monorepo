@@ -880,6 +880,11 @@
 .vc-p-blog-post .prose thead th{font:400 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.02em;color:var(--ink-3);background:var(--paper-2)}
 .vc-p-blog-post .prose tbody tr{border-top:1px solid var(--line)}
 .vc-p-blog-post .prose tbody th{font-weight:600;color:var(--ink)}
+.vc-p-blog-post .prose :is(th,td)>p{margin:0;font:inherit;color:inherit}
+.vc-p-blog-post .prose :is(th,td)>p+p,.vc-p-blog-post .prose :is(th,td)>*+ul,.vc-p-blog-post .prose :is(th,td)>ul+*{margin-top:8px}
+.vc-p-blog-post .prose :is(th,td)>ul{margin:0;padding-left:18px;list-style:disc}
+.vc-p-blog-post .prose :is(th,td) li{margin:0;padding:0;font:inherit;color:inherit}
+.vc-p-blog-post .prose :is(th,td) li+li{margin-top:4px}
 .vc-p-blog-post .prose .audit{flex-direction:column;align-items:flex-start;gap:28px;margin-top:56px;padding:44px 40px;border-radius:var(--r4)}
 .vc-p-blog-post .prose .audit+*{margin-top:56px}
 .vc-p-blog-post .prose .audit h2{font-size:32px;line-height:1.12}
