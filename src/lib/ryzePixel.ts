@@ -28,11 +28,12 @@ var s=document.createElement("script");s.async=true;s.src="${RYZE_PIXEL_URL}";va
 /**
  * Head snippet for the ad landing pages, which bypass the root layout. Creates
  * the queue, loads px.js async behind the same consent gate, and records a
- * Calendly booking as a Ryze `lead` (BookingEventTracker does this on normal
+ * Calendly booking as a Ryze `lead` and a `calendly_booking_scheduled` dataLayer event (BookingEventTracker does this on normal
  * pages, but it is a React component and these pages have no React).
  */
 export const RYZE_LANDING_HEAD = `<script>(function(){window.ryzeq=window.ryzeq||[];
 window.addEventListener("message",function(e){try{if(e.origin!=="https://calendly.com")return;if(!e.data||e.data.event!=="calendly.event_scheduled")return;window.ryzeq=window.ryzeq||[];window.ryzeq.push(["track","lead"]);}catch(err){}});
+window.addEventListener("message",function(e){try{if(e.origin!=="https://calendly.com")return;if(!e.data||e.data.event!=="calendly.event_scheduled")return;window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:"calendly_booking_scheduled",page_path:location.pathname});}catch(err){}});
 try{if(window.localStorage.getItem("fruition-visitor-consent")==="declined")return;}catch(e){}
 var s=document.createElement("script");s.async=true;s.src="${RYZE_PIXEL_URL}";var f=document.getElementsByTagName("script")[0];f.parentNode.insertBefore(s,f);
 })();</script>`

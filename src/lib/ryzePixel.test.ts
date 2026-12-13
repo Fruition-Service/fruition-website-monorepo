@@ -55,4 +55,16 @@ describe("Ryze pixel", () => {
     expect(document.querySelector(`script[src="${RYZE_PIXEL_URL}"]`)).toBeNull()
     expect(window.ryzeq).toEqual([])
   })
+
+  it("ad page head pushes calendly_booking_scheduled to the dataLayer on a booking", () => {
+    window.dataLayer = []
+    runLandingHead()
+    window.dispatchEvent(new MessageEvent("message", { origin: "https://calendly.com", data: { event: "calendly.event_scheduled" } }))
+    // Listeners from earlier runLandingHead() calls stay on window, so allow repeats.
+    expect(window.dataLayer?.length).toBeGreaterThan(0)
+    for (const entry of window.dataLayer ?? []) {
+      expect(entry).toEqual({ event: "calendly_booking_scheduled", page_path: window.location.pathname })
+    }
+    delete window.dataLayer
+  })
 })

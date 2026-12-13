@@ -10,7 +10,7 @@
  * Push only on a confirmed `ok` from the API, never on submit, so a failed
  * submission is not counted. Callers also skip this when the API answers
  * `spam: true` (honeypot filled), so trapped bots are never counted. The booking flow is tracked separately
- * (GTM listens for Calendly's `calendly.event_scheduled` message), so the
+ * (BookingEventTracker pushes `calendly_booking_scheduled` on Calendly's `calendly.event_scheduled` message), so the
  * booking card's details step deliberately does not call this: one booking
  * would otherwise count as both a lead and an appointment.
  *
