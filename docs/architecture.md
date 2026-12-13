@@ -282,7 +282,10 @@ when adding dependencies.
 ### 7.4 Open Graph images
 Pages without their own image get a card from the separate `fruition-og-card` Worker
 (`workers/og-card/`, route `www.fruitionservices.io/og-card*`), built by `ogCardUrl()` /
-`buildOgMetadata()` in `src/lib/metadata.ts`. Cards are immutable per URL: bump `OG_CARD_VERSION`
+`buildOgMetadata()` in `src/lib/metadata.ts` from the page's short title, meta description and path.
+The card is the shared Kelin page-preview layout (logo, title, description, URL on the purple
+gradient). New pages need nothing: any page that goes through `buildOgMetadata()` without an
+`image` gets its card automatically. Cards are immutable per URL: bump `OG_CARD_VERSION`
 after a design change. The Worker is deployed by hand.
 
 Blog posts (`/post/<slug>`) share their own cover photo with the Fruition logo top left: a static

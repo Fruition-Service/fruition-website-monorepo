@@ -1,10 +1,17 @@
 # fruition-og-card
 
 Renders the 1200×630 social preview card (og:image / twitter:image) for every
-fruitionservices.io page that has no image of its own. Blog posts keep their cover
-image and the homepage keeps the partner-badge artwork.
+fruitionservices.io page that has no image of its own. Blog posts have their own static
+photo previews (`public/og/blog`) and the homepage keeps the partner-badge artwork.
 
-- **URL:** `https://www.fruitionservices.io/og-card?title=…&eyebrow=…&v=…`
+The card is the shared page-preview layout used by every Kelin brand (white logo top
+left, title, description, `fruitionservices.io/<path>` at the bottom, purple gradient,
+no bar). Spec: `~/Images/Logos/Fruition/og/fruition-og-page-template.html`; the logo is
+that folder's `fruition-full-dark.svg`.
+
+- **URL:** `https://www.fruitionservices.io/og-card?title=…&desc=…&path=…&v=…`
+  (`desc` is the page's meta description cut at about 110 characters, `path` is the page's
+  site path, both optional).
 - **Who builds the URL:** `ogCardUrl()` in `src/lib/metadata.ts`, called by
   `buildOgMetadata()` (all Next pages) and `withLandingPageTracking()` (the /au, /uk,
   /us ad landing pages).
@@ -26,4 +33,4 @@ cd workers/og-card && npm install && XDG_CONFIG_HOME=~/.wrangler-fruition npx wr
 ```
 
 Local preview: `npx wrangler dev`, then open
-`http://localhost:8787/og-card?title=Hello&eyebrow=Partnerships`.
+`http://localhost:8787/og-card?title=Hello&desc=A+short+line&path=/partnerships/hello&v=2`.

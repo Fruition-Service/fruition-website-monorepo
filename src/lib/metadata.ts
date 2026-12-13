@@ -7,7 +7,8 @@ const DEFAULT_OG_IMAGE = `${SITE_URL}/opengraph-image.jpg`
 const DEFAULT_OG_IMAGE_ALT =
   "Fruition logo above its partner badges: monday.com Platinum, Atlassian Platinum, OpenAI Select, Claude Partner Network, Make, HubSpot, AWS, ClickUp, n8n, ElevenLabs and Google Cloud"
 /** Bump when the /og-card design changes (workers/og-card): the cards are cached as immutable. */
-const OG_CARD_VERSION = "1"
+const OG_CARD_VERSION = "2"
+const OG_CARD_DESC_MAX = 110
 const DEFAULT_TITLE =
   "Fruition | monday.com Platinum Partners | monday CRM Experts"
 const DEFAULT_DESCRIPTION =
@@ -49,7 +50,7 @@ export function buildOgMetadata(input: OgMetadataInput) {
   const image = buildOgImage(
     input.ogImageSource,
     // The homepage keeps the partner-badge artwork; every other page gets its own card.
-    input.image ?? (input.path === "/" ? DEFAULT_OG_IMAGE : ogCardUrl(title, input.path)),
+    input.image ?? (input.path === "/" ? DEFAULT_OG_IMAGE : ogCardUrl(title, input.path, description)),
   )
 
   const imageAlt = image === DEFAULT_OG_IMAGE ? DEFAULT_OG_IMAGE_ALT : title
@@ -122,27 +123,6 @@ export function buildOgImage(
   }
 }
 
-/** Section label shown on the card, from the page path. */
-function ogEyebrow(path: string): string {
-  const region = path.match(/^\/monday-partner-([a-z]+)/)?.[1]
-  if (region) {
-    const names: Record<string, string> = { us: "US", uk: "UK", australia: "Australia", india: "India", philippines: "Philippines", singapore: "Singapore" }
-    return `monday.com Partner · ${names[region] ?? region}`
-  }
-  const sections: [RegExp, string][] = [
-    [/^\/ai-(consulting|strategy|capability|readiness)/, "AI Consulting"],
-    [/^\/atlassian-consulting/, "Atlassian Consulting"],
-    [/^\/hubspot-consulting/, "HubSpot Consulting"],
-    [/^\/integrations/, "Integrations"],
-    [/^\/(industries|monday-for-)/, "Industries"],
-    [/^\/monday-consulting-solutions/, "monday.com Solutions"],
-    [/^\/partnerships/, "Partnerships"],
-    [/^\/(consulting-blog|post|author)/, "Fruition Blog"],
-    [/^\/(legal|terms-and-conditions|data-privacy)/, "Legal"],
-  ]
-  return sections.find(([re]) => re.test(path))?.[1] ?? ""
-}
-
 /**
  * The headline for the card: the leading part of the SEO title, cut at the first
  * " | " or spaced dash, without the "| Fruition …" / ": Fruition Blog" brand tails
@@ -157,11 +137,34 @@ export function ogCardTitle(title: string): string {
   return parts[0] ?? title
 }
 
-/** Absolute URL of the generated per-page social card. */
-export function ogCardUrl(title: string, path: string, eyebrowOverride?: string): string {
+/**
+ * The line under the headline on the card: the page's meta description, cut to about 110
+ * characters at a sentence break (never mid-word; an ellipsis marks a cut inside a sentence).
+ */
+export function ogCardDescription(description: string): string {
+  const text = description.replace(/\s+/g, " ").trim()
+  if (text.length <= OG_CARD_DESC_MAX) return text
+  // Keep whole sentences while they fit within the limit plus a little slack.
+  let end = -1
+  for (const m of text.matchAll(/[.!?](?=\s|$)/g)) {
+    if (m.index + 1 > OG_CARD_DESC_MAX + 15) break
+    end = m.index + 1
+  }
+  if (end >= 40) return text.slice(0, end)
+  const cut = text.slice(0, OG_CARD_DESC_MAX + 1)
+  const space = cut.lastIndexOf(" ")
+  return `${cut.slice(0, space > 0 ? space : OG_CARD_DESC_MAX).replace(/[\s,;:\-]+$/, "")}\u2026`
+}
+
+/**
+ * Absolute URL of the generated per-page social card (workers/og-card): the page's short title,
+ * its description and its site path (the card prints `fruitionservices.io<path>` at the bottom).
+ */
+export function ogCardUrl(title: string, path: string, description = ""): string {
   const params = new URLSearchParams({ title: ogCardTitle(title) })
-  const eyebrow = eyebrowOverride ?? ogEyebrow(path)
-  if (eyebrow) params.set("eyebrow", eyebrow)
+  const desc = ogCardDescription(description)
+  if (desc) params.set("desc", desc)
+  if (path && path !== "/") params.set("path", path)
   params.set("v", OG_CARD_VERSION)
   return `${SITE_URL}/og-card?${params.toString()}`
 }

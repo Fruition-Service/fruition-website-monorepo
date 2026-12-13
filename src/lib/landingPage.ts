@@ -188,14 +188,6 @@ function leadFormScript(source: string): string {
 </script>`
 }
 
-const REGION_LABEL: Record<LeadRegion, string> = {
-  APAC: "Australia",
-  SEA: "Singapore",
-  IND: "India",
-  NA: "US",
-  UK: "UK",
-}
-
 /** og:locale per ad region. ISO language_TERRITORY: en_GB for the UK, en_US for the US. */
 export const REGION_OG_LOCALE: Record<LeadRegion, string> = {
   APAC: "en_AU",
@@ -209,14 +201,20 @@ function escapeAttr(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")
 }
 
+/** Site path of an ad page from its lead source, e.g. "adwords-lp-au-monday-partner" -> "/au/monday-partner". */
+export function landingPagePath(source: string): string {
+  const m = source.match(/^adwords-lp-(au|uk|us)-(.+)$/)
+  return m ? `/${m[1]}/${m[2]}` : ""
+}
+
 /** Social preview tags for pages that were authored without any. */
-function socialTags(html: string, region: LeadRegion, locale: string): string {
+function socialTags(html: string, locale: string, path: string): string {
   const decode = (v: string) =>
     v.replace(/&amp;/g, "&").replace(/&mdash;/g, "\u2014").replace(/&ndash;/g, "\u2013").replace(/&#39;|&rsquo;/g, "'").replace(/&quot;/g, '"')
   const title = decode(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() ?? "")
   const description = decode(html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1] ?? "")
   if (!title) return ""
-  const image = ogCardUrl(title, "", `monday.com Partner · ${REGION_LABEL[region]}`)
+  const image = ogCardUrl(title, path, description)
   const tags = [
     ["property", "og:type", "website"],
     ["property", "og:site_name", "Fruition"],
@@ -520,7 +518,7 @@ export function withLandingPageTracking(
   out = out.replace(/[ \t]*<meta\s+property="og:locale"[^>]*>[ \t]*\r?\n?/gi, "")
   const locale = REGION_OG_LOCALE[region]
   if (!/property="og:image"/i.test(out)) {
-    const tags = socialTags(out, region, locale)
+    const tags = socialTags(out, locale, landingPagePath(source))
     if (tags) out = out.replace(/<\/head>/i, `${tags}\n</head>`)
   }
   if (!out.includes('property="og:locale"')) {
