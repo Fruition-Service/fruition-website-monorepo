@@ -10,8 +10,10 @@ import { calendlyBookingEventId, trackOpenAiConversion } from "@/lib/openaiPixel
  * a Ryze `lead` event and an OpenAI Ads `appointment_scheduled` conversion.
  *
  * Calendly's inline embed reports bookings to the host page via postMessage
- * (`calendly.event_scheduled`). GTM already turns that into the Google Ads and
- * GA4 conversion; this gives PostHog the same signal so funnels and replays can
+ * (`calendly.event_scheduled`). It pushes a `calendly_booking_scheduled`
+ * event onto the GTM dataLayer, which is what the Google Ads and GA4 booking
+ * conversion tags should trigger on (a listener inside GTM missed bookings);
+ * this also gives PostHog the same signal so funnels and replays can
  * end on a real booking rather than on a CTA click. Ryze gets it through its
  * pre-load queue (window.ryzeq), so a booking made before px.js has loaded is
  * still sent. The ad landing pages have no React and send the same Ryze event
@@ -25,6 +27,17 @@ export default function BookingEventTracker() {
       if (!/(^|\.)calendly\.com$/.test(new URL(e.origin, location.href).hostname)) return
       const data = e.data as { event?: string } | null
       if (data?.event !== "calendly.event_scheduled") return
+      try {
+        // GTM trigger for the Google Ads and GA4 booking conversions: a plain
+        // custom event, so it does not depend on a listener living inside GTM.
+        window.dataLayer = window.dataLayer ?? []
+        window.dataLayer.push({
+          event: "calendly_booking_scheduled",
+          page_path: window.location.pathname,
+        })
+      } catch {
+        // Analytics must never break the booking flow.
+      }
       try {
         window.posthog?.capture("booking_scheduled", { page_path: window.location.pathname })
       } catch {

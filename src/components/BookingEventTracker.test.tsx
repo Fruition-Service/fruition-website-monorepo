@@ -47,6 +47,19 @@ describe("BookingEventTracker", () => {
     expect(clarity).toHaveBeenCalledWith("set", "form_source", "calendly_booking")
   })
 
+  it("pushes a calendly_booking_scheduled event to the GTM dataLayer, once per booking", () => {
+    window.dataLayer = []
+    mount()
+    post("https://evil.example", "calendly.event_scheduled")
+    post("https://calendly.com", "calendly.date_and_time_selected")
+    expect(window.dataLayer).toHaveLength(0)
+    post("https://calendly.com", "calendly.event_scheduled")
+    expect(window.dataLayer).toEqual([
+      { event: "calendly_booking_scheduled", page_path: window.location.pathname },
+    ])
+    delete window.dataLayer
+  })
+
   it("ignores other Calendly events and other origins", () => {
     const clarity = vi.fn()
     ;(window as unknown as { clarity: unknown }).clarity = clarity
