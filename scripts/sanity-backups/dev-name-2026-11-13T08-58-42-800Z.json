@@ -1,0 +1,32 @@
+[
+ {
+  "_createdAt": "2026-05-14T13:26:29Z",
+  "_id": "team-roster-5024398368",
+  "_rev": "lEVqCIK42Xqbj4DBtAHPJq",
+  "_system": {
+   "base": {
+    "id": "team-roster-5024398368",
+    "rev": "QQPI8EE9dTLPal9ynfPHC7"
+   }
+  },
+  "_type": "teamMember",
+  "_updatedAt": "2026-11-13T08:48:52Z",
+  "bio": "I specialize in optimizing CRM systems and driving operational efficiency through the monday.com platform. My expertise extends to full-stack development, integrating monday.com using technologies like ReactJS, Node.js, MongoDB, GraphQL, and JSON and RESTful APIs. I led the integration of monday.com with key business applications such as Jira and Zuora, achieving a 30% boost in productivity and seamless data synchronization, and developed dashboards and automated workflows that cut manual task management by 40%. I also created a migration tool for an international bank, reducing manual effort by 50%, and designed the Google Meet Bulk Invitation App, optimizing scheduling for over 1,000 users. I am passionate about leveraging my technical skills to build and refine CRM systems, streamline processes, and deliver innovative solutions that drive business success.",
+  "linkedinUrl": "https://www.linkedin.com/in/dhawlandra-shrivastav-790649140/",
+  "name": "Dev",
+  "order": 24,
+  "photo": {
+   "_type": "image",
+   "asset": {
+    "_ref": "image-8b670e6720ee89a3fab73215d7794bc1ce96e9e5-512x512-jpg",
+    "_type": "reference"
+   }
+  },
+  "regions": [
+   "IN",
+   "APAC",
+   "UK"
+  ],
+  "role": "AI & Implementation Consultant"
+ }
+]
