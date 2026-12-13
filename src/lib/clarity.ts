@@ -35,6 +35,18 @@ var LIVE_HOSTS=${JSON.stringify(CLARITY_LIVE_HOSTS)};if(LIVE_HOSTS.indexOf(windo
 (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_PROJECT_ID}");
 })();`
 
+/**
+ * Head snippet for the ad landing pages (/au, /uk, /us), which bypass the root
+ * layout and so never got CLARITY_LOADER. Same gates as the loader (live hosts
+ * only, consent), and a Calendly booking tags the recording as an enquiry, like
+ * BookingEventTracker does on normal pages. Form submits are tagged by the lead
+ * handlers in landingPage.ts and the pages' own handlers.
+ */
+export const CLARITY_LANDING_HEAD = `<script>(function(){
+window.addEventListener("message",function(e){try{if(e.origin!=="https://calendly.com")return;if(!e.data||e.data.event!=="calendly.event_scheduled")return;if(window.clarity){clarity("set","form_source","calendly_booking");clarity("set","page_path",location.pathname);clarity("event","enquiry_submitted");}}catch(err){}});
+${CLARITY_LOADER}
+})();</script>`
+
 /** Marks the current Clarity recording as a submitted enquiry. No-op without Clarity. */
 export function trackClarityEnquiry(source: string | undefined): void {
   if (typeof window === "undefined") return

@@ -9,6 +9,7 @@ import { REGION_BOOKING } from "@/lib/regionBooking"
 import { hasTeamSection, renderTeamSection, withTeamReadMore } from "@/lib/landingPageTeam"
 import { RYZE_LANDING_HEAD } from "@/lib/ryzePixel"
 import { OAIQ_LANDING_HEAD } from "@/lib/openaiPixel"
+import { CLARITY_LANDING_HEAD } from "@/lib/clarity"
 import { currencyScript, pageHasPrice, REGION_CURRENCY, withCurrencyFooter } from "@/lib/currency/inline"
 import { bandCopy, renderAuditBand, renderClosingBand, renderSocialRow } from "@/lib/landingPageBands"
 
@@ -512,7 +513,7 @@ export function withLandingPageTracking(
   { source, region }: { source: string; region: LeadRegion },
 ): string {
   let out = html
-  out = out.replace(/<head([^>]*)>/i, (m) => `${m}\n${GTM_HEAD}\n${RYZE_LANDING_HEAD}\n${OAIQ_LANDING_HEAD}`)
+  out = out.replace(/<head([^>]*)>/i, (m) => `${m}\n${GTM_HEAD}\n${RYZE_LANDING_HEAD}\n${OAIQ_LANDING_HEAD}\n${CLARITY_LANDING_HEAD}`)
   if (!/<link[^>]+rel="(?:shortcut )?icon"/i.test(out)) {
     out = out.replace(/<\/head>/i, `${ICON_LINKS}\n</head>`)
   }

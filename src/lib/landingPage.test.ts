@@ -41,7 +41,16 @@ describe("withLandingPageTracking", () => {
     expect(okCheck).toBeGreaterThan(-1)
     expect(out.indexOf(guarded)).toBeGreaterThan(okCheck)
     expect(out.indexOf(guarded)).toBeLessThan(out.indexOf(".catch(function(){", okCheck))
-    expect(out).not.toContain("clarity.ms/tag")
+  })
+
+  it("loads Clarity in head behind the live-host and consent gates", () => {
+    const out = withLandingPageTracking(legal, opts)
+    expect(out.split("https://www.clarity.ms/tag/")).toHaveLength(2)
+    expect(out).toContain("yp5rx7pre1")
+    expect(out).toContain("fruition-visitor-consent")
+    expect(out).toContain("www.fruitionservices.io")
+    expect(out).toContain('clarity("event","enquiry_submitted")')
+    expect(out.indexOf("clarity.ms/tag")).toBeLessThan(out.indexOf("</head>"))
   })
 
   it("hand-written lead handlers fire the guarded Clarity event after j.ok", () => {
