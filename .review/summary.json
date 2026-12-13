@@ -1,0 +1,176 @@
+{
+ "before": "http://100.74.107.70:3601",
+ "after": "http://100.74.107.70:3600",
+ "repo": "/Users/edward/Github/Fruition-Service/wt-mobile-badges",
+ "at": "2026-12-08T10:16:43.480Z",
+ "rows": [
+  {
+   "path": "/atlassian-consulting",
+   "viewport": "desktop",
+   "changedPct": 0,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/atlassian-consulting-desktop.png"
+  },
+  {
+   "path": "/atlassian-consulting",
+   "viewport": "mobile",
+   "changedPct": 21.02,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/atlassian-consulting-mobile.png"
+  },
+  {
+   "path": "/hubspot-consulting",
+   "viewport": "desktop",
+   "changedPct": 0,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/hubspot-consulting-desktop.png"
+  },
+  {
+   "path": "/hubspot-consulting",
+   "viewport": "mobile",
+   "changedPct": 18.92,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/hubspot-consulting-mobile.png"
+  },
+  {
+   "path": "/partnerships/aircall-partner",
+   "viewport": "desktop",
+   "changedPct": 0,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/partnerships-aircall-partner-desktop.png"
+  },
+  {
+   "path": "/partnerships/aircall-partner",
+   "viewport": "mobile",
+   "changedPct": 20.7,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/partnerships-aircall-partner-mobile.png"
+  },
+  {
+   "path": "/partnerships/anthropic-claude-partner",
+   "viewport": "desktop",
+   "changedPct": 0,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/partnerships-anthropic-claude-partner-desktop.png"
+  },
+  {
+   "path": "/partnerships/anthropic-claude-partner",
+   "viewport": "mobile",
+   "changedPct": 21.92,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/partnerships-anthropic-claude-partner-mobile.png"
+  },
+  {
+   "path": "/partnerships/aws-partner",
+   "viewport": "desktop",
+   "changedPct": 0,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/partnerships-aws-partner-desktop.png"
+  },
+  {
+   "path": "/partnerships/aws-partner",
+   "viewport": "mobile",
+   "changedPct": 24.27,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/partnerships-aws-partner-mobile.png"
+  },
+  {
+   "path": "/partnerships/certified-clickup-partner",
+   "viewport": "desktop",
+   "changedPct": 0,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/partnerships-certified-clickup-partner-desktop.png"
+  },
+  {
+   "path": "/partnerships/certified-clickup-partner",
+   "viewport": "mobile",
+   "changedPct": 18.72,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/partnerships-certified-clickup-partner-mobile.png"
+  },
+  {
+   "path": "/partnerships/elevenlabs-partner",
+   "viewport": "desktop",
+   "changedPct": 0,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/partnerships-elevenlabs-partner-desktop.png"
+  },
+  {
+   "path": "/partnerships/elevenlabs-partner",
+   "viewport": "mobile",
+   "changedPct": 19.65,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/partnerships-elevenlabs-partner-mobile.png"
+  },
+  {
+   "path": "/partnerships/google-cloud-partner",
+   "viewport": "desktop",
+   "changedPct": 0,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/partnerships-google-cloud-partner-desktop.png"
+  },
+  {
+   "path": "/partnerships/google-cloud-partner",
+   "viewport": "mobile",
+   "changedPct": 20.91,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/partnerships-google-cloud-partner-mobile.png"
+  },
+  {
+   "path": "/partnerships/google-gemini-vertex-ai-partner",
+   "viewport": "desktop",
+   "changedPct": 0,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/partnerships-google-gemini-vertex-ai-partner-desktop.png"
+  },
+  {
+   "path": "/partnerships/google-gemini-vertex-ai-partner",
+   "viewport": "mobile",
+   "changedPct": 18.23,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/partnerships-google-gemini-vertex-ai-partner-mobile.png"
+  },
+  {
+   "path": "/partnerships/hootsuite-delivery-partner",
+   "viewport": "desktop",
+   "changedPct": 0,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/partnerships-hootsuite-delivery-partner-desktop.png"
+  },
+  {
+   "path": "/partnerships/hootsuite-delivery-partner",
+   "viewport": "mobile",
+   "changedPct": 23.29,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/partnerships-hootsuite-delivery-partner-mobile.png"
+  },
+  {
+   "path": "/partnerships/make-partners",
+   "viewport": "desktop",
+   "changedPct": 0,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/partnerships-make-partners-desktop.png"
+  },
+  {
+   "path": "/partnerships/make-partners",
+   "viewport": "mobile",
+   "changedPct": 19.93,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/partnerships-make-partners-mobile.png"
+  },
+  {
+   "path": "/partnerships/n8n-integration-partner",
+   "viewport": "desktop",
+   "changedPct": 0,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/partnerships-n8n-integration-partner-desktop.png"
+  },
+  {
+   "path": "/partnerships/n8n-integration-partner",
+   "viewport": "mobile",
+   "changedPct": 20.11,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/partnerships-n8n-integration-partner-mobile.png"
+  },
+  {
+   "path": "/partnerships/openai-chatgpt-partner",
+   "viewport": "desktop",
+   "changedPct": 0,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/partnerships-openai-chatgpt-partner-desktop.png"
+  },
+  {
+   "path": "/partnerships/openai-chatgpt-partner",
+   "viewport": "mobile",
+   "changedPct": 22.09,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/partnerships-openai-chatgpt-partner-mobile.png"
+  },
+  {
+   "path": "/",
+   "viewport": "desktop",
+   "changedPct": 0,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/home-desktop.png"
+  },
+  {
+   "path": "/",
+   "viewport": "mobile",
+   "changedPct": 0,
+   "file": "/Users/edward/Github/Fruition-Service/wt-mobile-badges/.review/compare/home-mobile.png"
+  }
+ ]
+}
