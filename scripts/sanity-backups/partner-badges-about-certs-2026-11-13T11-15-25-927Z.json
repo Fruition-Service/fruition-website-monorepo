@@ -1,0 +1,1039 @@
+[
+  {
+    "_id": "vcPage-about-us",
+    "sections": [
+      {
+        "_key": "fc429bf472a9",
+        "_type": "vcHero",
+        "art": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-133879f281098b47822ed1a12cc856f485be1d34-880x832-webp",
+            "_type": "reference"
+          }
+        },
+        "badge": "About Fruition",
+        "ctas": [
+          {
+            "_key": "3a9bc419a1dc",
+            "_type": "vcCta",
+            "arrow": true,
+            "href": "#book",
+            "label": "Schedule a Consultation",
+            "style": "primary"
+          },
+          {
+            "_key": "2c967d053c3d",
+            "_type": "vcCta",
+            "arrow": false,
+            "href": "/fruition-team",
+            "label": "Meet the team",
+            "style": "outline"
+          }
+        ],
+        "heading": "The Vision Behind a Leading *Software Company.*",
+        "lead": "Authorised monday.com, Atlassian and Make consulting, implementation and integration partner consultants across Australia, the UK and the US.",
+        "stats": [
+          {
+            "_key": "24d73acd483d",
+            "_type": "vcStat",
+            "label": "Years experience",
+            "value": "10*+*"
+          },
+          {
+            "_key": "2974fa2c6733",
+            "_type": "vcStat",
+            "label": "Projects completed",
+            "value": "1,050*+*"
+          },
+          {
+            "_key": "91f5ef53895b",
+            "_type": "vcStat",
+            "label": "Satisfied clients",
+            "value": "900*+*"
+          }
+        ]
+      },
+      {
+        "_key": "8fc9eee2fe5f",
+        "_type": "vcToolkit",
+        "head": {
+          "_type": "vcHead",
+          "badge": "Our partner ecosystem",
+          "heading": "A certified *partner ecosystem.*",
+          "lead": "As a premier monday.com Platinum Partner, Fruition bridges the gap between chaotic workflows and streamlined, automated scale."
+        },
+        "tiles": [
+          {
+            "_key": "6b555d0bc054",
+            "_type": "vcTool",
+            "body": "",
+            "logo": {
+              "_type": "image",
+              "asset": {
+                "_ref": "image-f8884b26b1df478c718a6625ee989370c5afcfa2-400x136-png",
+                "_type": "reference"
+              }
+            },
+            "logoShape": "card-b",
+            "title": "monday.com Platinum Partner"
+          },
+          {
+            "_key": "a34ffc852656",
+            "_type": "vcTool",
+            "body": "",
+            "logo": {
+              "_type": "image",
+              "asset": {
+                "_ref": "image-b4a4affc317339c70454013c2b02451cb2930d28-420x128-png",
+                "_type": "reference"
+              }
+            },
+            "logoShape": "card-b",
+            "title": "Advanced Delivery Accredited Agency"
+          },
+          {
+            "_key": "05fff728f291",
+            "_type": "vcTool",
+            "body": "",
+            "logo": {
+              "_type": "image",
+              "asset": {
+                "_ref": "image-b87b9dfb0343383eefa24d60300caa988b9bdec5-512x131-png",
+                "_type": "reference"
+              }
+            },
+            "logoShape": "card-b",
+            "title": "Make Partner"
+          },
+          {
+            "_key": "a0ecb3f42173",
+            "_type": "vcTool",
+            "body": "",
+            "logo": {
+              "_type": "image",
+              "asset": {
+                "_ref": "image-45e61855ec5aff58260ed55a8cd5f91eaee5128e-1200x1194-png",
+                "_type": "reference"
+              }
+            },
+            "logoShape": "hs",
+            "title": "HubSpot"
+          },
+          {
+            "_key": "c2aedfcb3f02",
+            "_type": "vcTool",
+            "body": "",
+            "logo": {
+              "_type": "image",
+              "asset": {
+                "_ref": "image-8f1f01394519f176318f885a150cc71c6b7de35c-600x172-png",
+                "_type": "reference"
+              }
+            },
+            "logoShape": "logo-b",
+            "title": "Aircall Partner"
+          },
+          {
+            "_key": "5d6920b8bdb4",
+            "_type": "vcTool",
+            "body": "",
+            "logo": {
+              "_type": "image",
+              "asset": {
+                "_ref": "image-4b79a204f7cd32aeaa425b6d215633a61409e8d6-600x116-png",
+                "_type": "reference"
+              }
+            },
+            "logoShape": "logo-b",
+            "title": "Hootsuite Partner"
+          },
+          {
+            "_key": "3da941c836b1",
+            "_type": "vcTool",
+            "body": "",
+            "logo": {
+              "_type": "image",
+              "asset": {
+                "_ref": "image-f69be9721952f5e05ffcf234d223cfdb414e5360-600x600-png",
+                "_type": "reference"
+              }
+            },
+            "logoShape": "sq",
+            "title": "n8n"
+          }
+        ],
+        "tone": "plain"
+      },
+      {
+        "_key": "1907a7a96d33",
+        "_type": "vcCards",
+        "head": {
+          "_type": "vcHead",
+          "badge": "Our story",
+          "heading": "Built to make complex business operations *actually run smoothly.*",
+          "lead": "As a Platinum monday.com partner, Fruition builds automated business solutions that integrate seamlessly into existing systems."
+        },
+        "items": [
+          {
+            "_key": "5b04ba40c3ba",
+            "_type": "vcItem",
+            "body": "Our expert monday.com implementation consultants focus on custom workflows with ease, seamless CRM and Project Management implementation, integrations, change management, and user adoption strategies.\n\nWe pride ourselves on delivering world-class solutions that are scalable and cost-effective to ensure our clients see faster time to value and return on their software investment.",
+            "label": "01 · Why Fruition",
+            "title": "Fruition's monday.com Automations Drive Scalability and Cost Savings"
+          },
+          {
+            "_key": "4cc64831d7e8",
+            "_type": "vcItem",
+            "body": "This enables accelerated growth, instant visibility into operations, and rapid return on investment.\n\nOur tailored monday.com solutions easily adapt as operational needs change to future-proof workflow optimisation.",
+            "label": "02 · Why Fruition",
+            "title": "By leveraging monday.com's flexibility, Fruition streamlines manual processes through automation and integrations."
+          }
+        ],
+        "layout": "cards2",
+        "sectionClass": "story",
+        "tone": "alt"
+      },
+      {
+        "_key": "a92218c355ba",
+        "_type": "vcTable",
+        "columns": [
+          "Challenge",
+          "What Fruition does",
+          "How we help"
+        ],
+        "head": {
+          "_type": "vcHead",
+          "badge": "What we solve",
+          "heading": "Top leadership challenges *Fruition solves*",
+          "lead": "900+ teams transformed. Proven efficiency gains."
+        },
+        "rows": [
+          {
+            "_key": "7ef1f4be253c",
+            "_type": "vcRow",
+            "label": "Market Volatility",
+            "no": "Real-time project visibility and reporting capabilities enable quick pivots in strategy and resource allocation for data-driven decisions.",
+            "yes": "Real-time visibility for fast pivots"
+          },
+          {
+            "_key": "c51f33c59865",
+            "_type": "vcRow",
+            "label": "AI & Automation",
+            "no": "Implementation requires careful change management to boost efficiency while managing resistance through streamlined workflows and AI-powered insights.",
+            "yes": "AI & automation rolled out without resistance"
+          },
+          {
+            "_key": "a8b8e8ea5a11",
+            "_type": "vcRow",
+            "label": "Hybrid Work Models",
+            "no": "Balance in-office and remote dynamics with robust digital collaboration tools and standardised processes.",
+            "yes": "Hybrid work that stays productive"
+          },
+          {
+            "_key": "163aff0d33f3",
+            "_type": "vcRow",
+            "label": "Talent Retention",
+            "no": "Engaging work environments with clear growth paths, balanced workloads, and opportunities for skill development.",
+            "yes": "Retention through clarity and growth"
+          },
+          {
+            "_key": "ab904553282d",
+            "_type": "vcRow",
+            "label": "Cybersecurity",
+            "no": "Integrate security into project workflows through secure access controls, compliant data handling and protected collaboration tools.",
+            "yes": "Security baked into every workflow"
+          }
+        ],
+        "sectionClass": "tbl",
+        "tone": "plain",
+        "variant": "help"
+      },
+      {
+        "_key": "e88aeb81f1db",
+        "_type": "vcAudit",
+        "cta": {
+          "_type": "vcCta",
+          "arrow": true,
+          "href": "#book",
+          "label": "Book a system audit",
+          "style": "primary"
+        },
+        "heading": "See how Fruition would *run your workflows.*",
+        "text": "A complimentary 30-minute system audit with a Fruition consultant.",
+        "tone": "plain"
+      },
+      {
+        "_key": "01f3cd8e9184",
+        "_type": "vcLeadership",
+        "caption": "Founder & CEO, Fruition Services",
+        "ceo": {
+          "_type": "vcTeamRef",
+          "person": {
+            "_ref": "team-josh",
+            "_type": "reference"
+          }
+        },
+        "head": {
+          "_type": "vcHead",
+          "badge": "Leadership",
+          "heading": "The Fruition *Leadership Team*",
+          "lead": "The people who scope, lead and stand behind every engagement."
+        },
+        "people": [
+          {
+            "_key": "6f3146d09f93",
+            "_type": "vcTeamRef",
+            "bio": "Ex-monday.com, bringing a wealth of experience in monday.com best practice to every implementation.",
+            "person": {
+              "_ref": "team-kevin-zhao",
+              "_type": "reference"
+            },
+            "role": "Director, EMEA"
+          },
+          {
+            "_key": "9e8ff60a68ef",
+            "_type": "vcTeamRef",
+            "bio": "Turns strategy into action and outcomes, leading Fruition's growing US and EMEA operations.",
+            "person": {
+              "_ref": "team-zach",
+              "_type": "reference"
+            }
+          },
+          {
+            "_key": "af44c1303e20",
+            "_type": "vcTeamRef",
+            "bio": "Brings UX-driven product strategy to turn complex requirements into streamlined workflows and intuitive systems.",
+            "person": {
+              "_ref": "team-nikki",
+              "_type": "reference"
+            }
+          },
+          {
+            "_key": "fdcc1b29864f",
+            "_type": "vcTeamRef",
+            "bio": "Certified monday.com and Make.com consultant with a background in machine learning and generative AI.",
+            "person": {
+              "_ref": "team-nikhil",
+              "_type": "reference"
+            }
+          },
+          {
+            "_key": "6f011b132b57",
+            "_type": "vcTeamRef",
+            "bio": "Implementation lead and automation specialist connecting monday.com, Make and Zapier with tools like Xero and PandaDoc.",
+            "person": {
+              "_ref": "team-suzzane",
+              "_type": "reference"
+            }
+          }
+        ],
+        "quote": "We started Fruition because we watched capable teams lose their days to manual status updates, duplicated boards, and tools that refused to talk to each other. We build the systems we wish those teams had had: connected, automated, and genuinely adopted. Every engagement is measured the same way, by the hours we hand back and the work that stops falling through the cracks.",
+        "tone": "alt"
+      },
+      {
+        "_key": "bdcd64dfc110",
+        "_type": "vcSteps",
+        "head": {
+          "_type": "vcHead",
+          "badge": "Methodology",
+          "heading": "Our *solution approach*",
+          "lead": "Five steps from process audit to adoption, so the system your team gets is one they will use."
+        },
+        "items": [
+          {
+            "_key": "33b4df446808",
+            "_type": "vcStep",
+            "body": "Map existing workflows against industry benchmarks, analysing bottlenecks and efficiency gaps that hinder scalability.",
+            "bullets": [],
+            "n": "01",
+            "title": "Process Discovery → Business Process Audit"
+          },
+          {
+            "_key": "4d7538298f60",
+            "_type": "vcStep",
+            "body": "Reveal hidden potential in your current tech stack and identify precise automated solution design for workflow transformation.",
+            "bullets": [],
+            "n": "02",
+            "title": "Technical Architecture → System Integration Scope"
+          },
+          {
+            "_key": "ffc8f387f29d",
+            "_type": "vcStep",
+            "body": "Build systems balancing automated sophistication with user adoption, for faster setup and team usage.",
+            "bullets": [],
+            "n": "03",
+            "title": "Solution Design → Implementation"
+          },
+          {
+            "_key": "eca656ca7e37",
+            "_type": "vcStep",
+            "body": "Quantify potential efficiency gains across operations, pinpointing where automation delivers the highest return.",
+            "bullets": [],
+            "n": "04",
+            "title": "Efficiency Impact → ROI Opportunity Analysis"
+          },
+          {
+            "_key": "ca38fb54b401",
+            "_type": "vcStep",
+            "body": "A change-impact framework measures organisational readiness and crafts a tailored adoption strategy that converts resistance into adoption.",
+            "bullets": [],
+            "n": "05",
+            "title": "Change Readiness → Adoption & Training"
+          }
+        ],
+        "layout": "steps5",
+        "tone": "plain"
+      },
+      {
+        "_key": "2df360c960f6",
+        "_type": "vcOffices",
+        "head": {
+          "_type": "vcHead",
+          "badge": "Our locations",
+          "heading": "Visit our *offices*",
+          "lead": "Local teams across 6 cities, working in your timezone."
+        },
+        "tone": "alt"
+      },
+      {
+        "_key": "adc7b50f5b1d",
+        "_type": "vcBooking",
+        "badge": "Book a time",
+        "calTitle": "Intro call",
+        "heading": "Talk to the team *behind Fruition.*",
+        "lead": "30 minutes with a consultant, not a salesperson. Bring the workflow that's slowing you down."
+      },
+      {
+        "_key": "bb075a0a213c",
+        "_type": "vcFaq",
+        "badge": "FAQ",
+        "heading": "About Fruition, *answered.*",
+        "tabs": [
+          {
+            "_key": "8c29cf6e7202",
+            "_type": "vcFaqTab",
+            "items": [
+              {
+                "_key": "4aa2bf9efeab",
+                "_ref": "faqItem-vc-dded8470eb",
+                "_type": "reference"
+              },
+              {
+                "_key": "d2b1b5bc6e63",
+                "_ref": "faqItem-vc-fb08ec9aad",
+                "_type": "reference"
+              },
+              {
+                "_key": "9f285bd0a8d4",
+                "_ref": "faqItem-vc-326b8a7039",
+                "_type": "reference"
+              },
+              {
+                "_key": "55fcbdf2f7ba",
+                "_ref": "faqItem-vc-d8e7aa18e9",
+                "_type": "reference"
+              },
+              {
+                "_key": "d9235c5aea8d",
+                "_ref": "faqItem-vc-361a49ad48",
+                "_type": "reference"
+              },
+              {
+                "_key": "d7ef106a6be7",
+                "_ref": "faqItem-vc-21ad1d0d2c",
+                "_type": "reference"
+              },
+              {
+                "_key": "2ba94d78157a",
+                "_ref": "faqItem-vc-eccd313728",
+                "_type": "reference"
+              },
+              {
+                "_key": "29c4e1f3c932",
+                "_ref": "faqItem-vc-948cfd9b9e",
+                "_type": "reference"
+              }
+            ],
+            "label": "FAQ"
+          }
+        ],
+        "tone": "plain"
+      },
+      {
+        "_key": "77353021fb18",
+        "_type": "vcClosing",
+        "badge": "Next step",
+        "ctas": [
+          {
+            "_key": "a7ba0f6ebce4",
+            "_type": "vcCta",
+            "arrow": true,
+            "href": "#book",
+            "label": "Schedule a consultation",
+            "style": "inverse"
+          },
+          {
+            "_key": "12fef882fe0c",
+            "_type": "vcCta",
+            "arrow": false,
+            "href": "/customer-testimonials",
+            "label": "See client stories",
+            "style": "ghost"
+          }
+        ],
+        "heading": "Ready to put a *Platinum partner* on your team?",
+        "lead": "Book a 30-min consultation with a Fruition consultant. Walk away with a clear scope, timeline and ROI estimate."
+      }
+    ]
+  },
+  {
+    "_id": "vcPage-certifications-and-awards",
+    "sections": [
+      {
+        "_key": "d527458ae1f6",
+        "_type": "vcHero",
+        "art": {
+          "_type": "image",
+          "asset": {
+            "_ref": "image-f9d35445dbbf6b226f5362acaa1d2b0086967758-880x672-webp",
+            "_type": "reference"
+          }
+        },
+        "badge": "Certifications & awards",
+        "ctas": [
+          {
+            "_key": "99bea3d34e3c",
+            "_type": "vcCta",
+            "arrow": true,
+            "href": "#book",
+            "label": "Book a discovery call",
+            "style": "primary"
+          },
+          {
+            "_key": "f1e71b1c4033",
+            "_type": "vcCta",
+            "arrow": false,
+            "href": "#faq",
+            "label": "Common questions",
+            "style": "outline"
+          }
+        ],
+        "heading": "Certified where it counts. *Independent where it matters.*",
+        "lead": "Fruition holds formal partnerships across monday.com (Platinum), Atlassian, and HubSpot, and delivers daily across every major AI platform. Multiple partnerships keep our advice honest."
+      },
+      {
+        "_key": "6cf10aa3956f",
+        "_type": "vcDirectory",
+        "filters": [
+          {
+            "_key": "369713f32514",
+            "_type": "vcFilter",
+            "key": "all",
+            "label": "All"
+          },
+          {
+            "_key": "b7db066b06e0",
+            "_type": "vcFilter",
+            "key": "mondaycom",
+            "label": "monday.com"
+          },
+          {
+            "_key": "83b441f4bf00",
+            "_type": "vcFilter",
+            "key": "atlassian",
+            "label": "Atlassian"
+          },
+          {
+            "_key": "552ae42af42e",
+            "_type": "vcFilter",
+            "key": "hubspot",
+            "label": "HubSpot"
+          },
+          {
+            "_key": "003829e587ad",
+            "_type": "vcFilter",
+            "key": "ai",
+            "label": "AI platforms"
+          },
+          {
+            "_key": "b61376065bbf",
+            "_type": "vcFilter",
+            "key": "sup",
+            "label": "Supporting ecosystem"
+          }
+        ],
+        "head": {
+          "_type": "vcHead",
+          "badge": "Partner directory",
+          "heading": "Explore each *partnership.*",
+          "lead": "From monday.com Platinum to the supporting ecosystem."
+        },
+        "tiles": [
+          {
+            "_key": "ff6cb381f8b5",
+            "_type": "vcTile",
+            "body": "Highest partner tier, with 900+ implementations.",
+            "groups": [
+              "mondaycom"
+            ],
+            "href": "/partnerships/monday-consulting-partner",
+            "logo": {
+              "_type": "image",
+              "alt": "monday.com Platinum Partner",
+              "asset": {
+                "_ref": "image-f8884b26b1df478c718a6625ee989370c5afcfa2-400x136-png",
+                "_type": "reference"
+              }
+            },
+            "tag": "monday.com: Platinum Partner",
+            "title": "monday.com Platinum Partner"
+          },
+          {
+            "_key": "637d4adc1923",
+            "_type": "vcTile",
+            "body": "Jira, Confluence, and Jira Service Management delivery.",
+            "groups": [
+              "atlassian"
+            ],
+            "href": "/atlassian-consulting",
+            "logo": {
+              "_type": "image",
+              "alt": "Atlassian",
+              "asset": {
+                "_ref": "image-fc3830199e4aa9bcec3f153085e0a47ce00621d2-291x97-png",
+                "_type": "reference"
+              }
+            },
+            "tag": "Atlassian",
+            "title": "Atlassian"
+          },
+          {
+            "_key": "6898e20b5c25",
+            "_type": "vcTile",
+            "body": "Marketing Hub, Sales Hub, and Breeze AI enablement.",
+            "groups": [
+              "hubspot"
+            ],
+            "href": "/hubspot-consulting",
+            "logo": {
+              "_type": "image",
+              "alt": "HubSpot",
+              "asset": {
+                "_ref": "image-45e61855ec5aff58260ed55a8cd5f91eaee5128e-1200x1194-png",
+                "_type": "reference"
+              }
+            },
+            "logoShape": "sq",
+            "tag": "HubSpot",
+            "title": "HubSpot"
+          },
+          {
+            "_key": "d6c3f4f4a04e",
+            "_type": "vcTile",
+            "body": "Claude deployments and agentic systems.",
+            "groups": [
+              "ai"
+            ],
+            "href": "/partnerships/anthropic-claude-partner",
+            "logo": {
+              "_type": "image",
+              "alt": "Anthropic Claude",
+              "asset": {
+                "_ref": "image-22427abb08ced2db62ca61fbf41998f7371cd8ed-253x80-png",
+                "_type": "reference"
+              }
+            },
+            "tag": "AI platforms",
+            "title": "Anthropic Claude"
+          },
+          {
+            "_key": "f727e1f49ccc",
+            "_type": "vcTile",
+            "body": "ChatGPT and OpenAI platform delivery.",
+            "groups": [
+              "ai"
+            ],
+            "href": "/partnerships/openai-chatgpt-partner",
+            "logo": {
+              "_type": "image",
+              "alt": "OpenAI",
+              "asset": {
+                "_ref": "image-d3cca438d824022b892882bd550422cc70a37c40-469x221-png",
+                "_type": "reference"
+              }
+            },
+            "tag": "AI platforms",
+            "title": "OpenAI"
+          },
+          {
+            "_key": "1c7b50f520a6",
+            "_type": "vcTile",
+            "body": "Eleven Agents voice and conversational AI delivery.",
+            "groups": [
+              "ai"
+            ],
+            "href": "/partnerships/elevenlabs-partner",
+            "logo": {
+              "_type": "image",
+              "alt": "ElevenLabs Eleven Agents Certified Partner",
+              "asset": {
+                "_ref": "image-4a7514c3c3aa72f72cdd7096c832f18cf7c02fe7-1144x1133-svg",
+                "_type": "reference"
+              }
+            },
+            "logoShape": "sq",
+            "tag": "AI platforms",
+            "title": "ElevenLabs"
+          },
+          {
+            "_key": "77c9cadb42ae",
+            "_type": "vcTile",
+            "body": "Cloud infrastructure for AI workloads.",
+            "groups": [
+              "ai"
+            ],
+            "href": "/partnerships/google-cloud-partner",
+            "logo": {
+              "_type": "image",
+              "alt": "Google Cloud",
+              "asset": {
+                "_ref": "image-2e1d55d3156180112209e070a7e9dcbdb85bf74a-200x90-png",
+                "_type": "reference"
+              }
+            },
+            "tag": "AI platforms",
+            "title": "Google Cloud"
+          },
+          {
+            "_key": "0f5bd20542ec",
+            "_type": "vcTile",
+            "body": "Bedrock and AWS AI delivery.",
+            "groups": [
+              "ai"
+            ],
+            "href": "/partnerships/aws-partner",
+            "logo": {
+              "_type": "image",
+              "alt": "AWS",
+              "asset": {
+                "_ref": "image-0f4f9a26332ba45f3ed48b1f517db5bc03c8fdd2-123x124-png",
+                "_type": "reference"
+              }
+            },
+            "logoShape": "sq",
+            "tag": "AI platforms",
+            "title": "AWS"
+          },
+          {
+            "_key": "e30327690060",
+            "_type": "vcTile",
+            "body": "Automation networks and workflow orchestration.",
+            "groups": [
+              "ai"
+            ],
+            "href": "/partnerships/n8n-integration-partner",
+            "logo": {
+              "_type": "image",
+              "alt": "n8n",
+              "asset": {
+                "_ref": "image-f69be9721952f5e05ffcf234d223cfdb414e5360-600x600-png",
+                "_type": "reference"
+              }
+            },
+            "logoShape": "sq",
+            "tag": "AI platforms",
+            "title": "n8n"
+          },
+          {
+            "_key": "cf7ce926d4ac",
+            "_type": "vcTile",
+            "body": "No-code automation across your stack.",
+            "groups": [
+              "sup"
+            ],
+            "href": "/partnerships/make-partners",
+            "logo": {
+              "_type": "image",
+              "alt": "Make",
+              "asset": {
+                "_ref": "image-b87b9dfb0343383eefa24d60300caa988b9bdec5-512x131-png",
+                "_type": "reference"
+              }
+            },
+            "tag": "Supporting ecosystem",
+            "title": "Make"
+          },
+          {
+            "_key": "fbdc64063d9f",
+            "_type": "vcTile",
+            "body": "Telephony integration into your platforms.",
+            "groups": [
+              "sup"
+            ],
+            "href": "/partnerships/aircall-partner",
+            "logo": {
+              "_type": "image",
+              "alt": "Aircall",
+              "asset": {
+                "_ref": "image-ea4be7caa487639e94ca1f8bc9fd1924630325ef-480x349-png",
+                "_type": "reference"
+              }
+            },
+            "tag": "Supporting ecosystem",
+            "title": "Aircall"
+          }
+        ],
+        "tone": "plain",
+        "variant": "pcards"
+      },
+      {
+        "_key": "ff32c76a16b1",
+        "_type": "vcSteps",
+        "head": {
+          "_type": "vcHead",
+          "badge": "Why it matters",
+          "heading": "Partnerships as proof, *not marketing.*",
+          "lead": "What these credentials mean for the advice you get and who delivers it."
+        },
+        "items": [
+          {
+            "_key": "df55548577b7",
+            "_type": "vcStep",
+            "body": "monday.com Platinum status requires sustained delivery volume, certified staff, and client satisfaction scores. It’s re-earned every year.",
+            "bullets": [],
+            "n": "01",
+            "title": "Platinum means audited"
+          },
+          {
+            "_key": "4c65672045ea",
+            "_type": "vcStep",
+            "body": "Holding partnerships across competing vendors means no single vendor owns our recommendation. Your best-fit platform wins, not our margins.",
+            "bullets": [],
+            "n": "02",
+            "title": "Multi-partner by design"
+          },
+          {
+            "_key": "cfe42f5077f4",
+            "_type": "vcStep",
+            "body": "Every certification is held by named consultants on active delivery, not parked in a compliance folder.",
+            "bullets": [],
+            "n": "03",
+            "title": "Certified humans, not logos"
+          }
+        ],
+        "layout": "steps",
+        "tone": "alt"
+      },
+      {
+        "_key": "66a98c611702",
+        "_type": "vcAudit",
+        "cta": {
+          "_type": "vcCta",
+          "arrow": true,
+          "href": "#book",
+          "label": "Book a certified consultant",
+          "style": "primary"
+        },
+        "heading": "Put certified consultants *on your project.*",
+        "text": "A free 30-minute session with a certified Fruition consultant.",
+        "tone": "plain"
+      },
+      {
+        "_key": "8c1851114abb",
+        "_type": "vcPractitioners",
+        "paragraphs": [
+          {
+            "_key": "9ead811ffc8a",
+            "_type": "vcLeadPara",
+            "style": "body",
+            "text": "Josh Jebathilak, Managing Director, leads every Fruition engagement. He has led over 900 implementations across work platforms and AI systems."
+          },
+          {
+            "_key": "90c8a4a9922f",
+            "_type": "vcLeadPara",
+            "style": "ink",
+            "text": "The consultant who scopes your engagement is the consultant who delivers it."
+          }
+        ],
+        "tone": "plain"
+      },
+      {
+        "_key": "2212da7bc18e",
+        "_type": "vcBooking",
+        "badge": "Book a time",
+        "heading": "Book a *certified consultant.*",
+        "lead": "30 minutes with a consultant who holds the certifications you need for your project."
+      },
+      {
+        "_key": "3380d01335d4",
+        "_type": "vcFaq",
+        "badge": "FAQ",
+        "heading": "Frequently asked questions",
+        "tabs": [
+          {
+            "_key": "e951317679fd",
+            "_type": "vcFaqTab",
+            "items": [
+              {
+                "_key": "9ba3f91baaf4",
+                "_ref": "faqItem-migrated-certifications-and-awards-0",
+                "_type": "reference"
+              },
+              {
+                "_key": "d3ca6bc6ea19",
+                "_ref": "faqItem-migrated-certifications-and-awards-1",
+                "_type": "reference"
+              },
+              {
+                "_key": "d4f6453a6dd9",
+                "_ref": "faqItem-migrated-pricing-2",
+                "_type": "reference"
+              },
+              {
+                "_key": "405b7b9e81fe",
+                "_ref": "faqItem-migrated-case-studies-2",
+                "_type": "reference"
+              },
+              {
+                "_key": "77983ec16de4",
+                "_ref": "faqItem-migrated-case-studies-3",
+                "_type": "reference"
+              },
+              {
+                "_key": "a62670024b91",
+                "_ref": "faqItem-migrated-ai-consulting-8",
+                "_type": "reference"
+              },
+              {
+                "_key": "88371d9d5cb7",
+                "_ref": "faqItem-migrated-ai-consulting-9",
+                "_type": "reference"
+              }
+            ],
+            "label": "Certifications"
+          },
+          {
+            "_key": "46a038aa1869",
+            "_type": "vcFaqTab",
+            "items": [
+              {
+                "_key": "d17b3e91519b",
+                "_ref": "faq-996791c3b8e54fea",
+                "_type": "reference"
+              },
+              {
+                "_key": "37377c0e925e",
+                "_ref": "faq-3a5a095f24921851",
+                "_type": "reference"
+              },
+              {
+                "_key": "63b3cd80925b",
+                "_ref": "faq-e92a6bfd27d1a1a2",
+                "_type": "reference"
+              },
+              {
+                "_key": "b29a64b7f8d0",
+                "_ref": "faq-7b7398dca28f22d5",
+                "_type": "reference"
+              }
+            ],
+            "label": "monday.com consulting"
+          },
+          {
+            "_key": "b2910a757b72",
+            "_type": "vcFaqTab",
+            "items": [
+              {
+                "_key": "1cbeecb42049",
+                "_ref": "faqItem-migrated-atlassian-consulting-0",
+                "_type": "reference"
+              },
+              {
+                "_key": "d3aa7ad81d77",
+                "_ref": "faqItem-migrated-atlassian-consulting-1",
+                "_type": "reference"
+              },
+              {
+                "_key": "ec4ce0738936",
+                "_ref": "faqItem-bank-atlassian-4",
+                "_type": "reference"
+              },
+              {
+                "_key": "72ee3014f6e7",
+                "_ref": "faqItem-migrated-atlassian-consulting-jira-1",
+                "_type": "reference"
+              },
+              {
+                "_key": "ad12bf967347",
+                "_ref": "faqItem-migrated-atlassian-consulting-confluence-0",
+                "_type": "reference"
+              },
+              {
+                "_key": "7335fea3d4d8",
+                "_ref": "faqItem-migrated-atlassian-consulting-jira-service-management-0",
+                "_type": "reference"
+              }
+            ],
+            "label": "Atlassian"
+          },
+          {
+            "_key": "1951a9d67aad",
+            "_type": "vcFaqTab",
+            "items": [
+              {
+                "_key": "3df25a8eff5a",
+                "_ref": "faqItem-migrated-hubspot-consulting-0",
+                "_type": "reference"
+              },
+              {
+                "_key": "c5bf71e8e993",
+                "_ref": "faqItem-migrated-hubspot-consulting-1",
+                "_type": "reference"
+              },
+              {
+                "_key": "42147f9d974a",
+                "_ref": "faqItem-migrated-hubspot-consulting-2",
+                "_type": "reference"
+              },
+              {
+                "_key": "2066ccfbdb85",
+                "_ref": "faqItem-migrated-hubspot-consulting-3",
+                "_type": "reference"
+              },
+              {
+                "_key": "0c0d66882fb2",
+                "_ref": "faqItem-migrated-hubspot-consulting-4",
+                "_type": "reference"
+              },
+              {
+                "_key": "9a6e3d4f7f65",
+                "_ref": "faqItem-migrated-hubspot-consulting-5",
+                "_type": "reference"
+              }
+            ],
+            "label": "HubSpot"
+          }
+        ],
+        "tone": "alt"
+      },
+      {
+        "_key": "32e3ab214eb6",
+        "_type": "vcClosing",
+        "badge": "Next step",
+        "ctas": [
+          {
+            "_key": "640fc7d46c43",
+            "_type": "vcCta",
+            "arrow": true,
+            "href": "#book",
+            "label": "Talk to a certified consultant",
+            "style": "inverse"
+          }
+        ],
+        "heading": "Work with a *certified team.*",
+        "lead": "Book a 30-minute call. Talk to the consultants who hold the certifications on this page."
+      }
+    ]
+  }
+]

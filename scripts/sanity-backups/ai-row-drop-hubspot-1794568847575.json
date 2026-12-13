@@ -1,0 +1,5836 @@
+[
+ {
+  "_id": "vcPage-agent-development",
+  "sections": [
+   {
+    "_key": "832eec9028c8",
+    "_type": "vcHero",
+    "art": {
+     "_type": "image",
+     "asset": {
+      "_ref": "image-3e105a7bef6d6bc7cafd7256e3e9f44edf8aa1d8-880x743-webp",
+      "_type": "reference"
+     }
+    },
+    "badge": "Agent development",
+    "ctas": [
+     {
+      "_key": "266e3fa208fc",
+      "_type": "vcCta",
+      "arrow": true,
+      "href": "#book",
+      "label": "Book a discovery call",
+      "style": "primary"
+     },
+     {
+      "_key": "59fa4100dfcd",
+      "_type": "vcCta",
+      "arrow": false,
+      "href": "#faq",
+      "label": "Common questions",
+      "style": "outline"
+     }
+    ],
+    "heading": "Agents that handle *real volume,* not demo traffic.",
+    "lead": "Fruition designs and builds production AI agents across Australia, the UK, and the US (customer service, research, operations, and outbound) with evaluation pipelines from day one.",
+    "trustLabel": "Trusted by teams across 900+ implementations",
+    "trustLogos": [
+     {
+      "_key": "6920bb313812",
+      "_type": "vcLogo",
+      "alt": "Telstra",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-3ce944e93a39095f012920864543d3f530f9b9c5-256x70-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "7aee0f0a2d3d",
+      "_type": "vcLogo",
+      "alt": "Reserve Bank of Australia",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-b8e1d23457369bfb2313b3b60a8eaed2e4bdaac0-256x149-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "aca803fe5ea6",
+      "_type": "vcLogo",
+      "alt": "CSIRO",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-823f6dc8abe8b0b70e1513bed51cde439404802a-256x58-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "cf51e23d0c00",
+      "_type": "vcLogo",
+      "alt": "Transport for NSW",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-2324cc743fbd0053417f3a36c75f2d3c53fd605f-256x276-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "1403664d5c19",
+      "_type": "vcLogo",
+      "alt": "SBS",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-edb4724ca1068b15982821dda58a953101fa0890-256x174-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "0f640a31d102",
+      "_type": "vcLogo",
+      "alt": "Specsavers",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-39cb56dea0198961626bca8e67b033333d087b21-256x97-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "dba0cbe5a038",
+      "_type": "vcLogo",
+      "alt": "Scania",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-047f2df0e0cf347a62252b375c9ef8e0cab23adf-256x69-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "a1ce5c2df76a",
+      "_type": "vcLogo",
+      "alt": "Ticketek",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-f64ea1b48872c57f60c055aaf2917fade3cd645b-256x105-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "1b4ac0d2b8ed",
+      "_type": "vcLogo",
+      "alt": "Carsales",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-372bc135946df4f88c7e6345fe24bbc889a5e731-256x93-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "29d0904fd3c2",
+      "_type": "vcLogo",
+      "alt": "NRL",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-c686a1e0257d5c70a814f95250be2ba0b3d2485d-256x326-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "e2825c007e78",
+      "_type": "vcLogo",
+      "alt": "Daily Mail",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-ac1f6fa57e238a3d6a2e096cec487eaa77f5e4a0-256x52-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "ebfe99250ba4",
+      "_type": "vcLogo",
+      "alt": "Queensland Health",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-eebc3e940b76849a46eeb1d3cea6a62dcab5563b-256x71-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "5a3b78b261ad",
+      "_type": "vcLogo",
+      "alt": "Ogilvy",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-4ab578cc2093dd926416cd1172552c0e764e3ff1-256x99-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "1990da32cf37",
+      "_type": "vcLogo",
+      "alt": "Tourism Australia",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-844e9b90c562ac493d089650c333775516d347c2-256x104-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "1f594aa00b78",
+      "_type": "vcLogo",
+      "alt": "Tourism NT",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-cea2d13d84e513ec980cd6dc74e9a89e3f815413-256x96-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "8eeaa9ec5801",
+      "_type": "vcLogo",
+      "alt": "Vinnies",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-3cc21e7e74dfe873f3aa200da947788577bf1c6a-256x67-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "9c5f6cd6f090",
+      "_type": "vcLogo",
+      "alt": "EVT",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-c9a4bdc120fc6cc57649d6d495aae100c20115da-256x94-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "64c36a2ed927",
+      "_type": "vcLogo",
+      "alt": "Retail Food Group",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-7caff8a3d653fc17c51b8f554323428ed52c0f0b-256x125-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "b9cd14b4a57e",
+      "_type": "vcLogo",
+      "alt": "Patties Food Group",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-8f67b717a0ac1f9c04edf4ec97b60ef9ee501d15-256x143-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "454fbb9b1830",
+      "_type": "vcLogo",
+      "alt": "Kookaburra Sport",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-7f76fba60e588af17ff4dadc8a764d6b3c423e6b-256x74-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "4068139913b5",
+      "_type": "vcLogo",
+      "alt": "Landcom",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-5f45ffe32b6480ff91e5a882e200f3c046839046-256x46-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "50ce1ad1aee6",
+      "_type": "vcLogo",
+      "alt": "Athletics Australia",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-1a2afd23a3167f805758a9a8aedce7d645ea46f3-256x205-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "c7e357347d2d",
+      "_type": "vcLogo",
+      "alt": "VicHealth",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-e975c3ded402bab3b830d6e11ec8e786f0cbcc60-256x80-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "a38833329493",
+      "_type": "vcLogo",
+      "alt": "Hume Bank",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-1440c8a86520cc2b3f33d45b29d76078b1dbc9ad-256x44-png",
+        "_type": "reference"
+       }
+      }
+     }
+    ],
+    "variant": "ph"
+   },
+   {
+    "_key": "0fd038f0ea22",
+    "_type": "vcLogos",
+    "gridClass": "ten",
+    "head": {
+     "_type": "vcHead",
+     "badge": "Platforms",
+     "heading": "We build on *every major AI platform.*",
+     "lead": "Certified across the models, clouds and work platforms your teams already use."
+    },
+    "logos": [
+     {
+      "_key": "b47bd76b866d",
+      "_type": "vcLogo",
+      "alt": "Anthropic Claude Partner Network",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-22427abb08ced2db62ca61fbf41998f7371cd8ed-253x80-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "5c0bcaaee303",
+      "_type": "vcLogo",
+      "alt": "OpenAI Select Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-d3cca438d824022b892882bd550422cc70a37c40-469x221-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "f282571266e5",
+      "_type": "vcLogo",
+      "alt": "ElevenLabs Eleven Agents Certified Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-4a7514c3c3aa72f72cdd7096c832f18cf7c02fe7-1144x1133-svg",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "dc781966f188",
+      "_type": "vcLogo",
+      "alt": "Microsoft Copilot",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-ba0fde6940c67c492e97c21101f5ece252617235-956x225-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "27d171de32d8",
+      "_type": "vcLogo",
+      "alt": "Google Gemini",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-2701458b6496280434136a5d2ced8151d8c5a661-800x294-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "bd6d015cc423",
+      "_type": "vcLogo",
+      "alt": "Google Cloud Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-2e1d55d3156180112209e070a7e9dcbdb85bf74a-200x90-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "700b6a6fefa4",
+      "_type": "vcLogo",
+      "alt": "AWS Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-0f4f9a26332ba45f3ed48b1f517db5bc03c8fdd2-123x124-png",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "58358e1292bf",
+      "_type": "vcLogo",
+      "alt": "n8n Certified Expert Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-f69be9721952f5e05ffcf234d223cfdb414e5360-600x600-png",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "f3c95d0b1e61",
+      "_type": "vcLogo",
+      "alt": "Make Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-b87b9dfb0343383eefa24d60300caa988b9bdec5-512x131-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "d26c338bed7e",
+      "_type": "vcLogo",
+      "alt": "HubSpot Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-45e61855ec5aff58260ed55a8cd5f91eaee5128e-1200x1194-png",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "320e67a65a04",
+      "_type": "vcLogo",
+      "alt": "monday.com Platinum Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-f8884b26b1df478c718a6625ee989370c5afcfa2-400x136-png",
+        "_type": "reference"
+       }
+      }
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "5aba41385cb6",
+    "_type": "vcSteps",
+    "head": {
+     "_type": "vcHead",
+     "badge": "Our approach",
+     "heading": "Production-grade from the *first commit.*",
+     "lead": "Every agent is matched to its workload, tested before launch, and built to hand off to a person when it should."
+    },
+    "items": [
+     {
+      "_key": "a9d6a1bcbf1a",
+      "_type": "vcStep",
+      "body": "Claude for reasoning, Copilot Studio for M365 workflows, Vertex for multimodal, Bedrock for model choice, n8n for orchestration.",
+      "bullets": [],
+      "n": "01",
+      "title": "Workload-matched platform"
+     },
+     {
+      "_key": "1015d8a6da64",
+      "_type": "vcStep",
+      "body": "Every agent ships with an evaluation harness: accuracy baselines, regression suites, and drift monitoring. Not optional.",
+      "bullets": [],
+      "n": "02",
+      "title": "Evaluation before launch"
+     },
+     {
+      "_key": "c687a0e30405",
+      "_type": "vcStep",
+      "body": "Escalation paths, confidence thresholds, and audit trails so the agent knows what it shouldn’t handle.",
+      "bullets": [],
+      "n": "03",
+      "title": "Human handoff designed in"
+     }
+    ],
+    "layout": "steps",
+    "tone": "plain"
+   },
+   {
+    "_key": "c0e02beff400",
+    "_type": "vcCases",
+    "cases": [
+     {
+      "_key": "1d216e68fa9d",
+      "_ref": "vcCase-frame-london",
+      "_type": "reference"
+     },
+     {
+      "_key": "3f66692050e5",
+      "_ref": "vcCase-real-property-management-instant-equity-d7f00c",
+      "_type": "reference"
+     }
+    ],
+    "head": {
+     "_type": "vcHead",
+     "badge": "Case studies",
+     "heading": "AI in *client builds.*",
+     "lead": "Two clients, and the AI step we are building into each."
+    },
+    "tone": "alt"
+   },
+   {
+    "_key": "f61a11276bce",
+    "_type": "vcAudit",
+    "cta": {
+     "_type": "vcCta",
+     "arrow": true,
+     "href": "#book",
+     "label": "Find my first agent",
+     "style": "primary"
+    },
+    "heading": "Find the workflow your first *agent should own.*",
+    "text": "A free 30-minute session to pick the task, the tools and the guardrails.",
+    "tone": "plain"
+   },
+   {
+    "_key": "7f1f0f47589d",
+    "_type": "vcCards",
+    "head": {
+     "_type": "vcHead",
+     "badge": "Agent types",
+     "heading": "What we *build.*",
+     "lead": "Four kinds of agents, each grounded in your own data and connected to the systems your team already uses."
+    },
+    "items": [
+     {
+      "_key": "cc1d5c4577af",
+      "_type": "vcItem",
+      "body": "Grounded in your knowledge base and ticket history, with escalation logic and CSAT tracking. Typical first-contact resolution: 60 to 75%.",
+      "title": "Customer service agents"
+     },
+     {
+      "_key": "7617578773b2",
+      "_type": "vcItem",
+      "body": "Agents that synthesise documents, market data, and CRM history into structured briefs: the pattern behind our financial services deployments.",
+      "title": "Research & analysis agents"
+     },
+     {
+      "_key": "fcfcaf12fc9f",
+      "_type": "vcItem",
+      "body": "Back-office automation: document processing, data entry elimination, cross-system reconciliation, approval routing.",
+      "title": "Operations agents"
+     },
+     {
+      "_key": "c58194fffafc",
+      "_type": "vcItem",
+      "body": "Lead research, personalisation, and sequencing agents connected to your CRM and email infrastructure.",
+      "title": "Outbound & marketing agents"
+     }
+    ],
+    "layout": "cards2",
+    "tone": "plain"
+   },
+   {
+    "_key": "4c168e6c65f8",
+    "_type": "vcProof",
+    "badge": "Client proof",
+    "ctas": [
+     {
+      "_key": "8f4a2185c48b",
+      "_type": "vcCta",
+      "arrow": true,
+      "href": "#book",
+      "label": "Start your transformation",
+      "style": "primary"
+     }
+    ],
+    "heading": "What our customers *say about us.*",
+    "layout": "sticky",
+    "lead": "Operations and IT leaders on what changed after we mapped the process first.",
+    "quotes": [
+     {
+      "_key": "c525ae19e1e8",
+      "_ref": "vcQuote-jade-wood-popology",
+      "_type": "reference"
+     },
+     {
+      "_key": "fc6783fc3ac1",
+      "_ref": "vcQuote-emily-hill-tourism-northern-territory",
+      "_type": "reference"
+     },
+     {
+      "_key": "4b2a20bf3ee2",
+      "_ref": "vcQuote-allie-swindlehurst-falkbuilt",
+      "_type": "reference"
+     },
+     {
+      "_key": "834ed9c5b9f3",
+      "_ref": "vcQuote-mairhead-mckinley-givergy",
+      "_type": "reference"
+     },
+     {
+      "_key": "5d601e0528c0",
+      "_ref": "vcQuote-jason-doan-holt-cat",
+      "_type": "reference"
+     },
+     {
+      "_key": "2982e097dd46",
+      "_ref": "vcQuote-brandon-lee-horridge-bl-air-conditioning",
+      "_type": "reference"
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "457fb1ffe7f6",
+    "_type": "vcProducts",
+    "head": {
+     "_type": "vcHead",
+     "badge": "In the product",
+     "heading": "Agents you can see *and audit.*",
+     "lead": "Two of the consoles we build and run agents in."
+    },
+    "items": [
+     {
+      "_key": "bbf032955d08",
+      "_type": "vcItem",
+      "body": "Agents, file search, guardrails and human approval steps wired into one flow, so every decision path is visible.",
+      "image": {
+       "_type": "image",
+       "alt": "Visual agent builder",
+       "asset": {
+        "_ref": "image-1770646446ec3b72ef296e2344b2711b4b08a5b4-2898x1602-png",
+        "_type": "reference"
+       }
+      },
+      "title": "Visual agent builder"
+     },
+     {
+      "_key": "1693d7d764e0",
+      "_type": "vcItem",
+      "body": "Every call with its recording, transcript, structured outputs, cost and latency, ready for review.",
+      "image": {
+       "_type": "image",
+       "alt": "Voice agent call logs",
+       "asset": {
+        "_ref": "image-d1c696752dea66c0cb3ee124599e359bbda2fd16-1600x962-webp",
+        "_type": "reference"
+       }
+      },
+      "title": "Voice agent call logs"
+     }
+    ],
+    "tone": "plain"
+   },
+   {
+    "_key": "170884ad82f1",
+    "_type": "vcPractitioners",
+    "paragraphs": [
+     {
+      "_key": "c5addec8b96e",
+      "_type": "vcLeadPara",
+      "style": "body",
+      "text": "Josh Jebathilak, Managing Director, leads every agent build. He has led over 900 implementations across work platforms and AI systems."
+     },
+     {
+      "_key": "22296bed1f7a",
+      "_type": "vcLeadPara",
+      "style": "ink",
+      "text": "The consultant who scopes your engagement is the consultant who delivers it."
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "43c294eb2d2d",
+    "_type": "vcCards",
+    "anchor": "use-cases",
+    "head": {
+     "_type": "vcHead",
+     "badge": "Use case catalogue",
+     "heading": "More AI *use cases.*",
+     "lead": "Every use case comes from a real Fruition client engagement, with the client’s name withheld."
+    },
+    "items": [
+     {
+      "_key": "0f0df733d7f8",
+      "_type": "vcItem",
+      "aiLabel": "AI step",
+      "aiNote": "Delinquency cadence → SMS (Twilio) and AI voice calls (Vodex.ai)",
+      "body": "Operational workflows across six offices were largely manual and fragmented, with no centralised task tracking, disconnected handoffs between leasing, property management, maintenance and accounting, and an operations tool being replaced.",
+      "tags": [
+       "Operations & delivery",
+       "Finance & procurement",
+       "Customer service"
+      ],
+      "title": "Multi-office residential property management franchisee"
+     },
+     {
+      "_key": "5724bd3d7fd8",
+      "_type": "vcItem",
+      "aiLabel": "AI step",
+      "aiNote": "AI categorisation tags incoming requests by type from email body (design, social, web, print, troubleshooting)",
+      "body": "A central support office served 40+ franchisees through shared inboxes with no ticketing, no clear ownership, no SLA or satisfaction measurement and no data on which franchises or request types drove workload.",
+      "tags": [
+       "Customer service",
+       "Marketing",
+       "Finance & procurement"
+      ],
+      "title": "Multi-brand recruitment franchise network (central support office)"
+     },
+     {
+      "_key": "0b6dd54e26f1",
+      "_type": "vcItem",
+      "aiLabel": "AI step",
+      "aiNote": "AI categorises incoming requests into ticket categories",
+      "body": "Event planning and requests were spread across email and cluttered boards, with no central ticketing, inconsistent task tracking and little visibility of team workload.",
+      "tags": [
+       "Operations & delivery",
+       "Customer service",
+       "Marketing"
+      ],
+      "title": "Independent school events team"
+     }
+    ],
+    "layout": "uc",
+    "tone": "plain"
+   },
+   {
+    "_key": "1e8c6f565fdf",
+    "_type": "vcBooking",
+    "badge": "Book a time",
+    "calTitle": "Agent scoping call",
+    "heading": "Scope your first *AI agent.*",
+    "lead": "30 minutes to pick the workflow, the tools it needs and where a human stays in the loop."
+   },
+   {
+    "_key": "9ead1da27c68",
+    "_type": "vcFaq",
+    "badge": "FAQ",
+    "heading": "Frequently asked questions",
+    "tabs": [
+     {
+      "_key": "1652c370a316",
+      "_type": "vcFaqTab",
+      "items": [
+       {
+        "_key": "4a1528b05c9d",
+        "_ref": "faqItem-migrated-ai-consulting-agent-development-0",
+        "_type": "reference"
+       },
+       {
+        "_key": "c1be79af1558",
+        "_ref": "faqItem-migrated-ai-consulting-agent-development-1",
+        "_type": "reference"
+       },
+       {
+        "_key": "ec004238ddae",
+        "_ref": "faqItem-migrated-ai-consulting-agent-development-2",
+        "_type": "reference"
+       },
+       {
+        "_key": "0076cbaa2e5d",
+        "_ref": "faqItem-migrated-ai-consulting-agent-development-3",
+        "_type": "reference"
+       },
+       {
+        "_key": "74671ad2e4b8",
+        "_ref": "faqItem-migrated-ai-consulting-agent-development-4",
+        "_type": "reference"
+       },
+       {
+        "_key": "bb53ce1050fa",
+        "_ref": "faqItem-migrated-ai-consulting-0",
+        "_type": "reference"
+       },
+       {
+        "_key": "b8f78625b4e4",
+        "_ref": "faqItem-migrated-ai-consulting-rag-knowledge-systems-0",
+        "_type": "reference"
+       },
+       {
+        "_key": "39fb40112af8",
+        "_ref": "faqItem-migrated-ai-consulting-governance-and-compliance-0",
+        "_type": "reference"
+       }
+      ],
+      "label": "FAQ"
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "04abc067ab70",
+    "_type": "vcClosing",
+    "badge": "Next step",
+    "ctas": [
+     {
+      "_key": "7e9061597d4a",
+      "_type": "vcCta",
+      "arrow": true,
+      "href": "#book",
+      "label": "Scope your first agent",
+      "style": "inverse"
+     }
+    ],
+    "heading": "Ready to put an agent *into production?*",
+    "lead": "Book a 30-minute call. We'll pick the workflow worth automating first and scope the agent that runs it."
+   }
+  ]
+ },
+ {
+  "_id": "vcPage-ai-capability-assessment",
+  "sections": [
+   {
+    "_key": "1af3f8e53ab7",
+    "_type": "vcHero",
+    "art": {
+     "_type": "image",
+     "asset": {
+      "_ref": "image-aec3ab7ace3483a4d8b3d413c2f438d56b53a476-880x694-webp",
+      "_type": "reference"
+     }
+    },
+    "badge": "4-week AI capability assessment",
+    "ctas": [
+     {
+      "_key": "b6262c1af21d",
+      "_type": "vcCta",
+      "arrow": true,
+      "href": "#book",
+      "label": "Book your assessment",
+      "style": "primary"
+     },
+     {
+      "_key": "dd652dacae88",
+      "_type": "vcCta",
+      "arrow": false,
+      "href": "#process",
+      "label": "See the process",
+      "style": "outline"
+     }
+    ],
+    "heading": "Stop guessing where AI fits. *Find out in four weeks.*",
+    "lead": "A structured diagnostic that maps your processes, scores your AI readiness, and delivers a costed roadmap. Fixed fee: AUD $24,500, GBP £14,500 or USD $18,500.",
+    "trustLabel": "Trusted by teams across 900+ implementations",
+    "trustLogos": [
+     {
+      "_key": "a1b4cff6865d",
+      "_type": "vcLogo",
+      "alt": "Telstra",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-3ce944e93a39095f012920864543d3f530f9b9c5-256x70-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "935ae6689c4c",
+      "_type": "vcLogo",
+      "alt": "Reserve Bank of Australia",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-b8e1d23457369bfb2313b3b60a8eaed2e4bdaac0-256x149-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "b55d95782f59",
+      "_type": "vcLogo",
+      "alt": "CSIRO",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-823f6dc8abe8b0b70e1513bed51cde439404802a-256x58-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "335ae14a51fe",
+      "_type": "vcLogo",
+      "alt": "Transport for NSW",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-2324cc743fbd0053417f3a36c75f2d3c53fd605f-256x276-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "64cc111cd494",
+      "_type": "vcLogo",
+      "alt": "SBS",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-edb4724ca1068b15982821dda58a953101fa0890-256x174-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "74a88f742c88",
+      "_type": "vcLogo",
+      "alt": "Specsavers",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-39cb56dea0198961626bca8e67b033333d087b21-256x97-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "18cc982bdcd9",
+      "_type": "vcLogo",
+      "alt": "Scania",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-047f2df0e0cf347a62252b375c9ef8e0cab23adf-256x69-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "596fdc074495",
+      "_type": "vcLogo",
+      "alt": "Ticketek",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-f64ea1b48872c57f60c055aaf2917fade3cd645b-256x105-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "c4825a3624ce",
+      "_type": "vcLogo",
+      "alt": "Carsales",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-372bc135946df4f88c7e6345fe24bbc889a5e731-256x93-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "896aec6afc20",
+      "_type": "vcLogo",
+      "alt": "NRL",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-c686a1e0257d5c70a814f95250be2ba0b3d2485d-256x326-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "fe4008ac9a9b",
+      "_type": "vcLogo",
+      "alt": "Daily Mail",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-ac1f6fa57e238a3d6a2e096cec487eaa77f5e4a0-256x52-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "dec7a6d2e979",
+      "_type": "vcLogo",
+      "alt": "Queensland Health",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-eebc3e940b76849a46eeb1d3cea6a62dcab5563b-256x71-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "f96156aadce3",
+      "_type": "vcLogo",
+      "alt": "Ogilvy",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-4ab578cc2093dd926416cd1172552c0e764e3ff1-256x99-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "94ab8c732d92",
+      "_type": "vcLogo",
+      "alt": "Tourism Australia",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-844e9b90c562ac493d089650c333775516d347c2-256x104-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "d33185d0ecc2",
+      "_type": "vcLogo",
+      "alt": "Tourism NT",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-cea2d13d84e513ec980cd6dc74e9a89e3f815413-256x96-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "f47349c664a1",
+      "_type": "vcLogo",
+      "alt": "Vinnies",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-3cc21e7e74dfe873f3aa200da947788577bf1c6a-256x67-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "86d67b170cb3",
+      "_type": "vcLogo",
+      "alt": "EVT",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-c9a4bdc120fc6cc57649d6d495aae100c20115da-256x94-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "2c1bfdc11b77",
+      "_type": "vcLogo",
+      "alt": "Retail Food Group",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-7caff8a3d653fc17c51b8f554323428ed52c0f0b-256x125-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "042a39f9c689",
+      "_type": "vcLogo",
+      "alt": "Patties Food Group",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-8f67b717a0ac1f9c04edf4ec97b60ef9ee501d15-256x143-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "a25a398e444c",
+      "_type": "vcLogo",
+      "alt": "Kookaburra Sport",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-7f76fba60e588af17ff4dadc8a764d6b3c423e6b-256x74-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "546b39f8ee1a",
+      "_type": "vcLogo",
+      "alt": "Landcom",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-5f45ffe32b6480ff91e5a882e200f3c046839046-256x46-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "fee2c2807485",
+      "_type": "vcLogo",
+      "alt": "Athletics Australia",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-1a2afd23a3167f805758a9a8aedce7d645ea46f3-256x205-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "c8483d621e99",
+      "_type": "vcLogo",
+      "alt": "VicHealth",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-e975c3ded402bab3b830d6e11ec8e786f0cbcc60-256x80-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "36d00daaacb1",
+      "_type": "vcLogo",
+      "alt": "Hume Bank",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-1440c8a86520cc2b3f33d45b29d76078b1dbc9ad-256x44-png",
+        "_type": "reference"
+       }
+      }
+     }
+    ],
+    "variant": "ph"
+   },
+   {
+    "_key": "2f77a6b612df",
+    "_type": "vcLogos",
+    "gridClass": "ten",
+    "head": {
+     "_type": "vcHead",
+     "badge": "Platforms",
+     "heading": "We build on *every major AI platform.*",
+     "lead": "Certified across the models, clouds and work platforms your teams already use."
+    },
+    "logos": [
+     {
+      "_key": "44308c5441d4",
+      "_type": "vcLogo",
+      "alt": "Anthropic Claude Partner Network",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-22427abb08ced2db62ca61fbf41998f7371cd8ed-253x80-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "6f63b402ff70",
+      "_type": "vcLogo",
+      "alt": "OpenAI Select Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-d3cca438d824022b892882bd550422cc70a37c40-469x221-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "dc5f4c85cf14",
+      "_type": "vcLogo",
+      "alt": "ElevenLabs Eleven Agents Certified Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-4a7514c3c3aa72f72cdd7096c832f18cf7c02fe7-1144x1133-svg",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "e3a94f520af2",
+      "_type": "vcLogo",
+      "alt": "Microsoft Copilot",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-ba0fde6940c67c492e97c21101f5ece252617235-956x225-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "c903a76ca405",
+      "_type": "vcLogo",
+      "alt": "Google Gemini",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-2701458b6496280434136a5d2ced8151d8c5a661-800x294-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "cbe614d5de87",
+      "_type": "vcLogo",
+      "alt": "Google Cloud Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-2e1d55d3156180112209e070a7e9dcbdb85bf74a-200x90-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "80b04cb0caff",
+      "_type": "vcLogo",
+      "alt": "AWS Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-0f4f9a26332ba45f3ed48b1f517db5bc03c8fdd2-123x124-png",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "d9e76b7f371d",
+      "_type": "vcLogo",
+      "alt": "n8n Certified Expert Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-f69be9721952f5e05ffcf234d223cfdb414e5360-600x600-png",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "73a4b9e0a215",
+      "_type": "vcLogo",
+      "alt": "Make Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-b87b9dfb0343383eefa24d60300caa988b9bdec5-512x131-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "c84e33a0ce23",
+      "_type": "vcLogo",
+      "alt": "HubSpot Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-45e61855ec5aff58260ed55a8cd5f91eaee5128e-1200x1194-png",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "48c12c2fbe48",
+      "_type": "vcLogo",
+      "alt": "monday.com Platinum Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-f8884b26b1df478c718a6625ee989370c5afcfa2-400x136-png",
+        "_type": "reference"
+       }
+      }
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "6d9a81773a0a",
+    "_type": "vcSteps",
+    "anchor": "process",
+    "head": {
+     "_type": "vcHead",
+     "badge": "The 4-week process",
+     "heading": "From kickoff to executive roadmap *in 28 days.*",
+     "lead": "Compressed, structured, and built around a fixed cadence so you know exactly what's happening each week."
+    },
+    "items": [
+     {
+      "_key": "2f91c502a89b",
+      "_type": "vcStep",
+      "bar": 25,
+      "body": "Stakeholder interviews, process mapping workshops, strategic context review, pain-point inventory.",
+      "bullets": [],
+      "meta": "Week 1",
+      "n": "01",
+      "title": "Discovery"
+     },
+     {
+      "_key": "f17f5c9008f5",
+      "_type": "vcStep",
+      "bar": 50,
+      "body": "Data and systems audit, tooling inventory, governance review, team capability survey.",
+      "bullets": [],
+      "meta": "Week 2",
+      "n": "02",
+      "title": "Audit"
+     },
+     {
+      "_key": "e29882bbf9b5",
+      "_type": "vcStep",
+      "bar": 75,
+      "body": "Readiness scoring (8 dimensions), opportunity identification, effort vs impact mapping, risk register.",
+      "bullets": [],
+      "meta": "Week 3",
+      "n": "03",
+      "title": "Score & Prioritise"
+     },
+     {
+      "_key": "a04b420ce470",
+      "_type": "vcStep",
+      "bar": 100,
+      "body": "12-month implementation plan, costed phase breakdown, executive presentation, handover & Q&A.",
+      "bullets": [],
+      "meta": "Week 4",
+      "n": "04",
+      "title": "Roadmap & Present"
+     }
+    ],
+    "layout": "steps four",
+    "tone": "plain"
+   },
+   {
+    "_key": "29b103fcbe15",
+    "_type": "vcCases",
+    "cases": [
+     {
+      "_key": "bfcbbd7f709c",
+      "_ref": "vcCase-risk-2-solution",
+      "_type": "reference"
+     },
+     {
+      "_key": "4cabcd155df1",
+      "_ref": "vcCase-clsq",
+      "_type": "reference"
+     }
+    ],
+    "head": {
+     "_type": "vcHead",
+     "badge": "Case studies",
+     "heading": "Client *case studies.*",
+     "lead": "Two client builds and what they changed."
+    },
+    "tone": "alt"
+   },
+   {
+    "_key": "7e27231efa24",
+    "_type": "vcAudit",
+    "cta": {
+     "_type": "vcCta",
+     "arrow": true,
+     "href": "#book",
+     "label": "Scope my assessment",
+     "style": "primary"
+    },
+    "heading": "Know where your team stands *on AI before you invest.*",
+    "text": "A free 30-minute call to scope your AI Capability Assessment.",
+    "tone": "plain"
+   },
+   {
+    "_key": "c17bf754027c",
+    "_type": "vcCards",
+    "head": {
+     "_type": "vcHead",
+     "badge": "What you get",
+     "heading": "A roadmap your CFO will sign *and your CTO can deliver.*",
+     "lead": "Five deliverables, plus a 65-page final package in PDF and editable formats. You own everything, no lock-in."
+    },
+    "items": [
+     {
+      "_key": "3c3662457031",
+      "_type": "vcItem",
+      "body": "Visualised end-to-end workflows for the functions in scope: typically operations, finance, marketing, and customer service.",
+      "kicker": "// current state",
+      "num": "01",
+      "title": "Process map of your operations"
+     },
+     {
+      "_key": "97b5388214e3",
+      "_type": "vcItem",
+      "body": "Quantified scores across all eight dimensions, with benchmarks against comparable organisations in your industry and region.",
+      "kicker": "// 8 dimensions",
+      "num": "02",
+      "title": "Readiness scorecard"
+     },
+     {
+      "_key": "e17405f007fc",
+      "_type": "vcItem",
+      "body": "Every AI opportunity identified, ranked by impact, effort, and time-to-value. Includes opportunities you'll do nothing with, that's the point.",
+      "kicker": "// impact × effort",
+      "num": "03",
+      "title": "Ranked opportunity register"
+     },
+     {
+      "_key": "b246d32aa6f6",
+      "_type": "vcItem",
+      "body": "Three phases, each with a defined outcome, budget envelope, and resourcing plan. Vendor-agnostic recommendations.",
+      "kicker": "// three phases",
+      "num": "04",
+      "title": "Costed 12-month roadmap"
+     },
+     {
+      "_key": "09ecec026ccc",
+      "_type": "vcItem",
+      "body": "A board-ready deck and a 90-minute presentation to your leadership team. You own everything, no lock-in.",
+      "kicker": "// board-ready",
+      "num": "05",
+      "title": "Executive presentation"
+     }
+    ],
+    "layout": "grid6",
+    "tone": "plain"
+   },
+   {
+    "_key": "e77962c1c3e3",
+    "_type": "vcProof",
+    "badge": "Client proof",
+    "ctas": [
+     {
+      "_key": "1f5a4cf9c338",
+      "_type": "vcCta",
+      "arrow": true,
+      "href": "#book",
+      "label": "Start your transformation",
+      "style": "primary"
+     }
+    ],
+    "heading": "What our customers *say about us.*",
+    "layout": "sticky",
+    "lead": "Operations and IT leaders on what changed after we mapped the process first.",
+    "quotes": [
+     {
+      "_key": "d3c43423a6c9",
+      "_ref": "vcQuote-jade-wood-popology",
+      "_type": "reference"
+     },
+     {
+      "_key": "50406b70687a",
+      "_ref": "vcQuote-emily-hill-tourism-northern-territory",
+      "_type": "reference"
+     },
+     {
+      "_key": "589fd62a82d1",
+      "_ref": "vcQuote-allie-swindlehurst-falkbuilt",
+      "_type": "reference"
+     },
+     {
+      "_key": "1070e65a7c5d",
+      "_ref": "vcQuote-mairhead-mckinley-givergy",
+      "_type": "reference"
+     },
+     {
+      "_key": "1902708e8d98",
+      "_ref": "vcQuote-jason-doan-holt-cat",
+      "_type": "reference"
+     },
+     {
+      "_key": "3dc9ad9f6567",
+      "_ref": "vcQuote-brandon-lee-horridge-bl-air-conditioning",
+      "_type": "reference"
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "2c532610d1ff",
+    "_type": "vcCards",
+    "head": {
+     "_type": "vcHead",
+     "badge": "What we measure",
+     "heading": "Eight dimensions of AI readiness, *scored against industry benchmarks.*",
+     "lead": "Most AI strategies fail not because of the technology, but because the organisation underneath isn't ready. We diagnose all eight."
+    },
+    "items": [
+     {
+      "_key": "41dfe153f2e1",
+      "_type": "vcItem",
+      "body": "Quality, accessibility, and structure of the data AI will rely on.",
+      "num": "01",
+      "title": "Data Foundations"
+     },
+     {
+      "_key": "1d41ab77a1cb",
+      "_type": "vcItem",
+      "body": "Whether your workflows are documented enough to be augmented.",
+      "num": "02",
+      "title": "Process Clarity"
+     },
+     {
+      "_key": "fd94dde6ff27",
+      "_type": "vcItem",
+      "body": "Current stack, integration capability, and platform maturity.",
+      "num": "03",
+      "title": "Tooling & Platforms"
+     },
+     {
+      "_key": "026fb800da3a",
+      "_type": "vcItem",
+      "body": "Skills, fluency, and capacity to adopt new ways of working.",
+      "num": "04",
+      "title": "Team Capability"
+     },
+     {
+      "_key": "9591f6a9b7e7",
+      "_type": "vcItem",
+      "body": "Policies, compliance posture, and risk tolerance for AI use.",
+      "num": "05",
+      "title": "Governance & Risk"
+     },
+     {
+      "_key": "40a41481f4b6",
+      "_type": "vcItem",
+      "body": "Cultural and structural readiness to adopt new workflows.",
+      "num": "06",
+      "title": "Change Readiness"
+     },
+     {
+      "_key": "80f88f62cc3b",
+      "_type": "vcItem",
+      "body": "Whether AI investment can be tied to measurable business outcomes.",
+      "num": "07",
+      "title": "Commercial Case"
+     },
+     {
+      "_key": "d4307cd562cb",
+      "_type": "vcItem",
+      "body": "How well AI ambitions map to your existing strategy and resourcing.",
+      "num": "08",
+      "title": "Strategic Alignment"
+     }
+    ],
+    "layout": "grid4",
+    "titleClass": "title",
+    "tone": "plain"
+   },
+   {
+    "_key": "f21fff17d1f4",
+    "_type": "vcTable",
+    "columns": [
+     "Dimension",
+     "Big-4 / Internal DIY",
+     "Fruition Assessment"
+    ],
+    "head": {
+     "_type": "vcHead",
+     "badge": "How we compare",
+     "heading": "Fruition Capability Assessment *vs Big-4 vs DIY.*",
+     "lead": "How a fixed-fee, practitioner-led assessment compares on time, cost and what you hold at the end."
+    },
+    "rows": [
+     {
+      "_key": "f163f164573a",
+      "_type": "vcRow",
+      "label": "Duration",
+      "no": "3 to 6 months / 3 to 12 months",
+      "yes": "4 weeks"
+     },
+     {
+      "_key": "6702916ad445",
+      "_type": "vcRow",
+      "label": "Fixed fee",
+      "no": "No, retainer-based / hidden internal cost",
+      "yes": "Yes, published"
+     },
+     {
+      "_key": "21aa4402604a",
+      "_type": "vcRow",
+      "label": "Vendor-neutral",
+      "no": "Sometimes / depends",
+      "yes": "Yes"
+     },
+     {
+      "_key": "31dbaf7af9dd",
+      "_type": "vcRow",
+      "label": "Implementation-ready",
+      "no": "Strategy only / varies",
+      "yes": "Yes: Phase 1 detailed"
+     },
+     {
+      "_key": "4464a66f7cbc",
+      "_type": "vcRow",
+      "label": "Benchmarking data",
+      "no": "Yes (Big-4) / none",
+      "yes": "900+ comparable orgs"
+     },
+     {
+      "_key": "60e472c19332",
+      "_type": "vcRow",
+      "label": "Practitioner-led",
+      "no": "Strategy consultants / internal team",
+      "yes": "Yes, implementers"
+     },
+     {
+      "_key": "60fac80ee935",
+      "_type": "vcRow",
+      "label": "Geographic coverage",
+      "no": "Global / internal only",
+      "yes": "AU · UK · US"
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "3dac157b22ed",
+    "_type": "vcProducts",
+    "head": {
+     "_type": "vcHead",
+     "badge": "In the product",
+     "heading": "From scorecard *to roadmap.*",
+     "lead": "Two of the views the assessment hands over."
+    },
+    "items": [
+     {
+      "_key": "af63ae94e0c0",
+      "_type": "vcItem",
+      "body": "On-track, at-risk and off-track counts with AI risk insights that flag problems early.",
+      "image": {
+       "_type": "image",
+       "alt": "Health and risk at a glance",
+       "asset": {
+        "_ref": "image-149e30c3cfec28654381a3c2d107a4341a1bd859-1200x1200-png",
+        "_type": "reference"
+       }
+      },
+      "title": "Health and risk at a glance"
+     },
+     {
+      "_key": "4f982e17d0fa",
+      "_type": "vcItem",
+      "body": "Every initiative with health, progress and priority, plus Gantt and executive dashboard views.",
+      "image": {
+       "_type": "image",
+       "alt": "Portfolio roadmap",
+       "asset": {
+        "_ref": "image-41e204506401adcb7682c1054dec9a22d04f612c-1068x664-avif",
+        "_type": "reference"
+       }
+      },
+      "title": "Portfolio roadmap"
+     }
+    ],
+    "tone": "plain"
+   },
+   {
+    "_key": "65aed6a4502d",
+    "_type": "vcPractitioners",
+    "paragraphs": [
+     {
+      "_key": "ae84874aa79f",
+      "_type": "vcLeadPara",
+      "style": "body",
+      "text": "Josh Jebathilak, Managing Director, leads every capability assessment. He has led over 900 implementations across work platforms and AI systems."
+     },
+     {
+      "_key": "0552f8cff998",
+      "_type": "vcLeadPara",
+      "style": "ink",
+      "text": "The consultant who scopes your engagement is the consultant who delivers it."
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "116ccf920320",
+    "_type": "vcCards",
+    "anchor": "use-cases",
+    "head": {
+     "_type": "vcHead",
+     "badge": "Use case catalogue",
+     "heading": "More AI *use cases.*",
+     "lead": "Every use case comes from a real Fruition client engagement, with the client’s name withheld."
+    },
+    "items": [
+     {
+      "_key": "e96fd7f24d4b",
+      "_type": "vcItem",
+      "aiLabel": "AI step",
+      "aiNote": "Job sheet PDF submitted → AI extracts specs and materials into the job",
+      "body": "Staff printed job sheets from the point-of-sale system, retyped them into spreadsheets and annotated paper copies by hand, so complex and standard jobs collided in the same deadline weeks.",
+      "tags": [
+       "Operations & delivery"
+      ],
+      "title": "Bespoke framing workshop"
+     },
+     {
+      "_key": "c67591d10edb",
+      "_type": "vcItem",
+      "aiLabel": "AI step",
+      "aiNote": "AI-powered auto-replies for routine enquiries",
+      "body": "Customer service requests arrived across five email channels with no central categorisation, SLA tracking or workload balancing.",
+      "tags": [
+       "Customer service",
+       "Finance & procurement"
+      ],
+      "title": "Insurance intermediary"
+     },
+     {
+      "_key": "fcbf8d0eab12",
+      "_type": "vcItem",
+      "aiLabel": "AI step",
+      "aiNote": "Calls captured from telephony auto-summarised and logged against the account",
+      "body": "A field-based sales team managed visits, product displays, consignment stock and builder agreements across spreadsheets, email and personal knowledge, leaving sales leadership with no live view of activity or pipeline.",
+      "tags": [
+       "Sales & CRM",
+       "Marketing",
+       "Executive & strategy"
+      ],
+      "title": "Premium appliance distributor with a field sales team"
+     }
+    ],
+    "layout": "uc",
+    "tone": "plain"
+   },
+   {
+    "_key": "6e4065904644",
+    "_type": "vcBooking",
+    "badge": "Book a time",
+    "calTitle": "Assessment scoping call",
+    "heading": "Book your *AI Capability Assessment.*",
+    "lead": "30 minutes to scope the assessment: who takes part, what we measure and what you get back."
+   },
+   {
+    "_key": "95b7a5ed1375",
+    "_type": "vcFaq",
+    "badge": "FAQ",
+    "heading": "Common questions before booking.",
+    "tabs": [
+     {
+      "_key": "88de2bd5f721",
+      "_type": "vcFaqTab",
+      "items": [
+       {
+        "_key": "401fb7ed316d",
+        "_ref": "faqItem-migrated-ai-capability-assessment-0",
+        "_type": "reference"
+       },
+       {
+        "_key": "6b6f4e6cfb4f",
+        "_ref": "faqItem-migrated-ai-capability-assessment-1",
+        "_type": "reference"
+       },
+       {
+        "_key": "13038d2cfa0a",
+        "_ref": "faqItem-migrated-ai-capability-assessment-2",
+        "_type": "reference"
+       },
+       {
+        "_key": "9fd6e385cce1",
+        "_ref": "faqItem-migrated-ai-capability-assessment-3",
+        "_type": "reference"
+       },
+       {
+        "_key": "5aec8badfac5",
+        "_ref": "faqItem-migrated-ai-capability-assessment-4",
+        "_type": "reference"
+       },
+       {
+        "_key": "eadac0d2e7cb",
+        "_ref": "faqItem-migrated-ai-capability-assessment-0",
+        "_type": "reference"
+       },
+       {
+        "_key": "2a7d22423d33",
+        "_ref": "faqItem-migrated-ai-consulting-0",
+        "_type": "reference"
+       },
+       {
+        "_key": "edc449335cb4",
+        "_ref": "faqItem-migrated-ai-consulting-governance-and-compliance-0",
+        "_type": "reference"
+       }
+      ],
+      "label": "FAQ"
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "861eef234512",
+    "_type": "vcClosing",
+    "badge": "Next step",
+    "ctas": [
+     {
+      "_key": "884512b72c9f",
+      "_type": "vcCta",
+      "arrow": true,
+      "href": "#book",
+      "label": "Book a discovery call",
+      "style": "inverse"
+     }
+    ],
+    "heading": "Book your *AI Capability Assessment.*",
+    "lead": "Four weeks. Fixed fee. A roadmap your CFO will sign and your CTO can deliver. Available in Sydney, London, and New York."
+   }
+  ]
+ },
+ {
+  "_id": "vcPage-ai-consulting",
+  "sections": [
+   {
+    "_key": "11192220674d",
+    "_type": "vcHero",
+    "art": {
+     "_type": "image",
+     "asset": {
+      "_ref": "image-82059a486f1a5ac76c64f023d502b1add7b364da-836x880-webp",
+      "_type": "reference"
+     }
+    },
+    "badge": "AI consulting",
+    "ctas": [
+     {
+      "_key": "67a2b533ed7f",
+      "_type": "vcCta",
+      "arrow": true,
+      "href": "#book",
+      "label": "Book a discovery call",
+      "style": "primary"
+     },
+     {
+      "_key": "2494c3b4d813",
+      "_type": "vcCta",
+      "arrow": false,
+      "href": "#faq",
+      "label": "Common questions",
+      "style": "outline"
+     }
+    ],
+    "heading": "AI consulting that starts from how your business actually *works.*",
+    "lead": "An AI consulting and implementation firm serving Australia, the UK, and the US. We assess, build, and govern AI on the platforms your teams already run, at fixed fees.",
+    "trustLabel": "Trusted by teams across 900+ implementations",
+    "trustLogos": [
+     {
+      "_key": "608211a55240",
+      "_type": "vcLogo",
+      "alt": "Telstra",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-3ce944e93a39095f012920864543d3f530f9b9c5-256x70-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "7097b95ac70c",
+      "_type": "vcLogo",
+      "alt": "Reserve Bank of Australia",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-b8e1d23457369bfb2313b3b60a8eaed2e4bdaac0-256x149-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "9c0450f81b0c",
+      "_type": "vcLogo",
+      "alt": "CSIRO",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-823f6dc8abe8b0b70e1513bed51cde439404802a-256x58-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "030c27ed89f7",
+      "_type": "vcLogo",
+      "alt": "Transport for NSW",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-2324cc743fbd0053417f3a36c75f2d3c53fd605f-256x276-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "c863de8e9117",
+      "_type": "vcLogo",
+      "alt": "SBS",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-edb4724ca1068b15982821dda58a953101fa0890-256x174-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "76b0ef282812",
+      "_type": "vcLogo",
+      "alt": "Specsavers",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-39cb56dea0198961626bca8e67b033333d087b21-256x97-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "eae2bcaa3792",
+      "_type": "vcLogo",
+      "alt": "Scania",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-047f2df0e0cf347a62252b375c9ef8e0cab23adf-256x69-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "26f55b8bbc83",
+      "_type": "vcLogo",
+      "alt": "Ticketek",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-f64ea1b48872c57f60c055aaf2917fade3cd645b-256x105-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "ad83b529808a",
+      "_type": "vcLogo",
+      "alt": "Carsales",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-372bc135946df4f88c7e6345fe24bbc889a5e731-256x93-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "ebd94c6a4068",
+      "_type": "vcLogo",
+      "alt": "NRL",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-c686a1e0257d5c70a814f95250be2ba0b3d2485d-256x326-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "a476aa1239a8",
+      "_type": "vcLogo",
+      "alt": "Daily Mail",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-ac1f6fa57e238a3d6a2e096cec487eaa77f5e4a0-256x52-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "e0829c2f1026",
+      "_type": "vcLogo",
+      "alt": "Queensland Health",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-eebc3e940b76849a46eeb1d3cea6a62dcab5563b-256x71-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "c78698725a60",
+      "_type": "vcLogo",
+      "alt": "Ogilvy",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-4ab578cc2093dd926416cd1172552c0e764e3ff1-256x99-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "0c3644af8cdb",
+      "_type": "vcLogo",
+      "alt": "Tourism Australia",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-844e9b90c562ac493d089650c333775516d347c2-256x104-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "1d52d1e1a3fd",
+      "_type": "vcLogo",
+      "alt": "Tourism NT",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-cea2d13d84e513ec980cd6dc74e9a89e3f815413-256x96-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "4eb7d722215c",
+      "_type": "vcLogo",
+      "alt": "Vinnies",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-3cc21e7e74dfe873f3aa200da947788577bf1c6a-256x67-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "cabd8b98dd01",
+      "_type": "vcLogo",
+      "alt": "EVT",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-c9a4bdc120fc6cc57649d6d495aae100c20115da-256x94-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "a364a72b233d",
+      "_type": "vcLogo",
+      "alt": "Retail Food Group",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-7caff8a3d653fc17c51b8f554323428ed52c0f0b-256x125-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "90a3ce24ec85",
+      "_type": "vcLogo",
+      "alt": "Patties Food Group",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-8f67b717a0ac1f9c04edf4ec97b60ef9ee501d15-256x143-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "2bb13900ad3e",
+      "_type": "vcLogo",
+      "alt": "Kookaburra Sport",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-7f76fba60e588af17ff4dadc8a764d6b3c423e6b-256x74-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "755d38871c73",
+      "_type": "vcLogo",
+      "alt": "Landcom",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-5f45ffe32b6480ff91e5a882e200f3c046839046-256x46-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "e5976dbb291b",
+      "_type": "vcLogo",
+      "alt": "Athletics Australia",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-1a2afd23a3167f805758a9a8aedce7d645ea46f3-256x205-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "c5ef1c9de433",
+      "_type": "vcLogo",
+      "alt": "VicHealth",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-e975c3ded402bab3b830d6e11ec8e786f0cbcc60-256x80-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "372d47c61c40",
+      "_type": "vcLogo",
+      "alt": "Hume Bank",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-1440c8a86520cc2b3f33d45b29d76078b1dbc9ad-256x44-png",
+        "_type": "reference"
+       }
+      }
+     }
+    ],
+    "variant": "ph"
+   },
+   {
+    "_key": "26323846a4a3",
+    "_type": "vcLogos",
+    "gridClass": "ten",
+    "head": {
+     "_type": "vcHead",
+     "badge": "Platforms",
+     "heading": "We build on *every major AI platform.*",
+     "lead": "Certified across the models, clouds and work platforms your teams already use."
+    },
+    "logos": [
+     {
+      "_key": "104841cd6779",
+      "_type": "vcLogo",
+      "alt": "Anthropic Claude Partner Network",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-22427abb08ced2db62ca61fbf41998f7371cd8ed-253x80-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "9d59f4da4eba",
+      "_type": "vcLogo",
+      "alt": "OpenAI Select Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-d3cca438d824022b892882bd550422cc70a37c40-469x221-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "c5bd97c8beb1",
+      "_type": "vcLogo",
+      "alt": "ElevenLabs Eleven Agents Certified Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-4a7514c3c3aa72f72cdd7096c832f18cf7c02fe7-1144x1133-svg",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "b430e38e232c",
+      "_type": "vcLogo",
+      "alt": "Microsoft Copilot",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-ba0fde6940c67c492e97c21101f5ece252617235-956x225-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "1c2b7725cd2a",
+      "_type": "vcLogo",
+      "alt": "Google Gemini",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-2701458b6496280434136a5d2ced8151d8c5a661-800x294-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "98e0bbc0367e",
+      "_type": "vcLogo",
+      "alt": "Google Cloud Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-2e1d55d3156180112209e070a7e9dcbdb85bf74a-200x90-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "29ad05f1d131",
+      "_type": "vcLogo",
+      "alt": "AWS Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-0f4f9a26332ba45f3ed48b1f517db5bc03c8fdd2-123x124-png",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "1dcc82c6addc",
+      "_type": "vcLogo",
+      "alt": "n8n Certified Expert Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-f69be9721952f5e05ffcf234d223cfdb414e5360-600x600-png",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "9b40a5ccf268",
+      "_type": "vcLogo",
+      "alt": "Make Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-b87b9dfb0343383eefa24d60300caa988b9bdec5-512x131-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "4f0f56db37dc",
+      "_type": "vcLogo",
+      "alt": "HubSpot Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-45e61855ec5aff58260ed55a8cd5f91eaee5128e-1200x1194-png",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "74e59a0f0541",
+      "_type": "vcLogo",
+      "alt": "monday.com Platinum Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-f8884b26b1df478c718a6625ee989370c5afcfa2-400x136-png",
+        "_type": "reference"
+       }
+      }
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "f47370e45a15",
+    "_type": "vcSteps",
+    "head": {
+     "_type": "vcHead",
+     "badge": "Our approach",
+     "heading": "Assess. Build. *Govern.*",
+     "lead": "Three steps on every engagement: find where AI fits, build it into the tools you already run, and govern it from day one."
+    },
+    "items": [
+     {
+      "_key": "f3dd210fb8af",
+      "_type": "vcStep",
+      "body": "The 4-week AI Capability Assessment scores readiness across eight dimensions and delivers a costed roadmap before you commit budget.",
+      "bullets": [],
+      "n": "01",
+      "title": "Assess before you spend"
+     },
+     {
+      "_key": "74e22ec0ed6b",
+      "_type": "vcStep",
+      "body": "We implement AI inside the tools your teams already use (monday.com, Microsoft 365, Google Workspace, HubSpot), not in a parallel system nobody opens.",
+      "bullets": [],
+      "n": "02",
+      "title": "Build on your platforms"
+     },
+     {
+      "_key": "91c908475767",
+      "_type": "vcStep",
+      "body": "Every AI system ships with governance: usage policies, evaluation pipelines, audit trails, and the compliance overlays your industry requires.",
+      "bullets": [],
+      "n": "03",
+      "title": "Govern from day one"
+     }
+    ],
+    "layout": "steps",
+    "tone": "plain"
+   },
+   {
+    "_key": "76fa082dd8b7",
+    "_type": "vcCases",
+    "cases": [
+     {
+      "_key": "df933da3de23",
+      "_ref": "vcCase-opportunity-home-san-antonio",
+      "_type": "reference"
+     },
+     {
+      "_key": "82c4b2c3fb11",
+      "_ref": "vcCase-pneuma-group",
+      "_type": "reference"
+     }
+    ],
+    "head": {
+     "_type": "vcHead",
+     "badge": "Case studies",
+     "heading": "AI in *client builds.*",
+     "lead": "Two clients, and the AI step we are building into each."
+    },
+    "tone": "alt"
+   },
+   {
+    "_key": "4a312affa77f",
+    "_type": "vcAudit",
+    "cta": {
+     "_type": "vcCta",
+     "arrow": true,
+     "href": "#book",
+     "label": "Book an AI session",
+     "style": "primary"
+    },
+    "heading": "Separate the AI hype from *what will pay off.*",
+    "text": "A free 30-minute session with a Fruition AI consultant.",
+    "tone": "plain"
+   },
+   {
+    "_key": "af992ea026e4",
+    "_type": "vcCards",
+    "head": {
+     "_type": "vcHead",
+     "badge": "Services",
+     "heading": "The *full AI service line.*",
+     "lead": "Six services that take you from a first assessment to production AI on data you can trust."
+    },
+    "items": [
+     {
+      "_key": "b57aaad26dd6",
+      "_type": "vcItem",
+      "body": "Our flagship 4-week diagnostic. Fixed fee, eight readiness dimensions, ranked opportunity register, board-ready roadmap.",
+      "href": "/ai-capability-assessment",
+      "title": "AI Capability Assessment"
+     },
+     {
+      "_key": "0bca06df3cfd",
+      "_type": "vcItem",
+      "body": "AI strategy grounded in your operations, with costed phases and vendor-honest platform recommendations.",
+      "href": "#services",
+      "title": "Strategy & Roadmap"
+     },
+     {
+      "_key": "66214ccf81cd",
+      "_type": "vcItem",
+      "body": "Production AI agents (customer service, research, operations) built on Claude, Copilot Studio, Vertex AI, Bedrock, or n8n.",
+      "href": "/ai-consulting/agent-development",
+      "title": "Agent Development"
+     },
+     {
+      "_key": "0dcec938ce43",
+      "_type": "vcItem",
+      "body": "Grounded retrieval systems that make your documents, tickets, and CRM history answerable, with citations.",
+      "href": "/ai-consulting/rag-knowledge-systems",
+      "title": "RAG & Knowledge Systems"
+     },
+     {
+      "_key": "e597440b5a6d",
+      "_type": "vcItem",
+      "body": "AI usage policies, risk frameworks, evaluation pipelines, and regulatory overlays (EU AI Act, APRA, HIPAA).",
+      "href": "/ai-consulting/governance-and-compliance",
+      "title": "Governance & Compliance"
+     },
+     {
+      "_key": "2eb5f817f2a6",
+      "_type": "vcItem",
+      "body": "The unglamorous prerequisite: permissions audits, data hygiene, and structure fixes that determine whether your AI works.",
+      "href": "#services",
+      "title": "AI-Ready Data Foundations"
+     }
+    ],
+    "layout": "cards2",
+    "tone": "plain"
+   },
+   {
+    "_key": "3cdf1b031885",
+    "_type": "vcProof",
+    "badge": "Client proof",
+    "ctas": [
+     {
+      "_key": "ec9900b120f5",
+      "_type": "vcCta",
+      "arrow": true,
+      "href": "#book",
+      "label": "Start your transformation",
+      "style": "primary"
+     }
+    ],
+    "heading": "What our customers *say about us.*",
+    "layout": "sticky",
+    "lead": "Operations and IT leaders on what changed after we mapped the process first.",
+    "quotes": [
+     {
+      "_key": "f6729cf620ef",
+      "_ref": "vcQuote-jade-wood-popology",
+      "_type": "reference"
+     },
+     {
+      "_key": "0655a7497fe0",
+      "_ref": "vcQuote-emily-hill-tourism-northern-territory",
+      "_type": "reference"
+     },
+     {
+      "_key": "9e04aba4fee2",
+      "_ref": "vcQuote-allie-swindlehurst-falkbuilt",
+      "_type": "reference"
+     },
+     {
+      "_key": "05489966e9a6",
+      "_ref": "vcQuote-mairhead-mckinley-givergy",
+      "_type": "reference"
+     },
+     {
+      "_key": "43aeef6571e2",
+      "_ref": "vcQuote-jason-doan-holt-cat",
+      "_type": "reference"
+     },
+     {
+      "_key": "d80eb64ba150",
+      "_ref": "vcQuote-brandon-lee-horridge-bl-air-conditioning",
+      "_type": "reference"
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "655e027ea472",
+    "_type": "vcProducts",
+    "head": {
+     "_type": "vcHead",
+     "badge": "In the product",
+     "heading": "AI inside the tools *your teams already use.*",
+     "lead": "Two views of AI working inside a monday.com workspace."
+    },
+    "items": [
+     {
+      "_key": "0535937cbf5d",
+      "_type": "vcItem",
+      "body": "An AI assistant beside budget, objective and status charts, suggesting the next action from the data on screen.",
+      "image": {
+       "_type": "image",
+       "alt": "Assistant on the dashboard",
+       "asset": {
+        "_ref": "image-80a69e440cc20f7c3beeac52eb726c0c3d327afd-1922x1036-png",
+        "_type": "reference"
+       }
+      },
+      "title": "Assistant on the dashboard"
+     },
+     {
+      "_key": "e1d76c5f197e",
+      "_type": "vcItem",
+      "body": "Ask for a risk report and the assistant builds it from the strategic overview board, spend and revenue included.",
+      "image": {
+       "_type": "image",
+       "alt": "Reports on request",
+       "asset": {
+        "_ref": "image-df4d40165796ad70285cd4347ad56cfc9e9ddaa5-1920x813-png",
+        "_type": "reference"
+       }
+      },
+      "title": "Reports on request"
+     }
+    ],
+    "tone": "plain"
+   },
+   {
+    "_key": "795ff47a0ece",
+    "_type": "vcPractitioners",
+    "paragraphs": [
+     {
+      "_key": "c153a6115499",
+      "_type": "vcLeadPara",
+      "style": "body",
+      "text": "Josh Jebathilak, Managing Director, leads every AI consulting engagement. He has led over 900 implementations across work platforms and AI systems."
+     },
+     {
+      "_key": "f4bd996762d7",
+      "_type": "vcLeadPara",
+      "style": "ink",
+      "text": "The consultant who scopes your engagement is the consultant who delivers it."
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "cc5de2fca72e",
+    "_type": "vcCards",
+    "anchor": "use-cases",
+    "head": {
+     "_type": "vcHead",
+     "badge": "Use case catalogue",
+     "heading": "More AI *use cases.*",
+     "lead": "Every use case comes from a real Fruition client engagement, with the client’s name withheld."
+    },
+    "items": [
+     {
+      "_key": "d5c8435cd7b8",
+      "_type": "vcItem",
+      "aiLabel": "AI step",
+      "aiNote": "Emails to the aftercare inbox become tickets automatically, created with monday AI",
+      "body": "Post-handover defect and warranty requests came in by email and were tracked manually, with slow resolution, approvals and contractor coordination and little visibility of spend by trade or property.",
+      "tags": [
+       "Customer service",
+       "Operations & delivery",
+       "Finance & procurement"
+      ],
+      "title": "Residential builder and developer"
+     },
+     {
+      "_key": "fbd486fd2768",
+      "_type": "vcItem",
+      "aiLabel": "AI step",
+      "aiNote": "AI categorises incoming requests into ticket categories",
+      "body": "Event planning and requests were spread across email and cluttered boards, with no central ticketing, inconsistent task tracking and little visibility of team workload.",
+      "tags": [
+       "Operations & delivery",
+       "Customer service",
+       "Marketing"
+      ],
+      "title": "Independent school events team"
+     },
+     {
+      "_key": "bc7970c26128",
+      "_type": "vcItem",
+      "aiLabel": "AI step",
+      "aiNote": "AI columns extract drawing numbers and key data from PDFs, quotes and drawings and classify/assign approvals",
+      "body": "A growing engineering and fabrication business had an over-complicated monday.com setup with dozens of automations on one board, manual handoffs from the CRM, paper QA forms and several overlapping form apps.",
+      "tags": [
+       "Sales & CRM",
+       "Operations & delivery",
+       "IT & engineering"
+      ],
+      "title": "Industrial fluid-systems distributor and fabricator"
+     }
+    ],
+    "layout": "uc",
+    "tone": "plain"
+   },
+   {
+    "_key": "99d5daebfc68",
+    "_type": "vcBooking",
+    "badge": "Book a time",
+    "calTitle": "AI consultation",
+    "heading": "Talk to an *AI consultant.*",
+    "lead": "30 minutes to go through your ideas and leave with the use cases worth funding."
+   },
+   {
+    "_key": "e0840257ae45",
+    "_type": "vcFaq",
+    "badge": "FAQ",
+    "heading": "Frequently asked questions",
+    "tabs": [
+     {
+      "_key": "fb002e88a6fb",
+      "_type": "vcFaqTab",
+      "items": [
+       {
+        "_key": "ff5a3ebfaa70",
+        "_ref": "faqItem-migrated-ai-consulting-0",
+        "_type": "reference"
+       },
+       {
+        "_key": "daddd49ce5c0",
+        "_ref": "faqItem-migrated-ai-consulting-1",
+        "_type": "reference"
+       },
+       {
+        "_key": "1101f5981140",
+        "_ref": "faqItem-migrated-ai-consulting-2",
+        "_type": "reference"
+       },
+       {
+        "_key": "46e0fe530f6f",
+        "_ref": "faqItem-migrated-ai-consulting-3",
+        "_type": "reference"
+       },
+       {
+        "_key": "ba465a0f8cd0",
+        "_ref": "faqItem-migrated-ai-consulting-4",
+        "_type": "reference"
+       },
+       {
+        "_key": "6606f7a622bf",
+        "_ref": "faq-3d5318913416aa2d",
+        "_type": "reference"
+       },
+       {
+        "_key": "565e2ffb1a47",
+        "_ref": "faqItem-migrated-ai-consulting-agent-development-0",
+        "_type": "reference"
+       },
+       {
+        "_key": "ff3cdb6676e2",
+        "_ref": "faqItem-migrated-ai-consulting-governance-and-compliance-0",
+        "_type": "reference"
+       }
+      ],
+      "label": "FAQ"
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "e79cf1fb4ffa",
+    "_type": "vcClosing",
+    "badge": "Next step",
+    "ctas": [
+     {
+      "_key": "c9994bf7bcd0",
+      "_type": "vcCta",
+      "arrow": true,
+      "href": "#book",
+      "label": "Book an AI consultation",
+      "style": "inverse"
+     }
+    ],
+    "heading": "Turn AI ideas into *working systems.*",
+    "lead": "Book a 30-minute call. Leave with the use cases worth funding and the ones to skip."
+   }
+  ]
+ },
+ {
+  "_id": "vcPage-ai-readiness-blueprint",
+  "sections": [
+   {
+    "_key": "af06b7713e24",
+    "_type": "vcHero",
+    "art": {
+     "_type": "image",
+     "asset": {
+      "_ref": "image-1a30a7d884f1e4e7f486a2c9fc2505d93e2edc33-880x714-webp",
+      "_type": "reference"
+     }
+    },
+    "badge": "Free · 3 minutes · 12 questions",
+    "ctas": [
+     {
+      "_key": "dc6c59267c15",
+      "_type": "vcCta",
+      "arrow": true,
+      "href": "#quiz",
+      "label": "Build my blueprint",
+      "style": "primary"
+     },
+     {
+      "_key": "083e9b7aba32",
+      "_type": "vcCta",
+      "arrow": false,
+      "href": "#book",
+      "label": "Or book the full 4-week assessment",
+      "style": "outline"
+     }
+    ],
+    "heading": "Get your AI & work-platform blueprint *before you spend a dollar.*",
+    "lead": "Answer 12 questions about your operation. We score eight dimensions and generate a blueprint: recommended platforms, a phased build plan and an indicative investment, instantly.",
+    "trustLabel": "Trusted by teams across 900+ implementations",
+    "trustLogos": [
+     {
+      "_key": "e68082bb1cec",
+      "_type": "vcLogo",
+      "alt": "Telstra",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-3ce944e93a39095f012920864543d3f530f9b9c5-256x70-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "762d859c8132",
+      "_type": "vcLogo",
+      "alt": "Reserve Bank of Australia",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-b8e1d23457369bfb2313b3b60a8eaed2e4bdaac0-256x149-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "5480d802abb3",
+      "_type": "vcLogo",
+      "alt": "CSIRO",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-823f6dc8abe8b0b70e1513bed51cde439404802a-256x58-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "c3f791296967",
+      "_type": "vcLogo",
+      "alt": "Transport for NSW",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-2324cc743fbd0053417f3a36c75f2d3c53fd605f-256x276-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "b8a493e66eed",
+      "_type": "vcLogo",
+      "alt": "SBS",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-edb4724ca1068b15982821dda58a953101fa0890-256x174-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "bedaafd0e9b0",
+      "_type": "vcLogo",
+      "alt": "Specsavers",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-39cb56dea0198961626bca8e67b033333d087b21-256x97-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "77006f38913d",
+      "_type": "vcLogo",
+      "alt": "Scania",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-047f2df0e0cf347a62252b375c9ef8e0cab23adf-256x69-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "803db6ea9057",
+      "_type": "vcLogo",
+      "alt": "Ticketek",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-f64ea1b48872c57f60c055aaf2917fade3cd645b-256x105-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "2efd642c2ef3",
+      "_type": "vcLogo",
+      "alt": "Carsales",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-372bc135946df4f88c7e6345fe24bbc889a5e731-256x93-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "8925eb007403",
+      "_type": "vcLogo",
+      "alt": "NRL",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-c686a1e0257d5c70a814f95250be2ba0b3d2485d-256x326-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "4332f4a45552",
+      "_type": "vcLogo",
+      "alt": "Daily Mail",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-ac1f6fa57e238a3d6a2e096cec487eaa77f5e4a0-256x52-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "c2699ccb5891",
+      "_type": "vcLogo",
+      "alt": "Queensland Health",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-eebc3e940b76849a46eeb1d3cea6a62dcab5563b-256x71-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "aae179783c24",
+      "_type": "vcLogo",
+      "alt": "Ogilvy",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-4ab578cc2093dd926416cd1172552c0e764e3ff1-256x99-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "75be999295c3",
+      "_type": "vcLogo",
+      "alt": "Tourism Australia",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-844e9b90c562ac493d089650c333775516d347c2-256x104-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "83e986ddb170",
+      "_type": "vcLogo",
+      "alt": "Tourism NT",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-cea2d13d84e513ec980cd6dc74e9a89e3f815413-256x96-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "d96aabd466d1",
+      "_type": "vcLogo",
+      "alt": "Vinnies",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-3cc21e7e74dfe873f3aa200da947788577bf1c6a-256x67-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "9daaa05d0599",
+      "_type": "vcLogo",
+      "alt": "EVT",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-c9a4bdc120fc6cc57649d6d495aae100c20115da-256x94-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "9dbf09d18b52",
+      "_type": "vcLogo",
+      "alt": "Retail Food Group",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-7caff8a3d653fc17c51b8f554323428ed52c0f0b-256x125-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "1acfc4b50f94",
+      "_type": "vcLogo",
+      "alt": "Patties Food Group",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-8f67b717a0ac1f9c04edf4ec97b60ef9ee501d15-256x143-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "90bfbc71489e",
+      "_type": "vcLogo",
+      "alt": "Kookaburra Sport",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-7f76fba60e588af17ff4dadc8a764d6b3c423e6b-256x74-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "d85254a1add8",
+      "_type": "vcLogo",
+      "alt": "Landcom",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-5f45ffe32b6480ff91e5a882e200f3c046839046-256x46-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "049fa4a991dc",
+      "_type": "vcLogo",
+      "alt": "Athletics Australia",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-1a2afd23a3167f805758a9a8aedce7d645ea46f3-256x205-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "469f1d865a67",
+      "_type": "vcLogo",
+      "alt": "VicHealth",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-e975c3ded402bab3b830d6e11ec8e786f0cbcc60-256x80-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "2dd2571f8bd0",
+      "_type": "vcLogo",
+      "alt": "Hume Bank",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-1440c8a86520cc2b3f33d45b29d76078b1dbc9ad-256x44-png",
+        "_type": "reference"
+       }
+      }
+     }
+    ],
+    "variant": "ph"
+   },
+   {
+    "_key": "dd839a8b2e2f",
+    "_type": "vcLogos",
+    "gridClass": "ten",
+    "head": {
+     "_type": "vcHead",
+     "badge": "Platforms",
+     "heading": "We build on *every major AI platform.*",
+     "lead": "Certified across the models, clouds and work platforms your teams already use."
+    },
+    "logos": [
+     {
+      "_key": "c3809d8cd90e",
+      "_type": "vcLogo",
+      "alt": "Anthropic Claude Partner Network",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-22427abb08ced2db62ca61fbf41998f7371cd8ed-253x80-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "e8bc6d86e36c",
+      "_type": "vcLogo",
+      "alt": "OpenAI Select Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-d3cca438d824022b892882bd550422cc70a37c40-469x221-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "4517f4c98b3b",
+      "_type": "vcLogo",
+      "alt": "ElevenLabs Eleven Agents Certified Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-4a7514c3c3aa72f72cdd7096c832f18cf7c02fe7-1144x1133-svg",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "30ae487ac613",
+      "_type": "vcLogo",
+      "alt": "Microsoft Copilot",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-ba0fde6940c67c492e97c21101f5ece252617235-956x225-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "1d40f9185032",
+      "_type": "vcLogo",
+      "alt": "Google Gemini",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-2701458b6496280434136a5d2ced8151d8c5a661-800x294-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "1ce75aa00fcf",
+      "_type": "vcLogo",
+      "alt": "Google Cloud Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-2e1d55d3156180112209e070a7e9dcbdb85bf74a-200x90-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "5513c9aa94be",
+      "_type": "vcLogo",
+      "alt": "AWS Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-0f4f9a26332ba45f3ed48b1f517db5bc03c8fdd2-123x124-png",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "d3374932c66e",
+      "_type": "vcLogo",
+      "alt": "n8n Certified Expert Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-f69be9721952f5e05ffcf234d223cfdb414e5360-600x600-png",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "7fe4ad845ff6",
+      "_type": "vcLogo",
+      "alt": "Make Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-b87b9dfb0343383eefa24d60300caa988b9bdec5-512x131-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "ffc9261f6d80",
+      "_type": "vcLogo",
+      "alt": "HubSpot Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-45e61855ec5aff58260ed55a8cd5f91eaee5128e-1200x1194-png",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "c771c2e54193",
+      "_type": "vcLogo",
+      "alt": "monday.com Platinum Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-f8884b26b1df478c718a6625ee989370c5afcfa2-400x136-png",
+        "_type": "reference"
+       }
+      }
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "3e55fd559a50",
+    "_type": "vcSteps",
+    "items": [
+     {
+      "_key": "4f4a058245da",
+      "_type": "vcStep",
+      "bar": 33,
+      "body": "Size, systems, data, ambition. If you run the business, you can answer them.",
+      "bullets": [],
+      "meta": "Answer",
+      "n": "01",
+      "title": "12 questions, no jargon"
+     },
+     {
+      "_key": "00c526c53634",
+      "_type": "vcStep",
+      "bar": 66,
+      "body": "Benchmarked against 900+ organisations we've assessed across APAC, UK and US.",
+      "bullets": [],
+      "meta": "Score",
+      "n": "02",
+      "title": "Readiness across 8 dimensions"
+     },
+     {
+      "_key": "ff133a0f2521",
+      "_type": "vcStep",
+      "bar": 100,
+      "body": "A recommended stack, a phased build plan, and an indicative investment: instantly.",
+      "bullets": [],
+      "meta": "Blueprint",
+      "n": "03",
+      "title": "Products, phases, quote"
+     }
+    ],
+    "layout": "steps",
+    "tone": "plain"
+   },
+   {
+    "_key": "e66ad27bcb08",
+    "_type": "vcQuiz",
+    "anchor": "quiz",
+    "dims": [
+     "Data Foundations",
+     "Process Clarity",
+     "Tooling & Platforms",
+     "Team Capability",
+     "Governance & Risk",
+     "Change Readiness",
+     "Commercial Case",
+     "Strategic Alignment"
+    ],
+    "head": {
+     "_type": "vcHead",
+     "badge": "The self-assessment",
+     "heading": "Twelve questions. *One blueprint.*",
+     "lead": "Your answers score the same eight dimensions we measure in the full 4-week Capability Assessment, just faster, and free."
+    },
+    "questions": [
+     {
+      "_key": "62946678fc31",
+      "_type": "vcQuizQuestion",
+      "help": "Sets scale for build effort and licensing.",
+      "kicker": "01 · YOUR ORGANISATION",
+      "options": [
+       {
+        "_key": "6f3c436f9905",
+        "_type": "vcQuizOption",
+        "hint": "Small team",
+        "label": "1 to 25",
+        "value": 0
+       },
+       {
+        "_key": "d7d77639fb67",
+        "_type": "vcQuizOption",
+        "hint": "Mid-market",
+        "label": "26 to 100",
+        "value": 1
+       },
+       {
+        "_key": "fcbb895cbb25",
+        "_type": "vcQuizOption",
+        "hint": "Established",
+        "label": "101 to 500",
+        "value": 2
+       },
+       {
+        "_key": "55df3c21091c",
+        "_type": "vcQuizOption",
+        "hint": "Enterprise",
+        "label": "500+",
+        "value": 3
+       }
+      ],
+      "title": "How many people work in your organisation?"
+     },
+     {
+      "_key": "8bf529c77a08",
+      "_type": "vcQuizQuestion",
+      "help": "Determines currency and compliance overlays.",
+      "kicker": "02 · YOUR ORGANISATION",
+      "options": [
+       {
+        "_key": "3793e83dcee8",
+        "_type": "vcQuizOption",
+        "hint": "AUD pricing · Privacy Act",
+        "label": "Australia / NZ",
+        "value": 0
+       },
+       {
+        "_key": "a8a907f7d2a1",
+        "_type": "vcQuizOption",
+        "hint": "GBP pricing · UK GDPR",
+        "label": "United Kingdom / EU",
+        "value": 1
+       },
+       {
+        "_key": "617286836002",
+        "_type": "vcQuizOption",
+        "hint": "USD pricing · SOC 2 aware",
+        "label": "United States / Canada",
+        "value": 2
+       },
+       {
+        "_key": "002c2e80bfe5",
+        "_type": "vcQuizOption",
+        "hint": "AUD pricing · PDPA aware",
+        "label": "Asia / Other",
+        "value": 0
+       }
+      ],
+      "title": "Where are you primarily based?"
+     },
+     {
+      "_key": "be80d8e61f96",
+      "_type": "vcQuizQuestion",
+      "help": "We benchmark you against comparable organisations.",
+      "kicker": "03 · YOUR ORGANISATION",
+      "options": [
+       {
+        "_key": "a2294eb9d448",
+        "_type": "vcQuizOption",
+        "label": "Construction / Trades",
+        "value": 0
+       },
+       {
+        "_key": "4f8262833f8d",
+        "_type": "vcQuizOption",
+        "label": "Manufacturing / Logistics",
+        "value": 1
+       },
+       {
+        "_key": "a4995c205e85",
+        "_type": "vcQuizOption",
+        "label": "Professional Services",
+        "value": 2
+       },
+       {
+        "_key": "e24c0b80e85c",
+        "_type": "vcQuizOption",
+        "label": "Government / NFP / Health",
+        "value": 3
+       }
+      ],
+      "title": "Which best describes your industry?"
+     },
+     {
+      "_key": "ba12c02c8533",
+      "_type": "vcQuizQuestion",
+      "help": "This anchors the core platform recommendation.",
+      "kicker": "04 · YOUR ORGANISATION",
+      "options": [
+       {
+        "_key": "889353e1fe93",
+        "_type": "vcQuizOption",
+        "hint": "Visibility, intake, governance",
+        "label": "Project & portfolio delivery",
+        "value": 0
+       },
+       {
+        "_key": "3199bde61ba4",
+        "_type": "vcQuizOption",
+        "hint": "Pipeline, quoting, handover to delivery",
+        "label": "Sales & CRM",
+        "value": 1
+       },
+       {
+        "_key": "59ca2779cb7d",
+        "_type": "vcQuizOption",
+        "hint": "Jobs, tickets, dispatch, SLAs",
+        "label": "Service / field operations",
+        "value": 2
+       },
+       {
+        "_key": "ea4ae9c62c44",
+        "_type": "vcQuizOption",
+        "hint": "One dashboard, board reporting",
+        "label": "Executive visibility & reporting",
+        "value": 3
+       }
+      ],
+      "title": "What's the number one outcome you want?"
+     },
+     {
+      "_key": "eadc06a18b9f",
+      "_type": "vcQuizQuestion",
+      "dim": 2,
+      "help": "Tooling & Platforms",
+      "kicker": "05 · TOOLING & PLATFORMS",
+      "options": [
+       {
+        "_key": "a1d608e40c05",
+        "_type": "vcQuizOption",
+        "hint": "No shared system",
+        "label": "Spreadsheets and email",
+        "value": 15
+       },
+       {
+        "_key": "3ffba16339af",
+        "_type": "vcQuizOption",
+        "hint": "Some tools, poorly connected",
+        "label": "A mix of point tools",
+        "value": 40
+       },
+       {
+        "_key": "3b129b12c38a",
+        "_type": "vcQuizOption",
+        "hint": "e.g. monday, Asana, Jira",
+        "label": "One main platform, underused",
+        "value": 65
+       },
+       {
+        "_key": "a1297424136e",
+        "_type": "vcQuizOption",
+        "hint": "Integrated and governed",
+        "label": "Well-adopted connected platform",
+        "value": 90
+       }
+      ],
+      "title": "How does work get managed today?"
+     },
+     {
+      "_key": "d806d26a894f",
+      "_type": "vcQuizQuestion",
+      "dim": 0,
+      "help": "Data Foundations",
+      "kicker": "06 · DATA FOUNDATIONS",
+      "options": [
+       {
+        "_key": "8df2eef82a1e",
+        "_type": "vcQuizOption",
+        "hint": "Hard to find the truth",
+        "label": "Scattered files & inboxes",
+        "value": 15
+       },
+       {
+        "_key": "b9bd5f0367bd",
+        "_type": "vcQuizOption",
+        "hint": "Finance here, ops there",
+        "label": "Departmental systems, no links",
+        "value": 40
+       },
+       {
+        "_key": "5e686898a771",
+        "_type": "vcQuizOption",
+        "hint": "Mostly connected",
+        "label": "Central systems, some gaps",
+        "value": 70
+       },
+       {
+        "_key": "cb479e8cc462",
+        "_type": "vcQuizOption",
+        "hint": "Single source of truth",
+        "label": "Clean, connected, reportable",
+        "value": 92
+       }
+      ],
+      "title": "Where does your operational data live?"
+     },
+     {
+      "_key": "3df45701b588",
+      "_type": "vcQuizQuestion",
+      "dim": 1,
+      "help": "Process Clarity",
+      "kicker": "07 · PROCESS CLARITY",
+      "options": [
+       {
+        "_key": "f56d95e17a56",
+        "_type": "vcQuizOption",
+        "hint": "Nothing written down",
+        "label": "They'd ask around",
+        "value": 15
+       },
+       {
+        "_key": "a247cc720943",
+        "_type": "vcQuizOption",
+        "hint": "Tribal knowledge",
+        "label": "Some docs exist, mostly stale",
+        "value": 40
+       },
+       {
+        "_key": "1bf7130895da",
+        "_type": "vcQuizOption",
+        "hint": "Core workflows mapped",
+        "label": "Key processes documented",
+        "value": 70
+       },
+       {
+        "_key": "714a6d0b6821",
+        "_type": "vcQuizOption",
+        "hint": "Living SOPs",
+        "label": "Documented and followed",
+        "value": 92
+       }
+      ],
+      "title": "If a new hire asked ‘how do we do X here’, what would happen?"
+     },
+     {
+      "_key": "880ce597ecd5",
+      "_type": "vcQuizQuestion",
+      "dim": 3,
+      "help": "Team Capability",
+      "kicker": "08 · TEAM CAPABILITY",
+      "options": [
+       {
+        "_key": "a8a3af820aa8",
+        "_type": "vcQuizOption",
+        "label": "Not at all / banned",
+        "value": 10
+       },
+       {
+        "_key": "a84a7c89be7d",
+        "_type": "vcQuizOption",
+        "hint": "ChatGPT in pockets",
+        "label": "Individuals experiment quietly",
+        "value": 38
+       },
+       {
+        "_key": "f9ad4a7dc94c",
+        "_type": "vcQuizOption",
+        "hint": "Copilot / Claude rolled out",
+        "label": "Sanctioned tools, some training",
+        "value": 68
+       },
+       {
+        "_key": "afc97287f806",
+        "_type": "vcQuizOption",
+        "hint": "Prompting is a core skill",
+        "label": "AI in daily workflows",
+        "value": 92
+       }
+      ],
+      "title": "How is your team using AI today?"
+     },
+     {
+      "_key": "06d31077382f",
+      "_type": "vcQuizQuestion",
+      "dim": 4,
+      "help": "Governance & Risk",
+      "kicker": "09 · GOVERNANCE & RISK",
+      "options": [
+       {
+        "_key": "5237e7bb5398",
+        "_type": "vcQuizOption",
+        "label": "No policy at all",
+        "value": 12
+       },
+       {
+        "_key": "867d1be62195",
+        "_type": "vcQuizOption",
+        "label": "Informal guidance only",
+        "value": 38
+       },
+       {
+        "_key": "0f870274032c",
+        "_type": "vcQuizOption",
+        "label": "Written policy, not enforced",
+        "value": 65
+       },
+       {
+        "_key": "2c939e495e13",
+        "_type": "vcQuizOption",
+        "label": "Policy, training & controls",
+        "value": 90
+       }
+      ],
+      "title": "Do you have rules for how AI and data can be used?"
+     },
+     {
+      "_key": "865f5efbf30b",
+      "_type": "vcQuizQuestion",
+      "dim": 5,
+      "help": "Change Readiness",
+      "kicker": "10 · CHANGE READINESS",
+      "options": [
+       {
+        "_key": "dbed8ad4da62",
+        "_type": "vcQuizOption",
+        "label": "It flopped, people went back to old ways",
+        "value": 15
+       },
+       {
+        "_key": "d2ae6dde0780",
+        "_type": "vcQuizOption",
+        "label": "Partial adoption after a struggle",
+        "value": 42
+       },
+       {
+        "_key": "e0153af42434",
+        "_type": "vcQuizOption",
+        "label": "Adopted with strong pushing",
+        "value": 68
+       },
+       {
+        "_key": "24be557e1dee",
+        "_type": "vcQuizOption",
+        "label": "Adopted well, we're good at change",
+        "value": 90
+       }
+      ],
+      "title": "When you last rolled out a new system, what happened?"
+     },
+     {
+      "_key": "bf3baf9298c9",
+      "_type": "vcQuizQuestion",
+      "dim": 6,
+      "help": "Commercial Case",
+      "kicker": "11 · COMMERCIAL CASE",
+      "options": [
+       {
+        "_key": "b48889b6f271",
+        "_type": "vcQuizOption",
+        "label": "Not really, it's a feeling",
+        "value": 15
+       },
+       {
+        "_key": "18de4d841852",
+        "_type": "vcQuizOption",
+        "label": "Roughly, we know where the pain is",
+        "value": 45
+       },
+       {
+        "_key": "a537a8fbaa1e",
+        "_type": "vcQuizOption",
+        "label": "Yes, we track cost/time per process",
+        "value": 72
+       },
+       {
+        "_key": "1ebcdcf9ca96",
+        "_type": "vcQuizOption",
+        "label": "Yes, with baselines and targets",
+        "value": 92
+       }
+      ],
+      "title": "Could you tie an AI investment to a measurable business number?"
+     },
+     {
+      "_key": "25bc412e8b67",
+      "_type": "vcQuizQuestion",
+      "dim": 7,
+      "help": "Strategic Alignment, this shapes your roadmap the most.",
+      "kicker": "12 · STRATEGIC ALIGNMENT",
+      "options": [
+       {
+        "_key": "d50685cb0dd2",
+        "_type": "vcQuizOption",
+        "hint": "Understand what's real vs hype",
+        "label": "Explore safely",
+        "value": 35
+       },
+       {
+        "_key": "190749550285",
+        "_type": "vcQuizOption",
+        "hint": "AI assistants inside daily work",
+        "label": "Augment the team",
+        "value": 60
+       },
+       {
+        "_key": "dcf436077b40",
+        "_type": "vcQuizOption",
+        "hint": "Connected automations across systems",
+        "label": "Automate workflows",
+        "value": 78
+       },
+       {
+        "_key": "62fd9d6e5475",
+        "_type": "vcQuizOption",
+        "hint": "AI agents running whole processes",
+        "label": "Agentic operations",
+        "value": 90
+       }
+      ],
+      "title": "What's your AI ambition over the next 12 months?"
+     }
+    ],
+    "tone": "alt",
+    "ui": [
+     {
+      "_key": "2759794982fb",
+      "_type": "vcUiText",
+      "id": "liveAria",
+      "text": "Live readiness score"
+     },
+     {
+      "_key": "56803d89be68",
+      "_type": "vcUiText",
+      "id": "liveLabel",
+      "text": "// Readiness, live"
+     },
+     {
+      "_key": "01246050c8fe",
+      "_type": "vcUiText",
+      "id": "begin",
+      "text": "Answer to begin scoring"
+     },
+     {
+      "_key": "3542a055cb7b",
+      "_type": "vcUiText",
+      "id": "stateAdvanced",
+      "text": "advanced · ready to build"
+     },
+     {
+      "_key": "e6e521278cef",
+      "_type": "vcUiText",
+      "id": "stateDeveloping",
+      "text": "developing · foundations first"
+     },
+     {
+      "_key": "5a214332b970",
+      "_type": "vcUiText",
+      "id": "stateEmerging",
+      "text": "emerging · start with basics"
+     },
+     {
+      "_key": "eea084e2ec5b",
+      "_type": "vcUiText",
+      "id": "note",
+      "text": "Scores update as you answer. Your final blueprint benchmarks each dimension against organisations of your size and industry."
+     },
+     {
+      "_key": "2bfd8e6707d9",
+      "_type": "vcUiText",
+      "id": "back",
+      "text": "← Back"
+     },
+     {
+      "_key": "0a61823c6796",
+      "_type": "vcUiText",
+      "id": "next",
+      "text": "Next →"
+     },
+     {
+      "_key": "7549040eaa2d",
+      "_type": "vcUiText",
+      "id": "generate",
+      "text": "Generate my blueprint →"
+     },
+     {
+      "_key": "f5c0ad710280",
+      "_type": "vcUiText",
+      "id": "finalCount",
+      "text": "{n} / {n}"
+     },
+     {
+      "_key": "d1cc0f9ded82",
+      "_type": "vcUiText",
+      "id": "finalHeading",
+      "text": ""
+     },
+     {
+      "_key": "94e9fa4410b1",
+      "_type": "vcUiText",
+      "id": "finalBody",
+      "text": ""
+     },
+     {
+      "_key": "59372ef84006",
+      "_type": "vcUiText",
+      "id": "emailPlaceholder",
+      "text": "you@company.com"
+     },
+     {
+      "_key": "8f123c69eb65",
+      "_type": "vcUiText",
+      "id": "emailAria",
+      "text": "Email address"
+     },
+     {
+      "_key": "875fcc2a2f50",
+      "_type": "vcUiText",
+      "id": "emailSubmit",
+      "text": "Email my blueprint"
+     },
+     {
+      "_key": "40e3b8e2e13a",
+      "_type": "vcUiText",
+      "id": "sending",
+      "text": "Sending…"
+     },
+     {
+      "_key": "49f4302e12e4",
+      "_type": "vcUiText",
+      "id": "leadDone",
+      "text": "Done, your blueprint is on its way. We'll follow up within one business day."
+     },
+     {
+      "_key": "c6b709268edc",
+      "_type": "vcUiText",
+      "id": "leadError",
+      "text": "Something went wrong. Please try again or email us directly at hello@fruitionservices.io."
+     },
+     {
+      "_key": "98d4bc3734a3",
+      "_type": "vcUiText",
+      "id": "book",
+      "text": ""
+     },
+     {
+      "_key": "6c8c15fc08a6",
+      "_type": "vcUiText",
+      "id": "restart",
+      "text": ""
+     },
+     {
+      "_key": "237f618fcb2d",
+      "_type": "vcUiText",
+      "id": "reportMeta",
+      "text": "AI Readiness Blueprint · generated {date}"
+     },
+     {
+      "_key": "6e08d3924fb7",
+      "_type": "vcUiText",
+      "id": "landscapeH",
+      "text": "Landscape & objective"
+     },
+     {
+      "_key": "58c42590304c",
+      "_type": "vcUiText",
+      "id": "scorecardH",
+      "text": "Readiness scorecard"
+     },
+     {
+      "_key": "65121c04980d",
+      "_type": "vcUiText",
+      "id": "scorecardText",
+      "text": "Strongest leverage comes from addressing your two lowest dimensions first: {a} and {b}. These are weighted into Phase 1."
+     },
+     {
+      "_key": "ffc729f474ad",
+      "_type": "vcUiText",
+      "id": "stackH",
+      "text": "Recommended stack"
+     },
+     {
+      "_key": "064e97bc357e",
+      "_type": "vcUiText",
+      "id": "stackText",
+      "text": "Vendor recommendations are indicative and refined during discovery. Everything below is something we implement ourselves, with no handoffs."
+     },
+     {
+      "_key": "689d6c557402",
+      "_type": "vcUiText",
+      "id": "phasesH",
+      "text": "Phased implementation plan"
+     },
+     {
+      "_key": "e50398265811",
+      "_type": "vcUiText",
+      "id": "phaseLabel",
+      "text": "PHASE {n} · {window}"
+     },
+     {
+      "_key": "9cc8570277a7",
+      "_type": "vcUiText",
+      "id": "estimated",
+      "text": "estimated"
+     },
+     {
+      "_key": "b1bced5c8dc7",
+      "_type": "vcUiText",
+      "id": "investH",
+      "text": "Indicative investment"
+     },
+     {
+      "_key": "ae26c0519525",
+      "_type": "vcUiText",
+      "id": "investNote",
+      "text": "Indicative only, based on self-reported answers. A fixed quote follows a scoping call. Licence costs billed by the vendor and estimated at list pricing."
+     }
+    ]
+   },
+   {
+    "_key": "bddfcbcfbebc",
+    "_type": "vcCases",
+    "cases": [
+     {
+      "_key": "bb808189b7e6",
+      "_ref": "vcCase-givergy",
+      "_type": "reference"
+     },
+     {
+      "_key": "4294b43b98e7",
+      "_ref": "vcCase-basepoint",
+      "_type": "reference"
+     }
+    ],
+    "head": {
+     "_type": "vcHead",
+     "badge": "Case studies",
+     "heading": "Client *case studies.*",
+     "lead": "Two client builds and what they changed."
+    },
+    "tone": "plain"
+   },
+   {
+    "_key": "688bb7ace361",
+    "_type": "vcAudit",
+    "cta": {
+     "_type": "vcCta",
+     "arrow": true,
+     "href": "#book",
+     "label": "Check my AI readiness",
+     "style": "primary"
+    },
+    "heading": "Is your business *ready for AI?*",
+    "text": "A free 30-minute readiness check on your data, tools and team.",
+    "tone": "plain"
+   },
+   {
+    "_key": "5c33dec0e992",
+    "_type": "vcProof",
+    "badge": "Client proof",
+    "ctas": [
+     {
+      "_key": "57fc97994628",
+      "_type": "vcCta",
+      "arrow": true,
+      "href": "#book",
+      "label": "Start your transformation",
+      "style": "primary"
+     }
+    ],
+    "heading": "What our customers *say about us.*",
+    "layout": "sticky",
+    "lead": "Operations and IT leaders on what changed after we mapped the process first.",
+    "quotes": [
+     {
+      "_key": "31ad79a54d6e",
+      "_ref": "vcQuote-jade-wood-popology",
+      "_type": "reference"
+     },
+     {
+      "_key": "cf8ba3db41ee",
+      "_ref": "vcQuote-emily-hill-tourism-northern-territory",
+      "_type": "reference"
+     },
+     {
+      "_key": "d4bcf2553548",
+      "_ref": "vcQuote-allie-swindlehurst-falkbuilt",
+      "_type": "reference"
+     },
+     {
+      "_key": "b4c20ac52576",
+      "_ref": "vcQuote-mairhead-mckinley-givergy",
+      "_type": "reference"
+     },
+     {
+      "_key": "d44627514e31",
+      "_ref": "vcQuote-jason-doan-holt-cat",
+      "_type": "reference"
+     },
+     {
+      "_key": "9f4474414be2",
+      "_ref": "vcQuote-brandon-lee-horridge-bl-air-conditioning",
+      "_type": "reference"
+     }
+    ],
+    "tone": "plain"
+   },
+   {
+    "_key": "363d3ecb963e",
+    "_type": "vcProducts",
+    "head": {
+     "_type": "vcHead",
+     "badge": "In the product",
+     "heading": "Your blueprint, *turned into a plan.*",
+     "lead": "Two of the boards a blueprint becomes once you start building."
+    },
+    "items": [
+     {
+      "_key": "3e43ec7c099f",
+      "_type": "vcItem",
+      "body": "Work moved from ready to done, with priority and effort on every card.",
+      "image": {
+       "_type": "image",
+       "alt": "Delivery board",
+       "asset": {
+        "_ref": "image-44b015de6adc011fc52c9859acecc01275eeb636-1068x664-png",
+        "_type": "reference"
+       }
+      },
+      "title": "Delivery board"
+     },
+     {
+      "_key": "9c6f8a29d631",
+      "_type": "vcItem",
+      "body": "Every phase of the plan with health, progress and priority in one place.",
+      "image": {
+       "_type": "image",
+       "alt": "Portfolio view",
+       "asset": {
+        "_ref": "image-41e204506401adcb7682c1054dec9a22d04f612c-1068x664-avif",
+        "_type": "reference"
+       }
+      },
+      "title": "Portfolio view"
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "20df550f3836",
+    "_type": "vcPractitioners",
+    "paragraphs": [
+     {
+      "_key": "72c70427cbc1",
+      "_type": "vcLeadPara",
+      "style": "body",
+      "text": "Josh Jebathilak, Managing Director, leads every readiness blueprint. He has led over 900 implementations across work platforms and AI systems."
+     },
+     {
+      "_key": "6dabc6366b59",
+      "_type": "vcLeadPara",
+      "style": "ink",
+      "text": "The consultant who scopes your engagement is the consultant who delivers it."
+     }
+    ],
+    "tone": "plain"
+   },
+   {
+    "_key": "0578fc3ecb29",
+    "_type": "vcCards",
+    "anchor": "use-cases",
+    "head": {
+     "_type": "vcHead",
+     "badge": "Use case catalogue",
+     "heading": "More AI *use cases.*",
+     "lead": "Every use case comes from a real Fruition client engagement, with the client’s name withheld."
+    },
+    "items": [
+     {
+      "_key": "8fca16cbd40f",
+      "_type": "vcItem",
+      "aiLabel": "AI step",
+      "aiNote": "AI categorises incoming requests into ticket categories",
+      "body": "Event planning and requests were spread across email and cluttered boards, with no central ticketing, inconsistent task tracking and little visibility of team workload.",
+      "tags": [
+       "Operations & delivery",
+       "Customer service",
+       "Marketing"
+      ],
+      "title": "Independent school events team"
+     },
+     {
+      "_key": "18a2a1060973",
+      "_type": "vcItem",
+      "aiLabel": "AI step",
+      "aiNote": "Emails to the aftercare inbox become tickets automatically, created with monday AI",
+      "body": "Post-handover defect and warranty requests came in by email and were tracked manually, with slow resolution, approvals and contractor coordination and little visibility of spend by trade or property.",
+      "tags": [
+       "Customer service",
+       "Operations & delivery",
+       "Finance & procurement"
+      ],
+      "title": "Residential builder and developer"
+     },
+     {
+      "_key": "a28ffc04e0b1",
+      "_type": "vcItem",
+      "aiLabel": "AI step",
+      "aiNote": "Uploaded supplier invoices → monday AI column extracts total amount, rolled up per job",
+      "body": "The business ran 100+ concurrent jobs in a complex field-service system that the team found hard to use, with quoting, invoicing readiness and crew scheduling tracked inconsistently and invoices at risk of being missed.",
+      "tags": [
+       "Operations & delivery",
+       "Finance & procurement",
+       "Sales & CRM"
+      ],
+      "title": "Electrical contractor servicing residential builders"
+     }
+    ],
+    "layout": "uc",
+    "tone": "alt"
+   },
+   {
+    "_key": "10f401a00798",
+    "_type": "vcBooking",
+    "badge": "Book a time",
+    "calTitle": "Blueprint kickoff call",
+    "heading": "Start your *AI Readiness Blueprint.*",
+    "lead": "30 minutes to look at your data, tools and team, and agree where the blueprint should focus."
+   },
+   {
+    "_key": "452c17fa74d9",
+    "_type": "vcFaq",
+    "badge": "FAQ",
+    "heading": "Frequently asked questions.",
+    "tabs": [
+     {
+      "_key": "3b5026d0ca6f",
+      "_type": "vcFaqTab",
+      "items": [
+       {
+        "_key": "c68d075ebac6",
+        "_ref": "faqItem-migrated-ai-capability-assessment-0",
+        "_type": "reference"
+       },
+       {
+        "_key": "83063b1d7730",
+        "_ref": "faqItem-migrated-ai-capability-assessment-1",
+        "_type": "reference"
+       },
+       {
+        "_key": "58f935fa328b",
+        "_ref": "faqItem-migrated-ai-capability-assessment-2",
+        "_type": "reference"
+       },
+       {
+        "_key": "8b1a4f2523ca",
+        "_ref": "faqItem-migrated-ai-capability-assessment-3",
+        "_type": "reference"
+       },
+       {
+        "_key": "317f2ff945eb",
+        "_ref": "faqItem-migrated-ai-capability-assessment-4",
+        "_type": "reference"
+       },
+       {
+        "_key": "7f7c5cdf831e",
+        "_ref": "faqItem-migrated-ai-capability-assessment-0",
+        "_type": "reference"
+       },
+       {
+        "_key": "6f114b9e4ebd",
+        "_ref": "faq-3d5318913416aa2d",
+        "_type": "reference"
+       },
+       {
+        "_key": "e730b5a58234",
+        "_ref": "faqItem-migrated-ai-consulting-governance-and-compliance-0",
+        "_type": "reference"
+       }
+      ],
+      "label": "FAQ"
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "963b35db11a4",
+    "_type": "vcClosing",
+    "badge": "Next step",
+    "ctas": [
+     {
+      "_key": "3d7138f4e2be",
+      "_type": "vcCta",
+      "arrow": true,
+      "href": "#book",
+      "label": "Start your blueprint",
+      "style": "inverse"
+     }
+    ],
+    "heading": "Get your *AI Readiness Blueprint.*",
+    "lead": "Book a 30-minute call. We'll look at your data, tools and team, and tell you where AI fits first."
+   }
+  ]
+ },
+ {
+  "_id": "vcPage-governance-and-compliance",
+  "sections": [
+   {
+    "_key": "a25e9bb61fd4",
+    "_type": "vcHero",
+    "art": {
+     "_type": "image",
+     "asset": {
+      "_ref": "image-f6ce2f0af8e6985d0672f9f0e59018eafbf13d94-880x799-webp",
+      "_type": "reference"
+     }
+    },
+    "badge": "Governance & compliance",
+    "ctas": [
+     {
+      "_key": "488190dfbc24",
+      "_type": "vcCta",
+      "arrow": true,
+      "href": "#book",
+      "label": "Book a discovery call",
+      "style": "primary"
+     },
+     {
+      "_key": "79375b6166ce",
+      "_type": "vcCta",
+      "arrow": false,
+      "href": "#faq",
+      "label": "Common questions",
+      "style": "outline"
+     }
+    ],
+    "heading": "AI you can defend to a regulator, a board, *and an auditor.*",
+    "lead": "We build AI governance frameworks across Australia, the UK, and the US: usage policy, risk classification, evaluation pipelines, and the regulatory overlays your industry demands.",
+    "spacer": true,
+    "trustLabel": "Trusted by teams across 900+ implementations",
+    "trustLogos": [
+     {
+      "_key": "609a7874088b",
+      "_type": "vcLogo",
+      "alt": "Telstra",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-3ce944e93a39095f012920864543d3f530f9b9c5-256x70-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "1a4535fa509e",
+      "_type": "vcLogo",
+      "alt": "Reserve Bank of Australia",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-b8e1d23457369bfb2313b3b60a8eaed2e4bdaac0-256x149-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "65b95e6aae44",
+      "_type": "vcLogo",
+      "alt": "CSIRO",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-823f6dc8abe8b0b70e1513bed51cde439404802a-256x58-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "d21d185573ee",
+      "_type": "vcLogo",
+      "alt": "Transport for NSW",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-2324cc743fbd0053417f3a36c75f2d3c53fd605f-256x276-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "ca1923332a06",
+      "_type": "vcLogo",
+      "alt": "SBS",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-edb4724ca1068b15982821dda58a953101fa0890-256x174-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "e9b0161832a5",
+      "_type": "vcLogo",
+      "alt": "Specsavers",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-39cb56dea0198961626bca8e67b033333d087b21-256x97-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "59b0311fb2b7",
+      "_type": "vcLogo",
+      "alt": "Scania",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-047f2df0e0cf347a62252b375c9ef8e0cab23adf-256x69-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "fddd2475a86f",
+      "_type": "vcLogo",
+      "alt": "Ticketek",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-f64ea1b48872c57f60c055aaf2917fade3cd645b-256x105-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "5a8aad219d58",
+      "_type": "vcLogo",
+      "alt": "Carsales",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-372bc135946df4f88c7e6345fe24bbc889a5e731-256x93-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "c3fa13991efe",
+      "_type": "vcLogo",
+      "alt": "NRL",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-c686a1e0257d5c70a814f95250be2ba0b3d2485d-256x326-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "f7f357f801fd",
+      "_type": "vcLogo",
+      "alt": "Daily Mail",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-ac1f6fa57e238a3d6a2e096cec487eaa77f5e4a0-256x52-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "2ef0eb2063e8",
+      "_type": "vcLogo",
+      "alt": "Queensland Health",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-eebc3e940b76849a46eeb1d3cea6a62dcab5563b-256x71-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "6f30141d547d",
+      "_type": "vcLogo",
+      "alt": "Ogilvy",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-4ab578cc2093dd926416cd1172552c0e764e3ff1-256x99-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "36f7f2b30623",
+      "_type": "vcLogo",
+      "alt": "Tourism Australia",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-844e9b90c562ac493d089650c333775516d347c2-256x104-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "4f20d2b373fa",
+      "_type": "vcLogo",
+      "alt": "Tourism NT",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-cea2d13d84e513ec980cd6dc74e9a89e3f815413-256x96-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "917a68bf937b",
+      "_type": "vcLogo",
+      "alt": "Vinnies",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-3cc21e7e74dfe873f3aa200da947788577bf1c6a-256x67-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "eb08ff2526d3",
+      "_type": "vcLogo",
+      "alt": "EVT",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-c9a4bdc120fc6cc57649d6d495aae100c20115da-256x94-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "88831bbe319d",
+      "_type": "vcLogo",
+      "alt": "Retail Food Group",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-7caff8a3d653fc17c51b8f554323428ed52c0f0b-256x125-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "a27129b2891d",
+      "_type": "vcLogo",
+      "alt": "Patties Food Group",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-8f67b717a0ac1f9c04edf4ec97b60ef9ee501d15-256x143-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "627f4ed0994a",
+      "_type": "vcLogo",
+      "alt": "Kookaburra Sport",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-7f76fba60e588af17ff4dadc8a764d6b3c423e6b-256x74-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "75ccff2b4830",
+      "_type": "vcLogo",
+      "alt": "Landcom",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-5f45ffe32b6480ff91e5a882e200f3c046839046-256x46-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "605a16e37457",
+      "_type": "vcLogo",
+      "alt": "Athletics Australia",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-1a2afd23a3167f805758a9a8aedce7d645ea46f3-256x205-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "1329b3aad3a2",
+      "_type": "vcLogo",
+      "alt": "VicHealth",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-e975c3ded402bab3b830d6e11ec8e786f0cbcc60-256x80-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "e491a9f12428",
+      "_type": "vcLogo",
+      "alt": "Hume Bank",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-1440c8a86520cc2b3f33d45b29d76078b1dbc9ad-256x44-png",
+        "_type": "reference"
+       }
+      }
+     }
+    ],
+    "variant": "ph"
+   },
+   {
+    "_key": "450fd248e5aa",
+    "_type": "vcLogos",
+    "gridClass": "ten",
+    "head": {
+     "_type": "vcHead",
+     "badge": "Platforms",
+     "heading": "We build on *every major AI platform.*",
+     "lead": "Certified across the models, clouds and work platforms your teams already use."
+    },
+    "logos": [
+     {
+      "_key": "e75af20ee294",
+      "_type": "vcLogo",
+      "alt": "Anthropic Claude Partner Network",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-22427abb08ced2db62ca61fbf41998f7371cd8ed-253x80-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "9a576c1a8207",
+      "_type": "vcLogo",
+      "alt": "OpenAI Select Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-d3cca438d824022b892882bd550422cc70a37c40-469x221-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "ea0a7feacd66",
+      "_type": "vcLogo",
+      "alt": "ElevenLabs Eleven Agents Certified Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-4a7514c3c3aa72f72cdd7096c832f18cf7c02fe7-1144x1133-svg",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "d707bb890640",
+      "_type": "vcLogo",
+      "alt": "Microsoft Copilot",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-ba0fde6940c67c492e97c21101f5ece252617235-956x225-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "e7c1d6614ab0",
+      "_type": "vcLogo",
+      "alt": "Google Gemini",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-2701458b6496280434136a5d2ced8151d8c5a661-800x294-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "b5f1642fe9ea",
+      "_type": "vcLogo",
+      "alt": "Google Cloud Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-2e1d55d3156180112209e070a7e9dcbdb85bf74a-200x90-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "a56098b5e589",
+      "_type": "vcLogo",
+      "alt": "AWS Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-0f4f9a26332ba45f3ed48b1f517db5bc03c8fdd2-123x124-png",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "a24774d68603",
+      "_type": "vcLogo",
+      "alt": "n8n Certified Expert Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-f69be9721952f5e05ffcf234d223cfdb414e5360-600x600-png",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "fa87b9bf0666",
+      "_type": "vcLogo",
+      "alt": "Make Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-b87b9dfb0343383eefa24d60300caa988b9bdec5-512x131-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "9e16bea1a343",
+      "_type": "vcLogo",
+      "alt": "HubSpot Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-45e61855ec5aff58260ed55a8cd5f91eaee5128e-1200x1194-png",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "60fa51575025",
+      "_type": "vcLogo",
+      "alt": "monday.com Platinum Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-f8884b26b1df478c718a6625ee989370c5afcfa2-400x136-png",
+        "_type": "reference"
+       }
+      }
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "115573dfe632",
+    "_type": "vcSteps",
+    "head": {
+     "_type": "vcHead",
+     "badge": "Our approach",
+     "heading": "Governance as *architecture,* not paperwork.",
+     "lead": "Controls built into the systems themselves, classified by risk and mapped to the regulators you answer to."
+    },
+    "items": [
+     {
+      "_key": "d7907b8de8e8",
+      "_type": "vcStep",
+      "body": "Every AI use case is classified by risk tier, which sets the controls, oversight, and documentation it needs. EU AI Act logic applied globally.",
+      "bullets": [],
+      "n": "01",
+      "title": "Risk-classified use cases"
+     },
+     {
+      "_key": "af38ca0f5c3c",
+      "_type": "vcStep",
+      "body": "Audit logging, evaluation gates, and usage monitoring built into the systems: not into a policy PDF nobody reads.",
+      "bullets": [],
+      "n": "02",
+      "title": "Controls that run automatically"
+     },
+     {
+      "_key": "bf9a5d6e47d0",
+      "_type": "vcStep",
+      "body": "APRA CPS 230/234 for Australian financial services, UK GDPR and FCA for Britain, HIPAA and SOC 2 for US healthcare and SaaS.",
+      "bullets": [],
+      "n": "03",
+      "title": "Regulator-specific overlays"
+     }
+    ],
+    "layout": "steps",
+    "tone": "plain"
+   },
+   {
+    "_key": "f0e47d5ba5c7",
+    "_type": "vcCases",
+    "cases": [
+     {
+      "_key": "b37e69386da8",
+      "_ref": "vcCase-resilience",
+      "_type": "reference"
+     },
+     {
+      "_key": "306b7ab75e9c",
+      "_ref": "vcCase-lcg-advisors",
+      "_type": "reference"
+     }
+    ],
+    "head": {
+     "_type": "vcHead",
+     "badge": "Case studies",
+     "heading": "Client *case studies.*",
+     "lead": "Two client builds and what they changed."
+    },
+    "tone": "alt"
+   },
+   {
+    "_key": "564845e7d818",
+    "_type": "vcAudit",
+    "cta": {
+     "_type": "vcCta",
+     "arrow": true,
+     "href": "#book",
+     "label": "Review my AI governance",
+     "style": "primary"
+    },
+    "heading": "Is your AI use *audit-ready?*",
+    "text": "A free 30-minute review of your AI policies, data and access.",
+    "tone": "plain"
+   },
+   {
+    "_key": "1847889f6578",
+    "_type": "vcCards",
+    "head": {
+     "_type": "vcHead",
+     "badge": "Deliverables",
+     "heading": "The governance *stack.*",
+     "lead": "Four deliverables that give your compliance team a policy, a risk register, live monitoring and a regulatory map."
+    },
+    "items": [
+     {
+      "_key": "dcea4aa1269c",
+      "_type": "vcItem",
+      "body": "Organisation-wide policy covering approved tools, data handling, disclosure requirements, and prohibited uses: written for humans.",
+      "title": "AI usage policy"
+     },
+     {
+      "_key": "89e8d6fe501e",
+      "_type": "vcItem",
+      "body": "Use-case risk classification, mitigation controls, and a living register your compliance team can maintain.",
+      "title": "Risk framework & register"
+     },
+     {
+      "_key": "886ebef326a8",
+      "_type": "vcItem",
+      "body": "Automated accuracy, bias, and drift monitoring for production AI systems, with alert thresholds and review cadences.",
+      "title": "Evaluation pipelines"
+     },
+     {
+      "_key": "26d6a1df4987",
+      "_type": "vcItem",
+      "body": "Documented mapping between your AI systems and applicable regulation: EU AI Act, APRA, HIPAA, UK GDPR, CCPA.",
+      "tags": [
+       "EU AI Act",
+       "APRA",
+       "HIPAA",
+       "UK GDPR",
+       "CCPA"
+      ],
+      "title": "Regulatory mapping"
+     }
+    ],
+    "layout": "cards2",
+    "tone": "plain"
+   },
+   {
+    "_key": "6287059fa20e",
+    "_type": "vcProof",
+    "badge": "Client proof",
+    "ctas": [
+     {
+      "_key": "2ea593adc2f8",
+      "_type": "vcCta",
+      "arrow": true,
+      "href": "#book",
+      "label": "Start your transformation",
+      "style": "primary"
+     }
+    ],
+    "heading": "What our customers *say about us.*",
+    "layout": "sticky",
+    "lead": "Operations and IT leaders on what changed after we mapped the process first.",
+    "quotes": [
+     {
+      "_key": "89006a87a96f",
+      "_ref": "vcQuote-jade-wood-popology",
+      "_type": "reference"
+     },
+     {
+      "_key": "2c2e38b13911",
+      "_ref": "vcQuote-emily-hill-tourism-northern-territory",
+      "_type": "reference"
+     },
+     {
+      "_key": "b71a74133f82",
+      "_ref": "vcQuote-allie-swindlehurst-falkbuilt",
+      "_type": "reference"
+     },
+     {
+      "_key": "0e687214a947",
+      "_ref": "vcQuote-mairhead-mckinley-givergy",
+      "_type": "reference"
+     },
+     {
+      "_key": "14bad3465f85",
+      "_ref": "vcQuote-jason-doan-holt-cat",
+      "_type": "reference"
+     },
+     {
+      "_key": "c9df51e86e23",
+      "_ref": "vcQuote-brandon-lee-horridge-bl-air-conditioning",
+      "_type": "reference"
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "16a9a2ca2501",
+    "_type": "vcProducts",
+    "head": {
+     "_type": "vcHead",
+     "badge": "In the product",
+     "heading": "Governance you *can show an auditor.*",
+     "lead": "Two of the controls we configure before AI goes live."
+    },
+    "items": [
+     {
+      "_key": "ed16f01b3b48",
+      "_type": "vcItem",
+      "body": "Oversharing risks, ChatGPT Enterprise governance and AI interaction trends across Copilot and other apps, in one view.",
+      "image": {
+       "_type": "image",
+       "alt": "AI data security posture",
+       "asset": {
+        "_ref": "image-e337c58b19d28ff33612c28793f1ace173843398-881x664-png",
+        "_type": "reference"
+       }
+      },
+      "title": "AI data security posture"
+     },
+     {
+      "_key": "585221ff58e5",
+      "_type": "vcItem",
+      "body": "Guardrail and human-approval steps built into the agent itself, not bolted on afterwards.",
+      "image": {
+       "_type": "image",
+       "alt": "Guardrails in the flow",
+       "asset": {
+        "_ref": "image-1770646446ec3b72ef296e2344b2711b4b08a5b4-2898x1602-png",
+        "_type": "reference"
+       }
+      },
+      "title": "Guardrails in the flow"
+     }
+    ],
+    "tone": "plain"
+   },
+   {
+    "_key": "d5593ddecdfa",
+    "_type": "vcPractitioners",
+    "paragraphs": [
+     {
+      "_key": "711e4bac2506",
+      "_type": "vcLeadPara",
+      "style": "body",
+      "text": "Josh Jebathilak, Managing Director, leads every AI governance engagement. He has led over 900 implementations across work platforms and AI systems."
+     },
+     {
+      "_key": "69cbf4fbf3df",
+      "_type": "vcLeadPara",
+      "style": "ink",
+      "text": "The consultant who scopes your engagement is the consultant who delivers it."
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "f1adadb574ee",
+    "_type": "vcCards",
+    "anchor": "use-cases",
+    "head": {
+     "_type": "vcHead",
+     "badge": "Use case catalogue",
+     "heading": "More AI *use cases.*",
+     "lead": "Every use case comes from a real Fruition client engagement, with the client’s name withheld."
+    },
+    "items": [
+     {
+      "_key": "4fb97e968660",
+      "_type": "vcItem",
+      "aiLabel": "AI step",
+      "aiNote": "AI categorisation tags incoming requests by type from email body (design, social, web, print, troubleshooting)",
+      "body": "A central support office served 40+ franchisees through shared inboxes with no ticketing, no clear ownership, no SLA or satisfaction measurement and no data on which franchises or request types drove workload.",
+      "tags": [
+       "Customer service",
+       "Marketing",
+       "Finance & procurement"
+      ],
+      "title": "Multi-brand recruitment franchise network (central support office)"
+     },
+     {
+      "_key": "34a0c1e29c6a",
+      "_type": "vcItem",
+      "aiLabel": "AI step",
+      "aiNote": "Emails to the aftercare inbox become tickets automatically, created with monday AI",
+      "body": "Post-handover defect and warranty requests came in by email and were tracked manually, with slow resolution, approvals and contractor coordination and little visibility of spend by trade or property.",
+      "tags": [
+       "Customer service",
+       "Operations & delivery",
+       "Finance & procurement"
+      ],
+      "title": "Residential builder and developer"
+     },
+     {
+      "_key": "d6ba0e60b751",
+      "_type": "vcItem",
+      "aiLabel": "AI step",
+      "aiNote": "AI categorises incoming requests into ticket categories",
+      "body": "Event planning and requests were spread across email and cluttered boards, with no central ticketing, inconsistent task tracking and little visibility of team workload.",
+      "tags": [
+       "Operations & delivery",
+       "Customer service",
+       "Marketing"
+      ],
+      "title": "Independent school events team"
+     }
+    ],
+    "layout": "uc",
+    "tone": "plain"
+   },
+   {
+    "_key": "cdab3f19a9cb",
+    "_type": "vcBooking",
+    "badge": "Book a time",
+    "calTitle": "Governance review call",
+    "heading": "Book an *AI governance review.*",
+    "lead": "30 minutes on how AI is used across your business, and where policy and controls should start."
+   },
+   {
+    "_key": "e49ab7d9ae67",
+    "_type": "vcFaq",
+    "badge": "FAQ",
+    "heading": "Frequently asked questions.",
+    "tabs": [
+     {
+      "_key": "94a97a80ce66",
+      "_type": "vcFaqTab",
+      "items": [
+       {
+        "_key": "e1bb0006dcdd",
+        "_ref": "faqItem-migrated-ai-consulting-governance-and-compliance-0",
+        "_type": "reference"
+       },
+       {
+        "_key": "fb286fdb04ce",
+        "_ref": "faqItem-migrated-ai-consulting-governance-and-compliance-1",
+        "_type": "reference"
+       },
+       {
+        "_key": "8c9652ca2b76",
+        "_ref": "faqItem-migrated-ai-consulting-governance-and-compliance-2",
+        "_type": "reference"
+       },
+       {
+        "_key": "73a16820a42a",
+        "_ref": "faqItem-migrated-ai-consulting-governance-and-compliance-3",
+        "_type": "reference"
+       },
+       {
+        "_key": "58e73e162b64",
+        "_ref": "faqItem-migrated-ai-consulting-governance-and-compliance-4",
+        "_type": "reference"
+       },
+       {
+        "_key": "934e6be88b9f",
+        "_ref": "faqItem-migrated-ai-consulting-0",
+        "_type": "reference"
+       },
+       {
+        "_key": "c95a5a98e316",
+        "_ref": "faqItem-migrated-ai-capability-assessment-0",
+        "_type": "reference"
+       },
+       {
+        "_key": "41f09225f85c",
+        "_ref": "faqItem-migrated-ai-consulting-rag-knowledge-systems-0",
+        "_type": "reference"
+       }
+      ],
+      "label": "FAQ"
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "62ec55818bf5",
+    "_type": "vcClosing",
+    "ctas": [
+     {
+      "_key": "df1da2ec6558",
+      "_type": "vcCta",
+      "arrow": true,
+      "href": "#book",
+      "label": "Book a governance review",
+      "style": "inverse"
+     }
+    ],
+    "heading": "Put guardrails *on your AI.*",
+    "lead": "Book a 30-minute call. We'll review how AI is used across your business and where governance should start."
+   }
+  ]
+ },
+ {
+  "_id": "vcPage-rag-knowledge-systems",
+  "sections": [
+   {
+    "_key": "051904eb9714",
+    "_type": "vcHero",
+    "art": {
+     "_type": "image",
+     "asset": {
+      "_ref": "image-1c7e99d7ead8d8a6b40b11eaec4e314aa838cfee-880x738-webp",
+      "_type": "reference"
+     }
+    },
+    "badge": "RAG & knowledge systems",
+    "ctas": [
+     {
+      "_key": "466c4ac5f7a1",
+      "_type": "vcCta",
+      "arrow": true,
+      "href": "#book",
+      "label": "Book a discovery call",
+      "style": "primary"
+     },
+     {
+      "_key": "14d253801092",
+      "_type": "vcCta",
+      "arrow": false,
+      "href": "#faq",
+      "label": "Common questions",
+      "style": "outline"
+     }
+    ],
+    "heading": "Make everything your company knows *answerable.*",
+    "lead": "We build retrieval-augmented generation systems across Australia, the UK, and the US: grounded answers over your documents, tickets, wikis, and CRM, with citations auditors can follow.",
+    "trustLabel": "Trusted by teams across 900+ implementations",
+    "trustLogos": [
+     {
+      "_key": "8bc5805becad",
+      "_type": "vcLogo",
+      "alt": "Telstra",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-3ce944e93a39095f012920864543d3f530f9b9c5-256x70-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "9ff4e1365353",
+      "_type": "vcLogo",
+      "alt": "Reserve Bank of Australia",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-b8e1d23457369bfb2313b3b60a8eaed2e4bdaac0-256x149-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "528a4b7f8d79",
+      "_type": "vcLogo",
+      "alt": "CSIRO",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-823f6dc8abe8b0b70e1513bed51cde439404802a-256x58-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "45126c85b76d",
+      "_type": "vcLogo",
+      "alt": "Transport for NSW",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-2324cc743fbd0053417f3a36c75f2d3c53fd605f-256x276-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "59d75203c86a",
+      "_type": "vcLogo",
+      "alt": "SBS",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-edb4724ca1068b15982821dda58a953101fa0890-256x174-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "81d5f54890fd",
+      "_type": "vcLogo",
+      "alt": "Specsavers",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-39cb56dea0198961626bca8e67b033333d087b21-256x97-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "8c711f72e246",
+      "_type": "vcLogo",
+      "alt": "Scania",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-047f2df0e0cf347a62252b375c9ef8e0cab23adf-256x69-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "367d4afcdc4e",
+      "_type": "vcLogo",
+      "alt": "Ticketek",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-f64ea1b48872c57f60c055aaf2917fade3cd645b-256x105-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "e6969225cbbb",
+      "_type": "vcLogo",
+      "alt": "Carsales",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-372bc135946df4f88c7e6345fe24bbc889a5e731-256x93-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "01234762650b",
+      "_type": "vcLogo",
+      "alt": "NRL",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-c686a1e0257d5c70a814f95250be2ba0b3d2485d-256x326-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "909aef8f131a",
+      "_type": "vcLogo",
+      "alt": "Daily Mail",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-ac1f6fa57e238a3d6a2e096cec487eaa77f5e4a0-256x52-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "6833aea348c7",
+      "_type": "vcLogo",
+      "alt": "Queensland Health",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-eebc3e940b76849a46eeb1d3cea6a62dcab5563b-256x71-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "cb84867c5e88",
+      "_type": "vcLogo",
+      "alt": "Ogilvy",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-4ab578cc2093dd926416cd1172552c0e764e3ff1-256x99-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "3d68f6e125eb",
+      "_type": "vcLogo",
+      "alt": "Tourism Australia",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-844e9b90c562ac493d089650c333775516d347c2-256x104-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "a1b66149287d",
+      "_type": "vcLogo",
+      "alt": "Tourism NT",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-cea2d13d84e513ec980cd6dc74e9a89e3f815413-256x96-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "50c01e8f3934",
+      "_type": "vcLogo",
+      "alt": "Vinnies",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-3cc21e7e74dfe873f3aa200da947788577bf1c6a-256x67-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "dbf4c9dfb0df",
+      "_type": "vcLogo",
+      "alt": "EVT",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-c9a4bdc120fc6cc57649d6d495aae100c20115da-256x94-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "62845f386681",
+      "_type": "vcLogo",
+      "alt": "Retail Food Group",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-7caff8a3d653fc17c51b8f554323428ed52c0f0b-256x125-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "fb56f0010c02",
+      "_type": "vcLogo",
+      "alt": "Patties Food Group",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-8f67b717a0ac1f9c04edf4ec97b60ef9ee501d15-256x143-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "7be893040aba",
+      "_type": "vcLogo",
+      "alt": "Kookaburra Sport",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-7f76fba60e588af17ff4dadc8a764d6b3c423e6b-256x74-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "af734effcd7f",
+      "_type": "vcLogo",
+      "alt": "Landcom",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-5f45ffe32b6480ff91e5a882e200f3c046839046-256x46-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "1a15df63a438",
+      "_type": "vcLogo",
+      "alt": "Athletics Australia",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-1a2afd23a3167f805758a9a8aedce7d645ea46f3-256x205-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "cb8007c49df2",
+      "_type": "vcLogo",
+      "alt": "VicHealth",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-e975c3ded402bab3b830d6e11ec8e786f0cbcc60-256x80-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "acfdc6b505fc",
+      "_type": "vcLogo",
+      "alt": "Hume Bank",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-1440c8a86520cc2b3f33d45b29d76078b1dbc9ad-256x44-png",
+        "_type": "reference"
+       }
+      }
+     }
+    ],
+    "variant": "ph"
+   },
+   {
+    "_key": "372760257c0d",
+    "_type": "vcLogos",
+    "gridClass": "ten",
+    "head": {
+     "_type": "vcHead",
+     "badge": "Platforms",
+     "heading": "We build on *every major AI platform.*",
+     "lead": "Certified across the models, clouds and work platforms your teams already use."
+    },
+    "logos": [
+     {
+      "_key": "9add6d221b8b",
+      "_type": "vcLogo",
+      "alt": "Anthropic Claude Partner Network",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-22427abb08ced2db62ca61fbf41998f7371cd8ed-253x80-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "c22b72e75256",
+      "_type": "vcLogo",
+      "alt": "OpenAI Select Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-d3cca438d824022b892882bd550422cc70a37c40-469x221-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "3c3010ecfca0",
+      "_type": "vcLogo",
+      "alt": "ElevenLabs Eleven Agents Certified Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-4a7514c3c3aa72f72cdd7096c832f18cf7c02fe7-1144x1133-svg",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "9cd2ec00dc82",
+      "_type": "vcLogo",
+      "alt": "Microsoft Copilot",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-ba0fde6940c67c492e97c21101f5ece252617235-956x225-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "24da18f0fd0e",
+      "_type": "vcLogo",
+      "alt": "Google Gemini",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-2701458b6496280434136a5d2ced8151d8c5a661-800x294-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "6cf746edd6a5",
+      "_type": "vcLogo",
+      "alt": "Google Cloud Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-2e1d55d3156180112209e070a7e9dcbdb85bf74a-200x90-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "998008f428fe",
+      "_type": "vcLogo",
+      "alt": "AWS Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-0f4f9a26332ba45f3ed48b1f517db5bc03c8fdd2-123x124-png",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "71c14a8495b9",
+      "_type": "vcLogo",
+      "alt": "n8n Certified Expert Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-f69be9721952f5e05ffcf234d223cfdb414e5360-600x600-png",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "f479082f537c",
+      "_type": "vcLogo",
+      "alt": "Make Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-b87b9dfb0343383eefa24d60300caa988b9bdec5-512x131-png",
+        "_type": "reference"
+       }
+      }
+     },
+     {
+      "_key": "02607b0e182e",
+      "_type": "vcLogo",
+      "alt": "HubSpot Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-45e61855ec5aff58260ed55a8cd5f91eaee5128e-1200x1194-png",
+        "_type": "reference"
+       }
+      },
+      "shape": "sq"
+     },
+     {
+      "_key": "2a74c9184748",
+      "_type": "vcLogo",
+      "alt": "monday.com Platinum Partner",
+      "image": {
+       "_type": "image",
+       "asset": {
+        "_ref": "image-f8884b26b1df478c718a6625ee989370c5afcfa2-400x136-png",
+        "_type": "reference"
+       }
+      }
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "1b14e8b17408",
+    "_type": "vcSteps",
+    "head": {
+     "_type": "vcHead",
+     "badge": "Our approach",
+     "heading": "Retrieval quality *decides everything.*",
+     "lead": "An answer is only as good as what the system finds, so we build the corpus, citations and evaluation first."
+    },
+    "items": [
+     {
+      "_key": "5d3fe924a3f2",
+      "_type": "vcStep",
+      "body": "Bad chunks beat good models every time. We audit, clean, and structure your content before a single embedding is generated.",
+      "bullets": [],
+      "n": "01",
+      "title": "Corpus before model"
+     },
+     {
+      "_key": "36dd1ac4dada",
+      "_type": "vcStep",
+      "body": "Every answer traces to source documents. In regulated industries this isn’t nice-to-have, it’s the requirement.",
+      "bullets": [],
+      "n": "02",
+      "title": "Citations as a feature"
+     },
+     {
+      "_key": "22d651f6f7b5",
+      "_type": "vcStep",
+      "body": "Golden question sets, retrieval precision metrics, and answer-quality scoring drive tuning: not vibes.",
+      "bullets": [],
+      "n": "03",
+      "title": "Evaluation-driven tuning"
+     }
+    ],
+    "layout": "steps",
+    "tone": "plain"
+   },
+   {
+    "_key": "fb39a8fd5431",
+    "_type": "vcCases",
+    "cases": [
+     {
+      "_key": "1c326bc9ea04",
+      "_ref": "vcCase-holyhead-towing",
+      "_type": "reference"
+     },
+     {
+      "_key": "211356107b41",
+      "_ref": "vcCase-hunters-contracts",
+      "_type": "reference"
+     }
+    ],
+    "head": {
+     "_type": "vcHead",
+     "badge": "Case studies",
+     "heading": "AI in *client builds.*",
+     "lead": "Two clients, and the AI step we are building into each."
+    },
+    "tone": "alt"
+   },
+   {
+    "_key": "99a65daf49c8",
+    "_type": "vcAudit",
+    "cta": {
+     "_type": "vcCta",
+     "arrow": true,
+     "href": "#book",
+     "label": "Review my knowledge base",
+     "style": "primary"
+    },
+    "heading": "Can your team find *answers in seconds?*",
+    "text": "A free 30-minute review of your documents, data and search.",
+    "tone": "plain"
+   },
+   {
+    "_key": "927d6c76409a",
+    "_type": "vcCards",
+    "head": {
+     "_type": "vcHead",
+     "badge": "System types",
+     "heading": "What we *build.*",
+     "lead": "Knowledge systems for your team, your customers and your document workflows, on the stack that fits."
+    },
+    "items": [
+     {
+      "_key": "e48d0d06393d",
+      "_type": "vcItem",
+      "body": "Grounded search over policies, wikis, and documentation: the ‘ask the company’ interface.",
+      "title": "Internal knowledge assistants"
+     },
+     {
+      "_key": "00f57b7412d1",
+      "_type": "vcItem",
+      "body": "Support deflection systems grounded in help content and resolved tickets, with confidence-gated responses.",
+      "title": "Customer-facing knowledge"
+     },
+     {
+      "_key": "4dc4311f7a21",
+      "_type": "vcItem",
+      "body": "Contract analysis, compliance review, and structured extraction over large document sets.",
+      "title": "Document intelligence pipelines"
+     },
+     {
+      "_key": "5ea0c306e3d7",
+      "_type": "vcItem",
+      "body": "Supabase pgvector, Vertex AI Search, Bedrock Knowledge Bases, or Azure AI Search: matched to your existing cloud posture.",
+      "title": "Stack options"
+     }
+    ],
+    "layout": "cards2",
+    "tone": "plain"
+   },
+   {
+    "_key": "84e1f6bcd686",
+    "_type": "vcProof",
+    "badge": "Client proof",
+    "ctas": [
+     {
+      "_key": "07da2df4ce74",
+      "_type": "vcCta",
+      "arrow": true,
+      "href": "#book",
+      "label": "Start your transformation",
+      "style": "primary"
+     }
+    ],
+    "heading": "What our customers *say about us.*",
+    "layout": "sticky",
+    "lead": "Operations and IT leaders on what changed after we mapped the process first.",
+    "quotes": [
+     {
+      "_key": "846ab3bd3910",
+      "_ref": "vcQuote-jade-wood-popology",
+      "_type": "reference"
+     },
+     {
+      "_key": "2c50d35ba74e",
+      "_ref": "vcQuote-emily-hill-tourism-northern-territory",
+      "_type": "reference"
+     },
+     {
+      "_key": "8e2570d3ffb8",
+      "_ref": "vcQuote-allie-swindlehurst-falkbuilt",
+      "_type": "reference"
+     },
+     {
+      "_key": "47b4f22b7251",
+      "_ref": "vcQuote-mairhead-mckinley-givergy",
+      "_type": "reference"
+     },
+     {
+      "_key": "3237f1124b13",
+      "_ref": "vcQuote-jason-doan-holt-cat",
+      "_type": "reference"
+     },
+     {
+      "_key": "955653883125",
+      "_ref": "vcQuote-brandon-lee-horridge-bl-air-conditioning",
+      "_type": "reference"
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "35984955148b",
+    "_type": "vcProducts",
+    "head": {
+     "_type": "vcHead",
+     "badge": "In the product",
+     "heading": "Answers from *your own knowledge.*",
+     "lead": "Two steps in connecting an assistant to company knowledge."
+    },
+    "items": [
+     {
+      "_key": "39b01fef2a0b",
+      "_type": "vcItem",
+      "body": "SharePoint, OneDrive, websites, Dataverse, Salesforce and ServiceNow added as knowledge for one assistant.",
+      "image": {
+       "_type": "image",
+       "alt": "Connect your sources",
+       "asset": {
+        "_ref": "image-178ef427433e14a5ea93c5e94d3e9e0a5d00d4af-1040x679-png",
+        "_type": "reference"
+       }
+      },
+      "title": "Connect your sources"
+     },
+     {
+      "_key": "a1aefd381866",
+      "_type": "vcItem",
+      "body": "The sources an assistant should draw on, suggested from what the organisation already stores.",
+      "image": {
+       "_type": "image",
+       "alt": "Suggested knowledge",
+       "asset": {
+        "_ref": "image-032de8ca5a25da4a2b5e77144d73923bc7105e99-1092x795-png",
+        "_type": "reference"
+       }
+      },
+      "title": "Suggested knowledge"
+     }
+    ],
+    "tone": "plain"
+   },
+   {
+    "_key": "ab5dea98e383",
+    "_type": "vcPractitioners",
+    "paragraphs": [
+     {
+      "_key": "6eea2d3a5d29",
+      "_type": "vcLeadPara",
+      "style": "body",
+      "text": "Josh Jebathilak, Managing Director, leads every knowledge system build. He has led over 900 implementations across work platforms and AI systems."
+     },
+     {
+      "_key": "5e1cb60932ff",
+      "_type": "vcLeadPara",
+      "style": "ink",
+      "text": "The consultant who scopes your engagement is the consultant who delivers it."
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "002566d3916a",
+    "_type": "vcCards",
+    "anchor": "use-cases",
+    "head": {
+     "_type": "vcHead",
+     "badge": "Use case catalogue",
+     "heading": "More AI *use cases.*",
+     "lead": "Every use case comes from a real Fruition client engagement, with the client’s name withheld."
+    },
+    "items": [
+     {
+      "_key": "ac97e3948c8d",
+      "_type": "vcItem",
+      "aiLabel": "AI step",
+      "aiNote": "AI columns extract drawing numbers and key data from PDFs, quotes and drawings and classify/assign approvals",
+      "body": "A growing engineering and fabrication business had an over-complicated monday.com setup with dozens of automations on one board, manual handoffs from the CRM, paper QA forms and several overlapping form apps.",
+      "tags": [
+       "Sales & CRM",
+       "Operations & delivery",
+       "IT & engineering"
+      ],
+      "title": "Industrial fluid-systems distributor and fabricator"
+     },
+     {
+      "_key": "4e3601585bfb",
+      "_type": "vcItem",
+      "aiLabel": "AI step",
+      "aiNote": "AI email summaries on client threads",
+      "body": "Leads were run from a shared inbox and spreadsheets with quotes in a separate system, so follow-ups and quote status were fragmented across email, Excel and other tools.",
+      "tags": [
+       "Sales & CRM"
+      ],
+      "title": "Promotional textiles supplier"
+     },
+     {
+      "_key": "18e090012be1",
+      "_type": "vcItem",
+      "aiLabel": "AI step",
+      "aiNote": "AI categorises incoming requests into ticket categories",
+      "body": "Event planning and requests were spread across email and cluttered boards, with no central ticketing, inconsistent task tracking and little visibility of team workload.",
+      "tags": [
+       "Operations & delivery",
+       "Customer service",
+       "Marketing"
+      ],
+      "title": "Independent school events team"
+     }
+    ],
+    "layout": "uc",
+    "tone": "plain"
+   },
+   {
+    "_key": "cad1ba270753",
+    "_type": "vcBooking",
+    "badge": "Book a time",
+    "calTitle": "Knowledge system call",
+    "heading": "Scope your *knowledge system.*",
+    "lead": "30 minutes on your documents, data and access rules, and what a trustworthy assistant needs."
+   },
+   {
+    "_key": "b0566f58cc78",
+    "_type": "vcFaq",
+    "badge": "FAQ",
+    "heading": "Frequently asked questions.",
+    "tabs": [
+     {
+      "_key": "aaa7a9d18089",
+      "_type": "vcFaqTab",
+      "items": [
+       {
+        "_key": "6e73580caa49",
+        "_ref": "faqItem-migrated-ai-consulting-rag-knowledge-systems-0",
+        "_type": "reference"
+       },
+       {
+        "_key": "e23eca0104ab",
+        "_ref": "faqItem-migrated-ai-consulting-rag-knowledge-systems-1",
+        "_type": "reference"
+       },
+       {
+        "_key": "c2ac41266cdf",
+        "_ref": "faqItem-migrated-ai-consulting-rag-knowledge-systems-2",
+        "_type": "reference"
+       },
+       {
+        "_key": "c94b8c93701d",
+        "_ref": "faqItem-migrated-ai-consulting-rag-knowledge-systems-3",
+        "_type": "reference"
+       },
+       {
+        "_key": "17a4c52cb19d",
+        "_ref": "faqItem-migrated-ai-consulting-rag-knowledge-systems-4",
+        "_type": "reference"
+       },
+       {
+        "_key": "eef79bebc186",
+        "_ref": "faqItem-migrated-ai-consulting-agent-development-0",
+        "_type": "reference"
+       },
+       {
+        "_key": "baccefd7c305",
+        "_ref": "faqItem-migrated-ai-consulting-governance-and-compliance-0",
+        "_type": "reference"
+       },
+       {
+        "_key": "6c41348ad59e",
+        "_ref": "faqItem-migrated-ai-consulting-0",
+        "_type": "reference"
+       }
+      ],
+      "label": "FAQ"
+     }
+    ],
+    "tone": "alt"
+   },
+   {
+    "_key": "a9f8bd6acbfc",
+    "_type": "vcClosing",
+    "badge": "Next step",
+    "ctas": [
+     {
+      "_key": "4bfa4debbcb8",
+      "_type": "vcCta",
+      "arrow": true,
+      "href": "#book",
+      "label": "Scope a knowledge system",
+      "style": "inverse"
+     }
+    ],
+    "heading": "Make your knowledge *answerable.*",
+    "lead": "Book a 30-minute call. We'll look at your documents and data and scope an assistant your team can trust."
+   }
+  ]
+ }
+]
