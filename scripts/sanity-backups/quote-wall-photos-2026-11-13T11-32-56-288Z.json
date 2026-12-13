@@ -1,0 +1,389 @@
+{
+  "quotes": [
+    {
+      "_id": "vcQuote-anthony-d-agostino-true-steel-frames",
+      "name": "Anthony D'Agostino",
+      "org": "True Steel Frames",
+      "photo": null
+    },
+    {
+      "_id": "vcQuote-anthony-rowson",
+      "name": "Anthony Rowson",
+      "org": "",
+      "photo": null
+    },
+    {
+      "_id": "vcQuote-bianca-genesio-g8-education",
+      "name": "Bianca Genesio",
+      "org": "G8 Education",
+      "photo": null
+    },
+    {
+      "_id": "vcQuote-brad-cannon-monday-com",
+      "name": "Brad Cannon",
+      "org": "monday.com",
+      "photo": null
+    },
+    {
+      "_id": "vcQuote-luke-reddin-clean-power-australia",
+      "name": "Luke Reddin",
+      "org": "Clean Power Australia",
+      "photo": null
+    },
+    {
+      "_id": "vcQuote-luke-reddin-clean-power-australia-c110e8",
+      "name": "Luke Reddin",
+      "org": "Clean Power Australia",
+      "photo": null
+    },
+    {
+      "_id": "vcQuote-ron-amaram-risk-2-solutions",
+      "name": "Ron Amaram",
+      "org": "Risk 2 Solutions",
+      "photo": null
+    },
+    {
+      "_id": "vcQuote-ron-amaram-risk-2-solutions-66e3e5",
+      "name": "Ron Amaram",
+      "org": "Risk 2 Solutions",
+      "photo": null
+    },
+    {
+      "_id": "vcQuote-tedd-long-mcag-inc",
+      "name": "Tedd Long",
+      "org": "MCAG Inc.",
+      "photo": null
+    }
+  ],
+  "page": [
+    {
+      "_id": "vcPage-customer-testimonials",
+      "sections": [
+        {
+          "_key": "c7d997063d96",
+          "_type": "vcHero",
+          "art": {
+            "_type": "image",
+            "asset": {
+              "_ref": "image-afb7fa46f09396101b7c1575254367262ac38a4d-880x710-webp",
+              "_type": "reference"
+            }
+          },
+          "badge": "Customer stories",
+          "ctas": [
+            {
+              "_key": "aaac830b0b11",
+              "_type": "vcCta",
+              "arrow": true,
+              "href": "#book",
+              "label": "Schedule a Consultation",
+              "style": "primary"
+            },
+            {
+              "_key": "ddd9241259c5",
+              "_type": "vcCta",
+              "arrow": false,
+              "href": "#book",
+              "label": "Get Started with monday.com",
+              "style": "outline"
+            }
+          ],
+          "heading": "Customer stories and *case studies*",
+          "lead": "Read what Fruition's clients say in their own words, then see how the work was done in our verified case studies. Filter by industry or platform to find a team like yours.",
+          "stats": [
+            {
+              "_key": "6f57ad30466a",
+              "_type": "vcStat",
+              "label": "Implementations as a Platinum monday.com partner.",
+              "value": "900*+*"
+            },
+            {
+              "_key": "0ce4dc4e5c34",
+              "_type": "vcStat",
+              "label": "Hours of manual data entry eliminated.",
+              "value": "10,000*+*"
+            },
+            {
+              "_key": "3ce3a4ae118a",
+              "_type": "vcStat",
+              "label": "Custom workspaces deployed.",
+              "value": "150*+*"
+            },
+            {
+              "_key": "5255c156e30b",
+              "_type": "vcStat",
+              "label": "Verified client implementations.",
+              "value": "8"
+            }
+          ]
+        },
+        {
+          "_key": "879943325a95",
+          "_type": "vcStories",
+          "countText": "Showing {shown} of {total} success stories",
+          "filterLabel": "Filter by solution",
+          "head": {
+            "_type": "vcHead",
+            "badge": "Case studies",
+            "heading": "Case *studies*",
+            "lead": "Eight verified client implementations, with the problem, the build and the result."
+          },
+          "stories": [
+            {
+              "_key": "b424a8950eee",
+              "_ref": "vcStory-risk-2-solution",
+              "_type": "reference"
+            },
+            {
+              "_key": "bfabfac699cd",
+              "_ref": "vcStory-givergy",
+              "_type": "reference"
+            },
+            {
+              "_key": "b3f3a811db83",
+              "_ref": "vcStory-bl-air",
+              "_type": "reference"
+            },
+            {
+              "_key": "e50f2c630abc",
+              "_ref": "vcStory-popology",
+              "_type": "reference"
+            },
+            {
+              "_key": "cec4171fce1d",
+              "_ref": "vcStory-promotify-canada",
+              "_type": "reference"
+            },
+            {
+              "_key": "8efb4c1e6491",
+              "_ref": "vcStory-hvac",
+              "_type": "reference"
+            },
+            {
+              "_key": "59004697b481",
+              "_ref": "vcStory-tourism-nt",
+              "_type": "reference"
+            },
+            {
+              "_key": "920603b5a43c",
+              "_ref": "vcStory-clsq",
+              "_type": "reference"
+            }
+          ],
+          "tone": "alt"
+        },
+        {
+          "_key": "03b0eede15b4",
+          "_type": "vcProof",
+          "badge": "In their words",
+          "filters": [
+            {
+              "_key": "fcc80e76fbd4",
+              "_type": "vcQuoteFilter",
+              "key": "",
+              "label": "All"
+            },
+            {
+              "_key": "30731a3dda6a",
+              "_type": "vcQuoteFilter",
+              "key": "CONSTRUCTION",
+              "label": "Construction"
+            },
+            {
+              "_key": "774ed3331e23",
+              "_type": "vcQuoteFilter",
+              "key": "MONDAY CRM",
+              "label": "monday CRM"
+            },
+            {
+              "_key": "70dfe0921baa",
+              "_type": "vcQuoteFilter",
+              "key": "MONDAY DEV",
+              "label": "monday Dev"
+            },
+            {
+              "_key": "85c19b36a392",
+              "_type": "vcQuoteFilter",
+              "key": "MONDAY WORK MANAGEMENT",
+              "label": "monday Work Management"
+            }
+          ],
+          "heading": "What our *clients say*",
+          "layout": "sticky",
+          "quotes": [
+            {
+              "_key": "1a086cdd1967",
+              "_ref": "vcQuote-jade-wood-popology-17696c",
+              "_type": "reference"
+            },
+            {
+              "_key": "18f439b69ba0",
+              "_ref": "vcQuote-jason-doan-holt-cat-8ba0a0",
+              "_type": "reference"
+            },
+            {
+              "_key": "f34df201238a",
+              "_ref": "vcQuote-mairhead-mckinley-givergy-292b91",
+              "_type": "reference"
+            },
+            {
+              "_key": "2d44b1a9593b",
+              "_ref": "vcQuote-allie-swindlehurst-falkbuilt-56a311",
+              "_type": "reference"
+            },
+            {
+              "_key": "f48de326447b",
+              "_ref": "vcQuote-emily-hill-tourism-northern-territory-e20f3c",
+              "_type": "reference"
+            },
+            {
+              "_key": "d951f11f6c35",
+              "_ref": "vcQuote-brandon-lee-horridge-bl-air-conditioning-1d124e",
+              "_type": "reference"
+            },
+            {
+              "_key": "22456be568fa",
+              "_ref": "vcQuote-ron-amaram-risk-2-solutions",
+              "_type": "reference"
+            },
+            {
+              "_key": "529995a3adff",
+              "_ref": "vcQuote-lorenzo-tejada-orrell-clsq",
+              "_type": "reference"
+            },
+            {
+              "_key": "0c71bdbd7730",
+              "_ref": "vcQuote-jemma-ryan",
+              "_type": "reference"
+            },
+            {
+              "_key": "5ffaa23d0e91",
+              "_ref": "vcQuote-teddy-mangion",
+              "_type": "reference"
+            },
+            {
+              "_key": "07798abe4e21",
+              "_ref": "vcQuote-anthony-rowson",
+              "_type": "reference"
+            },
+            {
+              "_key": "2e57e419580c",
+              "_ref": "vcQuote-kerrie-e",
+              "_type": "reference"
+            },
+            {
+              "_key": "18aed7fa4698",
+              "_ref": "vcQuote-tedd-long-mcag-inc",
+              "_type": "reference"
+            },
+            {
+              "_key": "a5be022a7340",
+              "_ref": "vcQuote-louis-stenmark-windfall-bio",
+              "_type": "reference"
+            },
+            {
+              "_key": "c03a0aed7a54",
+              "_ref": "vcQuote-luke-reddin-clean-power-australia",
+              "_type": "reference"
+            },
+            {
+              "_key": "a38b51fbf8a5",
+              "_ref": "vcQuote-brad-cannon-monday-com",
+              "_type": "reference"
+            },
+            {
+              "_key": "0c47f121a5aa",
+              "_ref": "vcQuote-bianca-genesio-g8-education",
+              "_type": "reference"
+            },
+            {
+              "_key": "9f8536c2e060",
+              "_ref": "vcQuote-anthony-d-agostino-true-steel-frames",
+              "_type": "reference"
+            }
+          ],
+          "tone": "plain"
+        },
+        {
+          "_key": "0ba16168405a",
+          "_type": "vcBooking",
+          "badge": "Book a time",
+          "heading": "Schedule Your Personalised Demo With An *Implementation Expert*",
+          "lead": "Schedule a demo with our monday.com implementation consultants to discover how monday.com can be customised for your business."
+        },
+        {
+          "_key": "b054493e4dfa",
+          "_type": "vcFaq",
+          "badge": "FAQ",
+          "heading": "Case studies, *answered.*",
+          "tabs": [
+            {
+              "_key": "eaa8b88184cd",
+              "_type": "vcFaqTab",
+              "items": [
+                {
+                  "_key": "eb4e1b801922",
+                  "_ref": "faqItem-vc-d9d8cdebb2",
+                  "_type": "reference"
+                },
+                {
+                  "_key": "4c2bdda4ff2d",
+                  "_ref": "faqItem-vc-ce12f8d9de",
+                  "_type": "reference"
+                },
+                {
+                  "_key": "8cbf974b3d6c",
+                  "_ref": "faqItem-vc-0472d5f3c0",
+                  "_type": "reference"
+                },
+                {
+                  "_key": "198b3f414c59",
+                  "_ref": "faqItem-vc-332a6d58dc",
+                  "_type": "reference"
+                },
+                {
+                  "_key": "832d32140be3",
+                  "_ref": "faqItem-vc-21b31e09ef",
+                  "_type": "reference"
+                },
+                {
+                  "_key": "6df8e0734580",
+                  "_ref": "faqItem-vc-bd968b1ea1",
+                  "_type": "reference"
+                },
+                {
+                  "_key": "f2defd697e8f",
+                  "_ref": "faqItem-vc-9ee10e4212",
+                  "_type": "reference"
+                },
+                {
+                  "_key": "acc67c88d8ec",
+                  "_ref": "faqItem-vc-5b0a04f03f",
+                  "_type": "reference"
+                }
+              ],
+              "label": "FAQ"
+            }
+          ],
+          "tone": "plain"
+        },
+        {
+          "_key": "dade3ed9e329",
+          "_type": "vcClosing",
+          "badge": "Next step",
+          "ctas": [
+            {
+              "_key": "a46922d1b281",
+              "_type": "vcCta",
+              "arrow": true,
+              "href": "#book",
+              "label": "Schedule a Consultation",
+              "style": "inverse"
+            }
+          ],
+          "heading": "Discover how much *your platforms can do* for your team."
+        }
+      ]
+    }
+  ]
+}
