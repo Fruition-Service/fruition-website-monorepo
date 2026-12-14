@@ -9,6 +9,11 @@ import { RETIRED_MONDAY_DESTINATION, RETIRED_MONDAY_PATHS } from "./src/lib/reti
 // src/redirects.ts is auto-generated from the migration import — add new
 // entries here instead. Placed BEFORE wixRedirects so audits override.
 const auditRedirects: Redirect[] = [
+  // Bare region roots were never pages and used to 404 (only the ad landing pages under them
+  // exist), so each points at the region's monday-partner ad landing page.
+  { source: "/us", destination: "/us/monday-partner", permanent: true },
+  { source: "/uk", destination: "/uk/monday-partner", permanent: true },
+  { source: "/au", destination: "/au/monday-partner", permanent: true },
   // ── Consolidations (July 2026 traffic audit) ──
   // Case-study hub folded into the ranked client-stories library.
   { source: "/case-studies", destination: "/customer-testimonials#case-studies", permanent: true },
