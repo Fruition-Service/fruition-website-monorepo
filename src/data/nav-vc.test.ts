@@ -67,7 +67,7 @@ describe('Version C menu and footer data', () => {
 
   it('keeps the footer to the five approved columns', () => {
     expect(FOOTER_VC_COLUMNS.map((c) => c.heading)).toEqual(['Services', 'Partnership', 'Industries', 'Locations', 'Company'])
-    expect(FOOTER_VC_SOCIALS.map((s) => s.row)).toEqual([1, 1, 1, 1, 1, 1, 1, 2, 2])
+    expect(FOOTER_VC_SOCIALS.map((s) => s.row)).toEqual([1, 1, 1, 1, 1, 1, 1, 1, 2, 2])
   })
 
   it('uses no em or en dashes anywhere in the copy', () => {
