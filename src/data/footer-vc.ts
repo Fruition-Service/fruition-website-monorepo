@@ -144,6 +144,7 @@ export const FOOTER_VC_SOCIALS: FooterVcSocial[] = [
   { label: 'X', href: 'https://x.com/Fruitionservic', row: 1, icon: 'social-x' },
   { label: 'Reddit', href: 'https://reddit.com/user/Professional_Act2302', row: 1, icon: 'social-reddit' },
   { label: 'Pinterest', href: 'https://pinterest.com/fruitionservice', row: 1, icon: 'social-pinterest' },
+  { label: 'GitHub', href: 'https://github.com/Fruition-Service', row: 1, icon: 'social-github' },
   { label: 'WhatsApp', href: 'https://wa.me/61435520959', row: 2, icon: 'social-whatsapp' },
   { label: 'Email', href: 'mailto:contact@fruitionservices.io', row: 2, icon: 'social-email' },
 ]
