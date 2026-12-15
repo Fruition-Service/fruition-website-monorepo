@@ -12,6 +12,7 @@ import { withEditNotice } from "@/lib/landingPageEditNotice"
 import { OAIQ_LANDING_HEAD } from "@/lib/openaiPixel"
 import { CLARITY_LANDING_HEAD } from "@/lib/clarity"
 import { currencyScript, pageHasPrice, REGION_CURRENCY, withCurrencyFooter } from "@/lib/currency/inline"
+import { FREE_EMAIL_DOMAINS, WORK_EMAIL_MESSAGE } from "@/lib/workEmail"
 import { bandCopy, renderAuditBand, renderClosingBand, renderSocialRow } from "@/lib/landingPageBands"
 
 /**
@@ -143,15 +144,24 @@ function calendlyEmbed(url: string): string {
  * everything other than the identity fields travels in `fields`, with phone under
  * "Phone" — the key the monday sink reads for its phone column.
  */
-function leadFormScript(source: string): string {
+function leadFormScript(source: string, bookingUrl: string): string {
   return `<script>
 (function(){
   var SOURCE=${JSON.stringify(source)};
+  var BOOKING=${JSON.stringify(bookingUrl)};
+  var FREE=${JSON.stringify(FREE_EMAIL_DOMAINS)};
+  var FREE_MSG=${JSON.stringify(WORK_EMAIL_MESSAGE)};
   var forms=document.querySelectorAll('form');
   forms.forEach(function(f){
     if((f.getAttribute('action')||'')!=='#')return;
     f.addEventListener('submit',function(e){
       e.preventDefault();
+      var em=f.querySelector('input[name=email]');
+      if(em&&f.hasAttribute('data-work-email')){
+        var dom=String(em.value).trim().toLowerCase().split('@').pop();
+        em.setCustomValidity(FREE.indexOf(dom)>-1?FREE_MSG:'');
+        if(!em.dataset.wired){em.dataset.wired='1';em.addEventListener('input',function(){em.setCustomValidity('');});}
+      }
       if(f.reportValidity&&!f.reportValidity())return;
       var btn=f.querySelector('button[type=submit],button:not([type])');
       var original=btn?btn.textContent:'';
@@ -178,15 +188,44 @@ function leadFormScript(source: string): string {
           if(!j.spam)try{(window.dataLayer=window.dataLayer||[]).push({event:'generate_lead',form_source:SOURCE,page_path:location.pathname});}catch(_){}
           if(!j.spam)try{if(window.clarity){clarity('event','enquiry_submitted');clarity('set','form_source',SOURCE);}}catch(_){}
           if(!j.spam)try{if(window.fruitionOpenAiLead)window.fruitionOpenAiLead();}catch(_){}
-          f.innerHTML='<div style="text-align:center;padding:18px 0"><div style="font-size:34px;line-height:1">\\u2713</div><h3 style="margin:10px 0 6px;font-size:19px">Request received</h3><p style="font-size:14px;opacity:.75;line-height:1.5">Thanks, a consultant will be in touch within one business day.</p></div>';
+          if(f.hasAttribute('data-book-redirect')){
+            var q='name='+encodeURIComponent(data.name||'')+'&email='+encodeURIComponent(data.email||'');
+            setTimeout(function(){location.href=BOOKING+(BOOKING.indexOf('?')>-1?'&':'?')+q+'&hide_gdpr_banner=1';},700);
+          }
+          f.innerHTML='<div style="text-align:center;padding:18px 0"><div style="font-size:34px;line-height:1">\\u2713</div><h3 style="margin:10px 0 6px;font-size:19px">Request received</h3><p style="font-size:14px;opacity:.75;line-height:1.5">Thanks, a consultant will be in touch within one business day.'+(f.hasAttribute('data-book-redirect')?' Taking you to the calendar to pick a time\\u2026':'')+'</p></div>';
         })
-        .catch(function(){
+        .catch(function(err){
           if(btn){btn.disabled=false;btn.textContent=original;}
+          if(err&&err.message===FREE_MSG){alert(FREE_MSG);return;}
           alert('Sorry, something went wrong sending your request. Please email hello@fruitionservices.io instead.');
         });
     });
   });
 })();
+</script>`
+}
+
+/**
+ * A/B test of the hero headline (monday 2937599978). A page opts in with a
+ * data-ab-b attribute on its h1 holding the B wording. Half of visitors get B,
+ * chosen once and kept in localStorage so a return visit sees the same text.
+ * The variant goes to the dataLayer (ab_variant) and to Clarity as a tag, so
+ * GA4, Google Ads and Clarity can split form and booking conversions by it.
+ */
+function abTestScript(source: string): string {
+  return `<script>
+(function(){try{
+  var h=document.querySelector('h1[data-ab-b]');
+  if(!h)return;
+  var key='fru_ab_'+${JSON.stringify(source)},v=null;
+  try{v=localStorage.getItem(key);}catch(_){}
+  if(v!=='a'&&v!=='b'){v=Math.random()<0.5?'a':'b';try{localStorage.setItem(key,v);}catch(_){}}
+  if(v==='b')h.innerHTML=h.getAttribute('data-ab-b');
+  (window.dataLayer=window.dataLayer||[]).push({event:'ab_variant',ab_test:'hero_headline',ab_variant:v,form_source:${JSON.stringify(source)}});
+  try{if(window.clarity)clarity('set','hero_headline',v);}catch(_){}
+  var inputs=document.querySelectorAll('form input[name=utm_term]');
+  if(inputs.length){var hv=document.createElement('input');hv.type='hidden';hv.name='ab_variant';hv.value=v;inputs[0].form.appendChild(hv);}
+}catch(_){}})();
 </script>`
 }
 
@@ -531,7 +570,7 @@ export function withLandingPageTracking(
   out = out.replace(/<body([^>]*)>/i, (m) => `${m}\n${GTM_BODY}`)
   out = out.replace(CALENDLY_PLACEHOLDER, calendlyEmbed(REGION_BOOKING[region].calendlyUrl))
   if (!out.includes("/api/leads")) {
-    out = out.replace(/<\/body>/i, `${leadFormScript(source)}\n</body>`)
+    out = out.replace(/<\/body>/i, `${leadFormScript(source, REGION_BOOKING[region].calendlyUrl)}\n${abTestScript(source)}\n</body>`)
   }
   return out
 }

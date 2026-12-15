@@ -49,7 +49,7 @@ ${LP_FONTS}
 <div class="wrap">
 <div>
 <div class="eyebrow">monday.com Platinum Partner</div>
-<h1>Your monday.com <em>Platinum Partner</em> in Australia</h1>
+<h1 data-ab-b="Stop chasing updates. Run your work in <em>one place</em>">Get your team running on <em>monday.com</em> in 2-4 weeks</h1>
 <p class="sub">Fixed-fee monday.com consulting, CRM builds, integrations and training, scoped by a certified Australian consultant and live in 2-4 weeks, not months.</p>
 <ul class="ticks">
 <li>Fixed quote agreed before any build starts, no hourly surprises</li>
@@ -58,32 +58,22 @@ ${LP_FONTS}
 <li>Australian delivery team, AEST/AEDT and AWST hours, on-site in five cities</li>
 </ul>
 <div class="badges">
-<span class="badge">monday.com Platinum Partner</span>
-<span class="badge">Advanced Delivery Partner</span>
+<img class="pbadge" src="/images/partner-platinum.png" alt="monday.com Platinum Partner" width="129" height="44">
+<img class="pbadge" src="/images/partner-advanced-delivery.png" alt="monday.com Advanced Delivery Partner" width="129" height="44">
 <span class="badge">900+ implementations</span>
 <span class="badge">NSW Gov ICT Scheme, Advanced supplier</span>
 </div>
 </div>
 
-<form class="formcard" id="lead" method="POST" action="#"><!-- FORM-WEBHOOK: Edward -->
+<form class="formcard" id="lead" method="POST" action="#" data-work-email data-book-redirect><!-- FORM-WEBHOOK: Edward -->
 <h2>Get your fixed-fee quote</h2>
 <p class="fsub">An Australian consultant replies within one business day.</p>
 <label for="f-name">Full name</label>
 <input id="f-name" name="name" type="text" autocomplete="name" required>
 <label for="f-email">Work email</label>
 <input id="f-email" name="email" type="email" autocomplete="email" required>
-<label for="f-phone">Phone</label>
+<label for="f-phone">Phone (optional)</label>
 <input id="f-phone" name="phone" type="tel" autocomplete="tel">
-<label for="f-company">Company</label>
-<input id="f-company" name="company" type="text" autocomplete="organization" required>
-<label for="f-need">What do you need?</label>
-<select id="f-need" name="need">
-<option>New monday.com implementation</option>
-<option>monday CRM build / migration</option>
-<option>Integrations &amp; automation</option>
-<option>Training &amp; adoption</option>
-<option>Rescue / optimise an existing setup</option>
-</select>
 <input type="hidden" name="gclid" id="f-gclid">
 <input type="hidden" name="utm_campaign" id="f-utmc">
 <input type="hidden" name="utm_term" id="f-utmt">

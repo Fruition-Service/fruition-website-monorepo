@@ -40,7 +40,7 @@ describe("withLandingPageTracking", () => {
     const okCheck = out.indexOf("if(!j.ok)throw")
     expect(okCheck).toBeGreaterThan(-1)
     expect(out.indexOf(guarded)).toBeGreaterThan(okCheck)
-    expect(out.indexOf(guarded)).toBeLessThan(out.indexOf(".catch(function(){", okCheck))
+    expect(out.indexOf(guarded)).toBeLessThan(out.indexOf(".catch(function(", okCheck))
   })
 
   it("loads Clarity in head behind the live-host and consent gates", () => {

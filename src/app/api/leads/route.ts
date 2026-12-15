@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+import { isFreeEmail, WORK_EMAIL_MESSAGE, WORK_EMAIL_SOURCES } from "@/lib/workEmail"
 import { notifySlack, pushToMonday, type LeadPayload } from "@/lib/leadNotify"
 
 export const runtime = "nodejs"
@@ -38,6 +39,10 @@ export async function POST(req: Request) {
   if (!name) return NextResponse.json({ ok: false, error: "Name is required." }, { status: 400 })
   if (!EMAIL_RE.test(email)) {
     return NextResponse.json({ ok: false, error: "A valid email is required." }, { status: 400 })
+  }
+
+  if (p.source && WORK_EMAIL_SOURCES.has(p.source) && isFreeEmail(email)) {
+    return NextResponse.json({ ok: false, error: WORK_EMAIL_MESSAGE }, { status: 400 })
   }
 
   const clean: LeadPayload = {
