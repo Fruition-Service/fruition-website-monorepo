@@ -55,7 +55,7 @@ ${LP_FONTS}
 </ul>
 <div class="badges">
 <img class="badge-img" src="/images/partner-badges/monday.webp" alt="monday.com Platinum Partner" width="387" height="132">
-<span class="badge">900+ implementations</span>
+<span class="badge-stat">900+ implementations</span>
 <span class="badge">2026 Rising Star awards</span>
 </div>
 </div>

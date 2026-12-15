@@ -47,7 +47,7 @@ ${LP_FONTS}
 </ul>
 <div class="badges">
 <span class="badge">AI Implementation Partner</span>
-<span class="badge">900+ systems delivered</span>
+<span class="badge-stat">900+ systems delivered</span>
 <span class="badge">Fixed-fee delivery</span>
 </div>
 </div>

@@ -47,7 +47,7 @@ ${LP_FONTS}
 </ul>
 <div class="badges">
 <span class="badge">HubSpot Solutions Partner</span>
-<span class="badge">900+ implementations</span>
+<span class="badge-stat">900+ implementations</span>
 <span class="badge">Fixed-fee delivery</span>
 </div>
 </div>
