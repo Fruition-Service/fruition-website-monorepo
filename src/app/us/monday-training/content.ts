@@ -37,7 +37,7 @@ ${LP_FONTS}
 <div class="wrap">
 <div>
 <div class="eyebrow">monday.com Platinum Partner</div>
-<h1><em>monday.com Training</em> for your team</h1>
+<h1 data-ab-b="Turn monday.com into the tool your team <em>actually uses</em>">Get your whole team <em>using monday.com</em>, not just logging in</h1>
 <p class="sub">Admin and end-user training delivered on your own boards by certified consultants, not generic demos, with champion programs that make adoption stick.</p>
 <ul class="ticks">
 <li>Training on your boards, not a demo account</li>
@@ -46,31 +46,21 @@ ${LP_FONTS}
 <li>monday AI enablement included where you're ready</li>
 </ul>
 <div class="badges">
-<span class="badge">monday.com Platinum Partner</span>
-<span class="badge">Advanced Delivery Partner</span>
+<img class="pbadge" src="/images/partner-platinum.png" alt="monday.com Platinum Partner" width="129" height="44">
+<img class="pbadge" src="/images/partner-advanced-delivery.png" alt="monday.com Advanced Delivery Partner" width="129" height="44">
 <span class="badge">900+ implementations</span>
 <span class="badge">New York office</span>
 </div>
 </div>
-<form class="formcard" id="lead" method="POST" action="#"><!-- FORM-WEBHOOK: Edward -->
+<form class="formcard" id="lead" method="POST" action="#" data-work-email data-book-redirect><!-- FORM-WEBHOOK: Edward -->
 <h2>Get your fixed-fee quote</h2>
 <p class="fsub">A US consultant replies within one business day.</p>
 <label for="f-name">Full name</label>
 <input id="f-name" name="name" type="text" autocomplete="name" required>
 <label for="f-email">Work email</label>
 <input id="f-email" name="email" type="email" autocomplete="email" required>
-<label for="f-phone">Phone</label>
+<label for="f-phone">Phone (optional)</label>
 <input id="f-phone" name="phone" type="tel" autocomplete="tel">
-<label for="f-company">Company</label>
-<input id="f-company" name="company" type="text" autocomplete="organization" required>
-<label for="f-need">What do you need?</label>
-<select id="f-need" name="need">
-<option>Admin training</option>
-<option>End-user / team training</option>
-<option>Champion program</option>
-<option>monday AI enablement</option>
-<option>New implementation + training</option>
-</select>
 <input type="hidden" name="gclid" id="f-gclid">
 <input type="hidden" name="utm_campaign" id="f-utmc">
 <input type="hidden" name="utm_term" id="f-utmt">

@@ -174,6 +174,8 @@ h1 em{font-style:normal;color:var(--brand)}
 .ticks li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:var(--brand-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238015e8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") no-repeat center/11px}
 .badges{display:flex;gap:8px;flex-wrap:wrap}
 .badge{font:400 11px/1.3 var(--mono);letter-spacing:.02em;text-transform:uppercase;color:var(--fg);background:var(--surface);border:1px solid var(--lilac);border-radius:var(--pill);padding:7px 12px}
+.badges{align-items:center}
+.pbadge{height:44px;width:auto;max-width:100%;object-fit:contain}
 
 /* Lead form card */
 .formcard{background:var(--surface);border:1px solid var(--lilac);border-radius:var(--r4);box-shadow:0 24px 60px -24px rgba(16,0,58,.22);padding:32px}
