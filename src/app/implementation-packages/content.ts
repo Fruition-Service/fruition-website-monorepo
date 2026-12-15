@@ -100,7 +100,7 @@ export const PACKAGES: ImplementationPackage[] = [
     tag: "Ongoing, embedded",
     name: "Deployed Engineer",
     team: "Multiple teams · up to 250 users",
-    basePriceUsd: 2500,
+    basePriceUsd: 6500,
     cadence: "per month",
     bestFor:
       "organisations whose processes keep changing and want monday.com expertise on the team.",
