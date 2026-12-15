@@ -94,6 +94,14 @@
 .vc .q .av:has(img) { overflow: hidden; background: none; }
 .vc .q .av img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
+/* Quote cards link to the customer stories page (PostHog showed ~400 dead clicks on the
+   avatar and role of unlinked cards). The link is the scroll track's flex child. */
+.vc .q-link { display: block; flex: none; color: inherit; text-decoration: none; border-radius: var(--r3); }
+.vc .q-link .q { transition: border-color .2s; }
+.vc .q-link:hover .q { border-color: var(--ink-2); }
+.vc .q-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .vc .mq-track .q-link[aria-hidden] { display: none; } }
+
 /* Client proof intro on phones and tablets. The mock-up unsticks it below
    1024px, but Tailwind also emits a `.sticky { position: sticky }` utility
    (the class name collides), and the utilities layer beats this components

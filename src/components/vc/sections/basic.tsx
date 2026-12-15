@@ -678,7 +678,7 @@ export function VcProducts({ s }: { s: VcProductsData }) {
 
 export function VcProof({ s }: { s: VcProofData }) {
   const quotes = (s.quotes ?? []).filter(Boolean)
-  const columns = <VcQuoteWall quotes={quotes} />
+  const columns = <VcQuoteWall quotes={quotes} href="/customer-testimonials" />
   if (s.filters?.length) {
     return (
       <Sec tone={s.tone} pageSpecific={s.pageSpecific} anchor={s.anchor} cls={s.sectionClass} inner="wrap proof" dataSec="proof">

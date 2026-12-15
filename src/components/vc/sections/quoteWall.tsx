@@ -17,8 +17,8 @@ import type { VcQuoteData } from "../types"
  */
 export const QUOTE_WALL_SECONDS_PER_QUOTE = 15
 
-function Quote({ q, hidden }: { q: VcQuoteData; hidden?: boolean }) {
-  return (
+function Quote({ q, hidden, href }: { q: VcQuoteData; hidden?: boolean; href?: string }) {
+  const card = (
     <figure className="q" aria-hidden={hidden || undefined}>
       {q.org && <span className="label">{hidden ? vercelStegaClean(q.org) : q.org}</span>}
       <blockquote>&ldquo;{hidden ? vercelStegaClean(q.quote ?? "") : q.quote}&rdquo;</blockquote>
@@ -31,31 +31,42 @@ function Quote({ q, hidden }: { q: VcQuoteData; hidden?: boolean }) {
       </figcaption>
     </figure>
   )
+  if (!href) return card
+  // The duplicate copy (the seamless loop's second half) stays out of the tab order.
+  return (
+    <a className="q-link" href={href} tabIndex={hidden ? -1 : undefined} aria-hidden={hidden || undefined}>
+      {card}
+    </a>
+  )
 }
 
-function QuoteCol({ quotes, dir }: { quotes: VcQuoteData[]; dir: "up" | "down" }) {
+function QuoteCol({ quotes, dir, href }: { quotes: VcQuoteData[]; dir: "up" | "down"; href?: string }) {
   const seconds = Math.max(quotes.length, 1) * QUOTE_WALL_SECONDS_PER_QUOTE
   return (
     <div className={`mq-col ${dir}`}>
       <div className="mq-track" style={{ animationDuration: `${seconds}s` }}>
         {quotes.map((q, i) => (
-          <Quote key={`${q._id}-${i}`} q={q} />
+          <Quote key={`${q._id}-${i}`} q={q} href={href} />
         ))}
         {quotes.map((q, i) => (
-          <Quote key={`${q._id}-${i}-dup`} q={q} hidden />
+          <Quote key={`${q._id}-${i}-dup`} q={q} hidden href={href} />
         ))}
       </div>
     </div>
   )
 }
 
-/** Two columns, the first half of the quotes scrolling up and the second half down. */
-export function VcQuoteWall({ quotes }: { quotes: VcQuoteData[] }) {
+/**
+ * Two columns, the first half of the quotes scrolling up and the second half down.
+ * `href` makes every card a link (to the customer stories page); visitors click
+ * the cards, so unlinked cards were the site's top dead-click target in PostHog.
+ */
+export function VcQuoteWall({ quotes, href }: { quotes: VcQuoteData[]; href?: string }) {
   const half = Math.ceil(quotes.length / 2)
   return (
     <div className="quotes mq">
-      <QuoteCol quotes={quotes.slice(0, half)} dir="up" />
-      <QuoteCol quotes={quotes.slice(half)} dir="down" />
+      <QuoteCol quotes={quotes.slice(0, half)} dir="up" href={href} />
+      <QuoteCol quotes={quotes.slice(half)} dir="down" href={href} />
     </div>
   )
 }
