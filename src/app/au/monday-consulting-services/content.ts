@@ -61,7 +61,6 @@ ${LP_FONTS}
 <div class="ff"><label for="h-phone">Phone Number</label><input type="tel" id="h-phone" name="phone" required placeholder="+61 ..."></div>
 <div class="ff"><label for="h-goals">Briefly describe your project or workflow goals</label><textarea id="h-goals" name="goals" placeholder="e.g. We need a CRM and job-tracking system connected to Xero…"></textarea></div>
 <button type="submit" class="form-btn">Book My Free Consultation</button>
-<div class="form-trust">No obligation. 100% confidential.</div>
 </form>
 </div>
 </div>

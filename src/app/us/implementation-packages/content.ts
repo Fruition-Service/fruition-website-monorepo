@@ -75,7 +75,6 @@ ${LP_FONTS}
 <input type="hidden" name="utm_term" id="f-utmt">
 <button class="btn" type="submit">Book My Free Consultation →</button>
 <!-- GTAG-CONVERSION: Vadim &mdash; fire conversion on success, then redirect to /us/thank-you -->
-<p class="fine">No obligation. 100% confidential. We'll tell you if you don't need us.</p>
 </form>
 </div>
 </section>

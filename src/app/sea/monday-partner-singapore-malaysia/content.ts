@@ -90,7 +90,6 @@ ${LP_FONTS}
 <input type="hidden" name="region" value="South-East Asia">
 <button class="btn" type="submit">Book My Free Consultation →</button>
 <!-- GTAG-CONVERSION: Vadim — fire conversion on success, then redirect to /sea/thank-you -->
-<p class="fine">No obligation. 100% confidential. We'll tell you if you don't need us.</p>
 </form>
 </div>
 </section>
