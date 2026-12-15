@@ -172,7 +172,8 @@ h1 em{font-style:normal;color:var(--brand)}
 .ticks{list-style:none;margin:0 0 32px;display:grid;gap:12px}
 .ticks li{position:relative;padding-left:30px;font-size:15px;line-height:1.5;color:var(--fg)}
 .ticks li::before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:var(--brand-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238015e8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") no-repeat center/11px}
-.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.badge-img{display:block;height:36px;width:auto;border-radius:8px}
 .badge{font:400 11px/1.3 var(--mono);letter-spacing:.02em;text-transform:uppercase;color:var(--fg);background:var(--surface);border:1px solid var(--lilac);border-radius:var(--pill);padding:7px 12px}
 
 /* Lead form card */
@@ -412,7 +413,8 @@ ${BASE}
 /* Hero */
 .hero{position:relative;overflow:hidden;padding:80px 0 88px;background:radial-gradient(ellipse 60% 70% at 85% 35%,var(--tint-bg) 0%,rgba(247,245,255,0) 70%),var(--surface)}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
-.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:28px}
+.badge-img{display:block;height:36px;width:auto;border-radius:8px}
 .badge{display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:9999px;font-size:13px;font-weight:600;line-height:1.4}
 .badge-dark,.badge-platinum{background:var(--tint-bg);border:1px solid var(--lilac-strong);color:var(--brand)}
 .badge-lite,.badge-adv{background:var(--surface);border:1px solid var(--ui);color:var(--muted)}

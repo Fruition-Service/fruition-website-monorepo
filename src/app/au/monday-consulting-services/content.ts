@@ -36,7 +36,8 @@ ${LP_FONTS}
 <div class="hero-grid">
 <div>
 <div class="badges">
-<span class="badge badge-platinum"><span class="badge-dot"></span> monday.com Platinum Partner</span>
+<img class="badge-img" src="/images/partner-badges/monday.webp" alt="monday.com Platinum Partner" width="387" height="132">
+<img class="badge-img" src="/images/partner-advanced-delivery.png" alt="monday.com Advanced Delivery Partner" width="420" height="128">
 </div>
 <h1>Expert monday.com Consulting Services &amp; Implementation <em>Across Australia</em></h1>
 <p class="sub">Streamline your workflows, maximise efficiency, and build a system your team loves. Book a session with a monday.com Certified Partner today for custom setups, seamless integrations, and end-to-end automation.</p>
@@ -47,8 +48,6 @@ ${LP_FONTS}
 <li>Champion training for company-wide adoption</li>
 </ul>
 <div class="hero-tags">
-<span>monday.com Platinum Partner</span>
-<span>Advanced Delivery Partner</span>
 <span>900+ implementations</span>
 <span>NSW Gov ICT Scheme, Advanced supplier</span>
 </div>

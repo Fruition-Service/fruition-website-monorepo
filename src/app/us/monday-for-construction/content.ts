@@ -46,8 +46,8 @@ ${LP_FONTS}
 <li>Live project and portfolio dashboards for PMs and directors</li>
 </ul>
 <div class="badges">
-<span class="badge">monday.com Platinum Partner</span>
-<span class="badge">Advanced Delivery Partner</span>
+<img class="badge-img" src="/images/partner-badges/monday.webp" alt="monday.com Platinum Partner" width="387" height="132">
+<img class="badge-img" src="/images/partner-advanced-delivery.png" alt="monday.com Advanced Delivery Partner" width="420" height="128">
 <span class="badge">900+ implementations</span>
 <span class="badge">New York office</span>
 </div>

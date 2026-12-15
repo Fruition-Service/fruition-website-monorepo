@@ -61,7 +61,7 @@ ${LP_FONTS}
 <li>AI governance and guardrails designed into the build</li>
 </ul>
 <div class="badges">
-<span class="badge">monday.com Platinum Partner</span>
+<img class="badge-img" src="/images/partner-badges/monday.webp" alt="monday.com Platinum Partner" width="387" height="132">
 <span class="badge">OpenAI Partner</span>
 <span class="badge">Anthropic (Claude) Partner</span>
 <span class="badge">2026 Australian AI Awards finalist</span>
