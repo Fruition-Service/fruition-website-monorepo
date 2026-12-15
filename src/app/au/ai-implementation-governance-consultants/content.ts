@@ -50,7 +50,7 @@ ${LP_FONTS}
 <div class="badges">
 <span class="badge">Anthropic partner</span>
 <span class="badge">OpenAI partner</span>
-<span class="badge">monday.com Platinum partner</span>
+<img class="badge-img" src="/images/partner-badges/monday.webp" alt="monday.com Platinum Partner" width="387" height="132">
 <span class="badge">2026 Australian AI Awards finalist</span>
 </div>
 </div>

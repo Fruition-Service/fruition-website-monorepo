@@ -57,7 +57,6 @@ ${LP_FONTS}
 <img class="badge-img" src="/images/partner-badges/monday.webp" alt="monday.com Platinum Partner" width="387" height="132">
 <span class="badge">900+ implementations</span>
 <span class="badge">2026 Rising Star awards</span>
-<span class="badge">GMT+8 team</span>
 </div>
 </div>
 <form class="formcard" id="lead" method="POST" action="#"><!-- FORM-WEBHOOK: Edward -->
