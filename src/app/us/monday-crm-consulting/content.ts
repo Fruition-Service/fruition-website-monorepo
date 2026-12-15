@@ -60,16 +60,6 @@ ${LP_FONTS}
 <input id="f-email" name="email" type="email" autocomplete="email" required>
 <label for="f-phone">Phone</label>
 <input id="f-phone" name="phone" type="tel" autocomplete="tel">
-<label for="f-company">Company</label>
-<input id="f-company" name="company" type="text" autocomplete="organization" required>
-<label for="f-need">What do you need?</label>
-<select id="f-need" name="need">
-<option>Salesforce → monday CRM</option>
-<option>HubSpot → monday CRM</option>
-<option>Pipedrive → monday CRM</option>
-<option>New monday CRM build</option>
-<option>Optimize an existing monday CRM</option>
-</select>
 <input type="hidden" name="gclid" id="f-gclid">
 <input type="hidden" name="utm_campaign" id="f-utmc">
 <input type="hidden" name="utm_term" id="f-utmt">
