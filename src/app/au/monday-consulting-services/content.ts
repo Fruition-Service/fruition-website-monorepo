@@ -49,7 +49,6 @@ ${LP_FONTS}
 </ul>
 <div class="hero-tags">
 <span>900+ implementations</span>
-<span>NSW Gov ICT Scheme, Advanced supplier</span>
 </div>
 </div>
 <div class="form-card hero-card">

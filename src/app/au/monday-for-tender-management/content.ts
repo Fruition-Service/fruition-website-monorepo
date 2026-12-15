@@ -64,7 +64,6 @@ ${LP_FONTS}
 <img class="badge-img" src="/images/partner-badges/monday.webp" alt="monday.com Platinum Partner" width="387" height="132">
 <img class="badge-img" src="/images/partner-advanced-delivery.png" alt="monday.com Advanced Delivery Partner" width="420" height="128">
 <span class="badge">900+ implementations</span>
-<span class="badge">NSW Gov ICT Scheme, Advanced supplier</span>
 </div>
 </div>
 
