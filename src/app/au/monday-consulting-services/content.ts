@@ -47,9 +47,7 @@ ${LP_FONTS}
 <li>Data migration from spreadsheets and third-party tools</li>
 <li>Champion training for company-wide adoption</li>
 </ul>
-<div class="hero-tags">
-<span>900+ implementations</span>
-</div>
+<p class="badge-stat">900+ implementations</p>
 </div>
 <div class="form-card hero-card">
 <h2>Get your free workflow blueprint</h2>

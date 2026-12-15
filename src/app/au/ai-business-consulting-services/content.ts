@@ -51,9 +51,9 @@ ${LP_FONTS}
 <div class="hero-tags">
 <span>Sydney headquartered</span>
 <span>Anthropic and OpenAI partner</span>
-<span>900+ implementations</span>
 <span>Fixed-fee quotes</span>
 </div>
+<p class="badge-stat">900+ implementations</p>
 </div>
 <div class="form-card hero-card">
 <h2>Book a 20-minute AI readiness call</h2>
