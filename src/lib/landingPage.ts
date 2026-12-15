@@ -8,6 +8,7 @@ import { urlFor } from "@/sanity/image"
 import { REGION_BOOKING } from "@/lib/regionBooking"
 import { hasTeamSection, renderTeamSection, withTeamReadMore } from "@/lib/landingPageTeam"
 import { RYZE_LANDING_HEAD } from "@/lib/ryzePixel"
+import { withEditNotice } from "@/lib/landingPageEditNotice"
 import { OAIQ_LANDING_HEAD } from "@/lib/openaiPixel"
 import { CLARITY_LANDING_HEAD } from "@/lib/clarity"
 import { currencyScript, pageHasPrice, REGION_CURRENCY, withCurrencyFooter } from "@/lib/currency/inline"
@@ -604,7 +605,7 @@ export async function landingPageResponse(
 ): Promise<Response> {
   const [quotes, fill] = await Promise.all([sharedQuotes(), regionFillLogos(opts.region)])
   const laidOut = withLandingPageLayout(html, quotes, opts.region, opts.source, fill)
-  return new Response(withLandingPageTracking(withDisplayCurrency(laidOut, opts.region), opts), {
+  return new Response(withEditNotice(withLandingPageTracking(withDisplayCurrency(laidOut, opts.region), opts)), {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       // Paid-traffic page: must stay out of organic search.
