@@ -15,17 +15,18 @@ import { GET, POST } from "@/app/api/mcp/[[...path]]/route";
 import { SITE } from "./data";
 import { handleMessage } from "./protocol";
 import { callTool, TOOLS } from "./tools";
+import { quoteEstimate } from "./calculator";
 
 const at = (path?: string[]) => ({ params: Promise.resolve({ path }) });
 const post = (body: string, path?: string[]) => POST(new Request(`${SITE}/api/mcp`, { method: "POST", body }), at(path));
 const rpc = (method: string, params?: unknown) => JSON.stringify({ jsonrpc: "2.0", id: 1, method, params });
 
 describe("fruition MCP server", () => {
-  it("initialises and lists nine read-only tools, send_enquiry and book_call", async () => {
+  it("initialises and lists eleven read-only tools, send_enquiry and book_call", async () => {
     const init = await (await post(rpc("initialize", { protocolVersion: "2025-06-18" }))).json();
     expect(init.result.protocolVersion).toBe("2025-06-18");
     const list = await (await post(rpc("tools/list"))).json();
-    expect(list.result.tools).toHaveLength(11);
+    expect(list.result.tools).toHaveLength(13);
     for (const t of list.result.tools) {
       if (t.name === "book_call") {
         expect(t.annotations.readOnlyHint).toBe(false);
@@ -41,8 +42,8 @@ describe("fruition MCP server", () => {
   });
 
   it("answers every read tool with data that has no dashes and only public links", async () => {
-    for (const { name } of TOOLS.filter((t) => t.annotations.readOnlyHint)) {
-      const result = await callTool(name, name === "get_case_study" ? { slug: "givergy" } : {});
+    for (const { name } of TOOLS.filter((t) => t.annotations.readOnlyHint && t.name !== "ask_implementation_calculator")) {
+      const result = await callTool(name, name === "get_case_study" ? { slug: "givergy" } : name === "build_quote_estimate" ? { platform: "monday.com", users: 20, teams: 1 } : {});
       expect(result.isError, name).toBeUndefined();
       expect(result.content[0].text, name).not.toMatch(/[\u2013\u2014]/);
       for (const url of result.content[0].text.match(/https?:\/\/[^"\s)]+/g) ?? []) {
@@ -224,5 +225,15 @@ describe("booking", () => {
     for (let i = 0; i < 5; i++) expect((await callTool("book_call", good, { ip: same })).isError, `booking ${i + 1}`).toBeUndefined();
     expect((await callTool("book_call", good, { ip: same })).isError).toBe(true);
     expect(pushSchedulerLead).toHaveBeenCalledTimes(5);
+  });
+});
+
+describe("build_quote_estimate", () => {
+  it("picks the monday.com tier by size and labels it an estimate", () => {
+    const small: any = quoteEstimate({ platform: "monday.com", users: 20, teams: 1 });
+    expect(small.estimate.from_price).toBe("US$2,500");
+    expect(small.disclaimer).toMatch(/not a binding quote/);
+    expect((quoteEstimate({ platform: "monday.com", users: 40, teams: 2 }) as any).estimate.from_price).toBe("US$5,000");
+    expect((quoteEstimate({ platform: "monday.com", users: 200, teams: 4 }) as any).estimate.package).toBe("Deployed Engineer");
   });
 });
