@@ -43,6 +43,14 @@ describe("withLandingPageTracking", () => {
     expect(out.indexOf(guarded)).toBeLessThan(out.indexOf(".catch(function(){", okCheck))
   })
 
+  it("loads PostHog once in head behind the consent gate and tags Calendly bookings", () => {
+    const out = withLandingPageTracking(legal, opts)
+    expect(out.split("posthog.init(")).toHaveLength(2)
+    expect(out).toContain("phc_kQrn7uDvZwqM3ufvBn2QmP7Lm97RscjApS7gbcKMF6dt")
+    expect(out).toContain('posthog.capture("booking_scheduled"')
+    expect(out.indexOf("posthog.init(")).toBeLessThan(out.indexOf("</head>"))
+  })
+
   it("loads Clarity in head behind the live-host and consent gates", () => {
     const out = withLandingPageTracking(legal, opts)
     expect(out.split("https://www.clarity.ms/tag/")).toHaveLength(2)
