@@ -6,6 +6,7 @@ import { getAvailableSlots } from "@/lib/calendlyClient";
 import { submitContact } from "@/lib/contactSubmit";
 import { pushSchedulerLead, type LeadRegion } from "@/lib/leadNotify";
 import { REGION_BOOKING, SERVICE_CHOICES } from "@/lib/regionBooking";
+import { askCalculator, ESTIMATE_PLATFORMS, quoteEstimate, type EstimatePlatform } from "./calculator";
 import { CASE_STUDIES, COMPANY, CONTACT, FAQS, INDUSTRIES, PLATFORMS, PRICING, REGIONS, SERVICES, SITE } from "./data";
 import { allow } from "./ratelimit";
 
@@ -466,6 +467,55 @@ export const TOOLS: Tool[] = [
     ),
     bookCall,
     WRITES,
+  ),
+  tool(
+    "ask_implementation_calculator",
+    "Ask the Implementation Calculator",
+    "Asks Fruit's Implementation Calculator (the assistant on fruitionservices.io/ask-fruit) a question about platforms, packages, fit and scope, " +
+      "and returns its answer, grounded in Fruition's published knowledge. Answers are guidance, not a binding quote. Leave conversation_id out to start " +
+      "a new conversation; pass the one returned to follow up. For a plain price table use build_quote_estimate or get_services instead. Slower than the other tools.",
+    schema(
+      {
+        question: { type: "string", minLength: 3, maxLength: 4000, description: "The question or the situation to evaluate, in plain words." },
+        conversation_id: { type: "string", maxLength: 80, description: "Optional. The conversation_id from an earlier answer, to continue it." },
+      },
+      ["question"],
+    ),
+    async (args, ctx) => {
+      const question = typeof args.question === "string" ? args.question.trim() : "";
+      if (question.length < 3) throw new UserError("Ask a question first.");
+      const ip = ctx.ip ?? "unknown";
+      if (!allow(`mcp-calc:${ip}`, 10, 3_600_000)) throw new UserError("Too many Implementation Calculator questions this hour. Try again later.");
+      const conversationId = typeof args.conversation_id === "string" && args.conversation_id.trim() ? args.conversation_id.trim() : undefined;
+      const result = await askCalculator(question, conversationId, ip);
+      if (!result.ok) throw new UserError(result.message);
+      const { ok: _ok, ...data } = result;
+      return data;
+    },
+  ),
+  tool(
+    "build_quote_estimate",
+    "Build a quote estimate",
+    "Builds a starting-price estimate for a Fruition engagement from the published package prices: the matching package, its from-price, billing, " +
+      "assumptions and what is excluded. It is an estimate from published prices, not a binding quote, and software licences are extra. " +
+      "Give the platform and, for monday.com, the number of users and teams. Then offer get_booking_times to confirm scope on a free call.",
+    schema(
+      {
+        platform: { type: "string", enum: [...ESTIMATE_PLATFORMS], description: "What the work is on." },
+        users: { type: "integer", minimum: 1, maximum: 100000, description: "Number of people who will use it. Picks the monday.com package." },
+        teams: { type: "integer", minimum: 1, maximum: 1000, description: "Number of teams or departments involved." },
+        goals: { type: "string", maxLength: 500, description: "Optional. What they want to achieve, echoed back in the estimate." },
+        region: { type: "string", maxLength: 60, description: "Optional. Country or region, echoed back." },
+      },
+      ["platform"],
+    ),
+    (args) => {
+      const platform = ESTIMATE_PLATFORMS.find((p) => p === args.platform) as EstimatePlatform | undefined;
+      if (!platform) throw new UserError(`platform must be one of: ${ESTIMATE_PLATFORMS.join(", ")}.`);
+      const int = (v: unknown) => (typeof v === "number" && Number.isInteger(v) && v > 0 ? v : undefined);
+      const str = (v: unknown, n: number) => (typeof v === "string" && v.trim() ? v.trim().slice(0, n) : undefined);
+      return quoteEstimate({ platform, users: int(args.users), teams: int(args.teams), goals: str(args.goals, 500), region: str(args.region, 60) });
+    },
   ),
 ];
 
