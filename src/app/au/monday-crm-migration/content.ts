@@ -61,38 +61,26 @@ ${LP_FONTS}
 <li>Parallel-run cutover so sales never stops</li>
 </ul>
 <div class="badges">
-<span class="badge">monday.com Platinum Partner</span>
-<span class="badge">Advanced Delivery Partner</span>
-<span class="badge">900+ implementations</span>
+<img class="badge-img" src="/images/partner-badges/monday.webp" alt="monday.com Platinum Partner" width="387" height="132">
+<img class="badge-img" src="/images/partner-advanced-delivery.png" alt="monday.com Advanced Delivery Partner" width="420" height="128">
+<span class="badge-stat">900+ implementations</span>
 <span class="badge">Ex-monday.com delivery leadership</span>
 </div>
 </div>
 
 <form class="formcard" id="lead" method="POST" action="#"><!-- FORM-WEBHOOK: Edward -->
 <h2>Get your fixed-fee quote</h2>
-<p class="fsub">An Australian consultant replies within one business day.</p>
 <label for="f-name">Full name</label>
 <input id="f-name" name="name" type="text" autocomplete="name" required>
 <label for="f-email">Work email</label>
 <input id="f-email" name="email" type="email" autocomplete="email" required>
 <label for="f-phone">Phone</label>
 <input id="f-phone" name="phone" type="tel" autocomplete="tel">
-<label for="f-company">Company</label>
-<input id="f-company" name="company" type="text" autocomplete="organization" required>
-<label for="f-need">What do you need?</label>
-<select id="f-need" name="need">
-<option>Salesforce → monday CRM</option>
-<option>HubSpot → monday CRM</option>
-<option>Pipedrive → monday CRM</option>
-<option>Spreadsheets / other CRM → monday</option>
-<option>CRM optimisation (already on monday)</option>
-</select>
 <input type="hidden" name="gclid" id="f-gclid">
 <input type="hidden" name="utm_campaign" id="f-utmc">
 <input type="hidden" name="utm_term" id="f-utmt">
 <button class="btn" type="submit">Book My Free Consultation →</button>
 <!-- GTAG-CONVERSION: Vadim &mdash; on success fire gtag conversion, then redirect to /au/thank-you -->
-<p class="fine">No obligation. 100% confidential. We'll tell you if you don't need us.</p>
 </form>
 </div>
 </section>

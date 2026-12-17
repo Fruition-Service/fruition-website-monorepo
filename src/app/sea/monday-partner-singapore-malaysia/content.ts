@@ -22,11 +22,11 @@ export const html = `<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>monday.com Partner Singapore &amp; Malaysia | Fruition</title>
-<meta name="description" content="monday.com Platinum Partner for Singapore &amp; Malaysia. Implementation, monday CRM and automation, PDPA-ready, fixed-price from US$2,500. GMT+8 consultants.">
+<meta name="description" content="monday.com Platinum Partner for Singapore &amp; Malaysia. Implementation, monday CRM and automation, PDPA-ready, outcome-focused, from US$999. GMT+8 consultants.">
 <meta name="robots" content="noindex,follow">
 ${LP_FONTS}
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.fruitionservices.io/#org", "name": "Fruition Services", "url": "https://www.fruitionservices.io", "logo": "https://www.fruitionservices.io/images/logo-fruition-black.svg"}, {"@type": "Service", "name": "monday.com partner services in Singapore and Malaysia", "serviceType": ["monday.com partner Singapore", "monday.com partner Malaysia", "monday.com consultant", "monday.com implementation", "monday CRM", "CRM system Malaysia", "CRM Singapore", "project management software Malaysia"], "provider": {"@id": "https://www.fruitionservices.io/#org"}, "areaServed": [{"@type": "Country", "name": "Singapore"}, {"@type": "Country", "name": "Malaysia"}], "offers": {"@type": "AggregateOffer", "lowPrice": 2500, "priceCurrency": "USD", "offerCount": 3}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a monday.com implementation cost in Singapore or Malaysia?", "acceptedAnswer": {"@type": "Answer", "text": "Fruition's fixed-price packages start from US$2,500 one-time for Training & Optimisation (1 team, up to 25 users), from US$5,000 one-time for a Lock-Step build (up to 50 users) and from US$2,500 per month for a Deployed Engineer. Your exact fee is agreed in writing before any build starts. monday.com licences are billed separately, and we'll tell you which plan you actually need."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Most Singapore and Malaysia engagements go live in two to four weeks from kickoff. A single-team build can be running inside a week; regional rollouts with CRM migration and finance integrations run longer. The schedule is agreed during scoping, not discovered halfway through."}}, {"@type": "Question", "name": "Can you set up monday.com as our CRM system?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We build monday CRM for sales teams in Singapore and Malaysia, covering pipelines, lead routing, quotes and reporting, and migrate your history from Salesforce, HubSpot, Pipedrive or spreadsheets with relationships preserved."}}, {"@type": "Question", "name": "Is it PDPA compliant?", "acceptedAnswer": {"@type": "Answer", "text": "We design every build around Singapore's PDPA 2012 and Malaysia's PDPA 2010: restricted boards for personal data, role-based permissions, consent capture in forms and activity logs. We also confirm the data hosting region available on your monday.com plan."}}, {"@type": "Question", "name": "Do you work in our time zone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Our South-East Asia team works in GMT+8, Singapore and Malaysia business hours, with workshops in Singapore and online delivery across Kuala Lumpur, Penang and Johor Bahru."}}]}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.fruitionservices.io/#org", "name": "Fruition Services", "url": "https://www.fruitionservices.io", "logo": "https://www.fruitionservices.io/images/logo-fruition-black.svg"}, {"@type": "Service", "name": "monday.com partner services in Singapore and Malaysia", "serviceType": ["monday.com partner Singapore", "monday.com partner Malaysia", "monday.com consultant", "monday.com implementation", "monday CRM", "CRM system Malaysia", "CRM Singapore", "project management software Malaysia"], "provider": {"@id": "https://www.fruitionservices.io/#org"}, "areaServed": [{"@type": "Country", "name": "Singapore"}, {"@type": "Country", "name": "Malaysia"}], "offers": {"@type": "AggregateOffer", "lowPrice": 999, "priceCurrency": "USD", "offerCount": 3}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a monday.com implementation cost in Singapore or Malaysia?", "acceptedAnswer": {"@type": "Answer", "text": "Fruition's outcome-focused packages start from US$999 one-time for Quick Start (1 team, up to 10 users), from US$5,000 one-time for a Lock-Step build (up to 50 users) and from US$6,500 per month for a Deployed Engineer. Your exact fee is agreed in writing before any build starts. monday.com licences are billed separately, and we'll tell you which plan you actually need."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Most Singapore and Malaysia engagements go live in weeks, not months. A single-team build can be running inside a week; regional rollouts with CRM migration and finance integrations run longer. The schedule is agreed during scoping, not discovered halfway through."}}, {"@type": "Question", "name": "Can you set up monday.com as our CRM system?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We build monday CRM for sales teams in Singapore and Malaysia, covering pipelines, lead routing, quotes and reporting, and migrate your history from Salesforce, HubSpot, Pipedrive or spreadsheets with relationships preserved."}}, {"@type": "Question", "name": "Is it PDPA compliant?", "acceptedAnswer": {"@type": "Answer", "text": "We design every build around Singapore's PDPA 2012 and Malaysia's PDPA 2010: restricted boards for personal data, role-based permissions, consent capture in forms and activity logs. We also confirm the data hosting region available on your monday.com plan."}}, {"@type": "Question", "name": "Do you work in our time zone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Our South-East Asia team works in GMT+8, Singapore and Malaysia business hours, with workshops in Singapore and online delivery across Kuala Lumpur, Penang and Johor Bahru."}}]}]}
 </script>
 <style>${LP_CONVERSION_CSS}</style>
 </head>
@@ -46,52 +46,33 @@ ${LP_FONTS}
 <div>
 <div class="eyebrow">monday.com Platinum Partner</div>
 <h1>monday.com Platinum Partner for <em>Singapore &amp; Malaysia</em></h1>
-<p class="sub">monday.com implementation, CRM setup and workflow automation for Singapore and Malaysian businesses, fixed-price, PDPA-ready and delivered by consultants working your hours (GMT+8).</p>
+<p class="sub">monday.com implementation, CRM setup and workflow automation for Singapore and Malaysian businesses, outcome-focused, PDPA-ready and delivered by consultants working your hours (GMT+8).</p>
 <ul class="ticks">
 <li>Work Management, monday CRM, monday Service and monday dev</li>
 <li>CRM migration from Salesforce, HubSpot, Pipedrive or spreadsheets</li>
-<li>Fixed-price packages from US$2,500, agreed before any build</li>
+<li>Outcome-focused packages from US$999, agreed before any build</li>
 <li>PDPA (SG 2012 · MY 2010) built into permissions and forms</li>
 </ul>
 <div class="badges">
-<span class="badge">monday.com Platinum Partner</span>
-<span class="badge">900+ implementations</span>
+<img class="badge-img" src="/images/partner-badges/monday.webp" alt="monday.com Platinum Partner" width="387" height="132">
+<span class="badge-stat">900+ implementations</span>
 <span class="badge">2026 Rising Star awards</span>
-<span class="badge">GMT+8 team</span>
 </div>
 </div>
 <form class="formcard" id="lead" method="POST" action="#"><!-- FORM-WEBHOOK: Edward -->
-<h2>Get your fixed-fee quote</h2>
-<p class="fsub">A South-East Asia consultant replies within one business day.</p>
+<h2>Get your quote</h2>
 <label for="f-name">Full name</label>
 <input id="f-name" name="name" type="text" autocomplete="name" required>
 <label for="f-email">Work email</label>
 <input id="f-email" name="email" type="email" autocomplete="email" required>
 <label for="f-phone">Phone</label>
 <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+65 / +60">
-<label for="f-company">Company</label>
-<input id="f-company" name="company" type="text" autocomplete="organization" required>
-<label for="f-country">Country</label>
-<select id="f-country" name="country">
-<option>Singapore</option>
-<option>Malaysia</option>
-<option>Other South-East Asia</option>
-</select>
-<label for="f-need">What do you need?</label>
-<select id="f-need" name="need">
-<option>New monday.com implementation</option>
-<option>CRM system (monday CRM)</option>
-<option>Project management setup</option>
-<option>Migrate from Salesforce / HubSpot / Pipedrive</option>
-<option>Fix or optimise an existing monday.com</option>
-</select>
 <input type="hidden" name="gclid" id="f-gclid">
 <input type="hidden" name="utm_campaign" id="f-utmc">
 <input type="hidden" name="utm_term" id="f-utmt">
 <input type="hidden" name="region" value="South-East Asia">
 <button class="btn" type="submit">Book My Free Consultation →</button>
 <!-- GTAG-CONVERSION: Vadim — fire conversion on success, then redirect to /sea/thank-you -->
-<p class="fine">No obligation. 100% confidential. We'll tell you if you don't need us.</p>
 </form>
 </div>
 </section>
@@ -118,7 +99,7 @@ ${LP_FONTS}
 <div class="wrap">
 <p class="k">What we deliver</p>
 <h2 class="sec">monday.com consulting for Singapore <em>&amp; Malaysian teams</em></h2>
-<p class="lede">Delivered by certified monday.com consultants working GMT+8 hours, fixed fee agreed before any build starts.</p>
+<p class="lede">Delivered by certified monday.com consultants working GMT+8 hours, outcomes and fee agreed before any build starts.</p>
 <div class="grid3">
 <div class="card"><h3>monday.com implementation</h3><p>Boards, dashboards, forms, permissions and automations built around your agreed process, one team or several countries.</p></div>
 <div class="card"><h3>CRM system setup</h3><p>monday CRM for Singapore and Malaysia sales teams: pipelines, lead routing, quotes and sales reporting.</p></div>
@@ -132,7 +113,7 @@ ${LP_FONTS}
 
 <section style="background:var(--tint);padding-top:46px;padding-bottom:46px">
 <div class="wrap">
-<p class="k">Fixed-price packages</p>
+<p class="k">Outcome-focused packages</p>
 <h2 class="sec">monday.com implementation pricing for <em>Singapore &amp; Malaysia</em></h2>
 <p class="lede">Choose by team size and what you need done. Your exact fee is confirmed in writing before we start.</p>
 ${implementationPackageCards()}
@@ -144,9 +125,9 @@ ${implementationPackageCards()}
 <div class="wrap">
 <p class="k">What to expect</p>
 <h2 class="sec">How a monday.com <em>implementation works</em></h2>
-<p class="lede">A proven, fixed-fee framework, the same methodology behind 900+ delivered systems.</p>
+<p class="lede">A proven, outcome-focused framework, the same methodology behind 900+ delivered systems.</p>
 <div class="steps">
-<div class="step"><div class="n">1</div><h3>Discovery &amp; scoping</h3><p>We map your workflows and agree a fixed quote before any build starts.</p></div>
+<div class="step"><div class="n">1</div><h3>Discovery &amp; scoping</h3><p>We map your workflows, agree the outcomes and quote before any build starts.</p></div>
 <div class="step"><div class="n">2</div><h3>Solution architecture</h3><p>Boards, automations and dashboards built around how your Singapore and Malaysia teams actually operate.</p></div>
 <div class="step"><div class="n">3</div><h3>Data migration</h3><p>Records moved in from spreadsheets or your old CRM, with PDPA-ready permissions from day one.</p></div>
 <div class="step"><div class="n">4</div><h3>Training &amp; adoption</h3><p>Champions trained, end users enabled, system owned by your team.</p></div>
@@ -158,7 +139,7 @@ ${implementationPackageCards()}
 <div class="wrap">
 <div class="grid4">
 <div><div class="v">900+</div><div class="l">implementations delivered across six offices</div></div>
-<div><div class="v">2-4 wks</div><div class="l">typical kickoff to a live, working system</div></div>
+<div><div class="v">Weeks</div><div class="l">not months, from kickoff to a live, working system</div></div>
 <div><div class="v">260+</div><div class="l">hours saved per year by a typical client team</div></div>
 <div><div class="v">20-30%</div><div class="l">of team time recovered from manual re-keying</div></div>
 </div>
@@ -200,7 +181,7 @@ ${implementationPackageCards()}
 <div class="wrap">
 <p class="k">Before you book</p>
 <h2 class="sec">The questions Singapore &amp; Malaysian <em>buyers ask us first</em></h2>
-<details open><summary>How much does a monday.com implementation cost in Singapore or Malaysia?</summary><div class="a">Fruition&#x27;s fixed-price packages start from US$2,500 one-time for Training &amp; Optimisation (1 team, up to 25 users), from US$5,000 one-time for a Lock-Step build (up to 50 users) and from US$2,500 per month for a Deployed Engineer. Your exact fee is agreed in writing before any build starts. monday.com licences are billed separately, and we&#x27;ll tell you which plan you actually need.</div></details><details><summary>How long does it take?</summary><div class="a">Most Singapore and Malaysia engagements go live in two to four weeks from kickoff. A single-team build can be running inside a week; regional rollouts with CRM migration and finance integrations run longer. The schedule is agreed during scoping, not discovered halfway through.</div></details><details><summary>Can you set up monday.com as our CRM system?</summary><div class="a">Yes. We build monday CRM for sales teams in Singapore and Malaysia, covering pipelines, lead routing, quotes and reporting, and migrate your history from Salesforce, HubSpot, Pipedrive or spreadsheets with relationships preserved.</div></details><details><summary>Is it PDPA compliant?</summary><div class="a">We design every build around Singapore&#x27;s PDPA 2012 and Malaysia&#x27;s PDPA 2010: restricted boards for personal data, role-based permissions, consent capture in forms and activity logs. We also confirm the data hosting region available on your monday.com plan.</div></details><details><summary>Do you work in our time zone?</summary><div class="a">Yes. Our South-East Asia team works in GMT+8, Singapore and Malaysia business hours, with workshops in Singapore and online delivery across Kuala Lumpur, Penang and Johor Bahru.</div></details>
+<details open><summary>How much does a monday.com implementation cost in Singapore or Malaysia?</summary><div class="a">Fruition&#x27;s outcome-focused packages start from US$999 one-time for Quick Start (1 team, up to 10 users), from US$5,000 one-time for a Lock-Step build (up to 50 users) and from US$6,500 per month for a Deployed Engineer. Your exact fee is agreed in writing before any build starts. monday.com licences are billed separately, and we&#x27;ll tell you which plan you actually need.</div></details><details><summary>How long does it take?</summary><div class="a">Most Singapore and Malaysia engagements go live in weeks, not months. A single-team build can be running inside a week; regional rollouts with CRM migration and finance integrations run longer. The schedule is agreed during scoping, not discovered halfway through.</div></details><details><summary>Can you set up monday.com as our CRM system?</summary><div class="a">Yes. We build monday CRM for sales teams in Singapore and Malaysia, covering pipelines, lead routing, quotes and reporting, and migrate your history from Salesforce, HubSpot, Pipedrive or spreadsheets with relationships preserved.</div></details><details><summary>Is it PDPA compliant?</summary><div class="a">We design every build around Singapore&#x27;s PDPA 2012 and Malaysia&#x27;s PDPA 2010: restricted boards for personal data, role-based permissions, consent capture in forms and activity logs. We also confirm the data hosting region available on your monday.com plan.</div></details><details><summary>Do you work in our time zone?</summary><div class="a">Yes. Our South-East Asia team works in GMT+8, Singapore and Malaysia business hours, with workshops in Singapore and online delivery across Kuala Lumpur, Penang and Johor Bahru.</div></details>
 </div>
 </section>
 

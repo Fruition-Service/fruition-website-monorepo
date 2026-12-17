@@ -47,35 +47,23 @@ ${LP_FONTS}
 </ul>
 <div class="badges">
 <span class="badge">HubSpot Solutions Partner</span>
-<span class="badge">900+ implementations</span>
+<span class="badge-stat">900+ implementations</span>
 <span class="badge">Fixed-fee delivery</span>
 </div>
 </div>
 <form class="formcard" id="lead" method="POST" action="#"><!-- FORM-WEBHOOK: Edward -->
 <h2>Get your fixed-fee quote</h2>
-<p class="fsub">A US consultant replies within one business day.</p>
 <label for="f-name">Full name</label>
 <input id="f-name" name="name" type="text" autocomplete="name" required>
 <label for="f-email">Work email</label>
 <input id="f-email" name="email" type="email" autocomplete="email" required>
 <label for="f-phone">Phone</label>
 <input id="f-phone" name="phone" type="tel" autocomplete="tel">
-<label for="f-company">Company</label>
-<input id="f-company" name="company" type="text" autocomplete="organization" required>
-<label for="f-need">What do you need?</label>
-<select id="f-need" name="need">
-<option>New HubSpot CRM setup</option>
-<option>Sales Hub automation</option>
-<option>Marketing Hub campaigns</option>
-<option>Migration from Salesforce</option>
-<option>Migration from monday CRM or Pipedrive</option>
-</select>
 <input type="hidden" name="gclid" id="f-gclid">
 <input type="hidden" name="utm_campaign" id="f-utmc">
 <input type="hidden" name="utm_term" id="f-utmt">
 <button class="btn" type="submit">Book My Free Consultation &rarr;</button>
 <!-- GTAG-CONVERSION: Vadim &mdash; fire conversion on success, then redirect to /us/thank-you -->
-<p class="fine">No obligation. 100% confidential. We&rsquo;ll tell you if you don&rsquo;t need us.</p>
 </form>
 </div>
 </section>

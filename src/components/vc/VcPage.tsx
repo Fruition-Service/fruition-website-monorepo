@@ -1,3 +1,4 @@
+import { Fragment } from "react"
 import type { Metadata } from "next"
 import { vercelStegaClean } from "@vercel/stega"
 import { notFound } from "next/navigation"
@@ -19,6 +20,11 @@ import {
 import { VcFaq, VcPractitioners, VcUseCases } from "./sections/rich"
 import { VcInsights, VcMarkup, VcQuizSection, VcAskDemoSection, VcCatalogue, VcFacts, VcIndustryGrid, VcLinkCards, VcPriceCards, VcServices } from "./sections/core"
 import VcBooking from "./sections/VcBooking"
+import HomeCaseVideoGate from "./HomeCaseVideoGate"
+import { REGION_VIDEOS, STAR_AVIATION_VIDEO } from "@/data/featuredVideos"
+import type { VcVideoData } from "./types"
+import { SiteTestAttr, SiteTestSwap } from "./SiteTests"
+import { HOME_FAQ_POSITION_FLAG, PRICING_FEATURE_TIER_FLAG, vcCtaTest } from "@/lib/experiments/siteTests"
 import { VcDeepDive } from "./sections/deepDive"
 import { VcSolutionFinderSection } from "./sections/finder"
 import { VcBlogList, VcFaqHub, VcStories, VcFormEmbed, VcRemote, VcChannels, VcLeadership, VcOffices, VcTeamTabs, VcAnswer, VcCoverage, VcStatsRow, VcTeam, VcDirectory, VcFix, VcIndustryTabs, VcPartnerStatus, VcTable, VcTextPair, VcToolkit, VcTrack, VcVideo } from "./sections/more"
@@ -37,22 +43,22 @@ import { VcBlogList, VcFaqHub, VcStories, VcFormEmbed, VcRemote, VcChannels, VcL
  * pageSpecific: true exists on that page only and renders with
  * data-page-specific. See docs/version-c.md "Page-specific sections".
  */
-function Section({ s, shared, home = false }: { s: VcSection; shared: VcSharedData | null; home?: boolean }) {
+function Section({ s, shared, path }: { s: VcSection; shared: VcSharedData | null; path: string }) {
   switch (s._type) {
-    case "vcHero": return <VcHero s={s} homeExperiment={home} />
+    case "vcHero": return <VcHero s={s} homeExperiment={path === "/"} ctaTest={vcCtaTest(path, "hero")} formTest={path === "/contact-us" && !!s.form} />
     case "vcLogos": return <VcLogos s={s} />
     case "vcSteps": return <VcSteps s={s} />
     case "vcCases": return <VcCases s={s} />
-    case "vcAudit": return <VcAudit s={s} />
+    case "vcAudit": return <VcAudit s={s} ctaTest={vcCtaTest(path, "audit")} />
     case "vcCards": return <VcCards s={s} />
     case "vcProducts": return <VcProducts s={s} />
     case "vcUseCases": return <VcUseCases s={s} />
     case "vcProof": return <VcProof s={s} />
     case "vcPractitioners": return <VcPractitioners s={s} shared={shared} />
-    case "vcBooking": return <VcBooking s={s} email={shared?.bookingEmail} />
+    case "vcBooking": return <VcBooking s={s} email={shared?.bookingEmail} headingTest={path === "/"} />
     case "vcFaq": return <VcFaq s={s} />
-    case "vcClosing": return <VcClosing s={s} />
-    case "vcVideo": return <VcVideo s={s} />
+    case "vcClosing": return <VcClosing s={s} ctaTest={vcCtaTest(path, "closing")} />
+    case "vcVideo": return <VcVideo s={s} videos={path.startsWith("/monday-partner-") ? REGION_VIDEOS : undefined} />
     case "vcTextPair": return <VcTextPair s={s} />
     case "vcFix": return <VcFix s={s} />
     case "vcIndustryTabs": return <VcIndustryTabs s={s} />
@@ -90,14 +96,52 @@ function Section({ s, shared, home = false }: { s: VcSection; shared: VcSharedDa
   }
 }
 
+/** The `home-case-video` A/B test's section (lib/experiments/homeCaseVideo.ts). */
+const HOME_CASE_VIDEO: VcVideoData = {
+  _type: "vcVideo",
+  _key: "home-case-video",
+  badge: "Case study",
+  heading: "How Star Aviation runs sales on *monday CRM*",
+  paragraphs: [{ _key: "p1", style: "lead", text: "Star Aviation shares how monday CRM changed the way their team sells." }],
+  youtubeId: STAR_AVIATION_VIDEO.id,
+}
+
 export async function VcPage({ path, slug, page: given }: { path: string; slug: string; page?: VcPageData | null }) {
   const [page, shared] = await Promise.all([given ?? getVcPage(path), getVcShared()])
   if (!page) notFound()
+  const sections = page.sections ?? []
+  // home-faq-position (siteTests.ts): the FAQ renders in both places, and the
+  // test keeps exactly one: its own slot in control, just before #book in test.
+  // The exposure watches whichever heading comes first in the page.
+  const faq = path === "/" && sections.some((x) => x._type === "vcBooking") ? sections.find((x) => x._type === "vcFaq") : undefined
+  const faqWatch = '[data-sec="faq"] h2, [data-sec="book"] h2'
   return (
     <div className={`vc vc-p-${slug}`} data-price-base={PAGE_PRICE_BASE[path]}>
-      {(page.sections ?? []).map((s) => (
-        <Section key={s._key} s={s} shared={shared} home={path === "/"} />
-      ))}
+      {path === "/implementation-packages" && <SiteTestAttr flag={PRICING_FEATURE_TIER_FLAG} watch="#packages .pk" />}
+      {sections.map((s) => {
+        const node = <Section s={s} shared={shared} path={path} />
+        if (faq && s === faq) {
+          return <SiteTestSwap key={s._key} flag={HOME_FAQ_POSITION_FLAG} watch={faqWatch} control={node} />
+        }
+        if (faq && s._type === "vcBooking") {
+          return (
+            <Fragment key={s._key}>
+              <SiteTestSwap flag={HOME_FAQ_POSITION_FLAG} watch={faqWatch} test={<Section s={faq} shared={shared} path={path} />} />
+              {node}
+            </Fragment>
+          )
+        }
+        return (
+          <Fragment key={s._key}>
+            {node}
+            {path === "/" && s._type === "vcHero" && (
+              <HomeCaseVideoGate>
+                <VcVideo s={HOME_CASE_VIDEO} />
+              </HomeCaseVideoGate>
+            )}
+          </Fragment>
+        )
+      })}
     </div>
   )
 }

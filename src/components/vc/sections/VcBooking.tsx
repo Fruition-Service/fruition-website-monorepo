@@ -7,6 +7,8 @@ import { useOfficeStrap } from "@/components/OfficeStrapProvider"
 import BookingCallOptions from "@/components/BookingCallOptions"
 import { Acc, Badge } from "../primitives"
 import type { VcBookingData } from "../types"
+import { useSiteTest } from "@/lib/experiments/useSiteTest"
+import { HOME_BOOK_HEADING_FLAG, HOME_BOOK_TEST_HEADING } from "@/lib/experiments/siteTests"
 
 /**
  * The booking band (#book) in the Version C skin. The card is the site's one
@@ -15,9 +17,14 @@ import type { VcBookingData } from "../types"
  * step and every analytics event, unchanged. Only its colours and type are
  * restyled, through CSS variables scoped to `.vc .cal` (src/styles/vc/extras.css).
  * In-page "book" CTAs still scroll here (InPageBookingLinks looks for #book).
+ *
+ * `headingTest` (the home page only) puts the heading under the
+ * `home-book-heading` A/B test (lib/experiments/siteTests.ts). The server
+ * render is always the Sanity heading; the test arm swaps it on the client.
  */
-export default function VcBooking({ s, email }: { s: VcBookingData; email?: string }) {
+export default function VcBooking({ s, email, headingTest = false }: { s: VcBookingData; email?: string; headingTest?: boolean }) {
   const offices = useOfficeStrap()
+  const testHeading = useSiteTest(HOME_BOOK_HEADING_FLAG, headingTest && s.heading ? "#book h2" : null) && headingTest
   const mail = email || "contact@fruitionservices.io"
   return (
     <section id="book" className="book-sec" data-sec="book">
@@ -26,7 +33,7 @@ export default function VcBooking({ s, email }: { s: VcBookingData; email?: stri
           <Badge>{s.badge}</Badge>
           {s.heading && (
             <h2 className="h2 mt24">
-              <Acc text={s.heading} />
+              <Acc text={testHeading ? HOME_BOOK_TEST_HEADING : s.heading} />
             </h2>
           )}
           {s.lead && <p className="lead">{s.lead}</p>}

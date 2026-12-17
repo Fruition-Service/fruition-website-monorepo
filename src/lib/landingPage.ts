@@ -1,18 +1,21 @@
 import type { LeadRegion } from "@/lib/leadNotify"
 import { ogCardUrl } from "@/lib/metadata"
-import { extractProof, mergeQuotes, renderProof, type ProofLogo, type ProofQuote } from "@/lib/landingPageProof"
+import { extractProof, mergeQuotes, renderProof, sameLogo, type ProofLogo, type ProofQuote } from "@/lib/landingPageProof"
 import { getRegionLogos, REGION_LOGO_KEYS } from "@/sanity/regionLogos"
 import { getCaseStudies } from "@/sanity/queries"
 import { REGION_PAGES } from "@/data/regionPages"
 import { urlFor } from "@/sanity/image"
 import { REGION_BOOKING } from "@/lib/regionBooking"
+import { renderVideoSection } from "@/lib/landingPageVideo"
 import { hasTeamSection, renderTeamSection, withTeamReadMore } from "@/lib/landingPageTeam"
 import { RYZE_LANDING_HEAD } from "@/lib/ryzePixel"
 import { withEditNotice } from "@/lib/landingPageEditNotice"
 import { OAIQ_LANDING_HEAD } from "@/lib/openaiPixel"
 import { CLARITY_LANDING_HEAD } from "@/lib/clarity"
+import { POSTHOG_LANDING_HEAD } from "@/lib/posthog"
 import { currencyScript, pageHasPrice, REGION_CURRENCY, withCurrencyFooter } from "@/lib/currency/inline"
-import { bandCopy, renderAuditBand, renderClosingBand, renderSocialRow } from "@/lib/landingPageBands"
+import { bandCopy, ctaTestScript, renderAuditBand, renderClosingBand, renderSocialRow } from "@/lib/landingPageBands"
+import { FREE_MAIL_DOMAINS, WORK_EMAIL_MESSAGE } from "@/lib/freeMail"
 
 /**
  * Serving for the Google Ads landing pages under /au, /uk and /us.
@@ -142,17 +145,90 @@ function calendlyEmbed(url: string): string {
  * Posts every `action="#"` form to /api/leads. Field names vary by page, so
  * everything other than the identity fields travels in `fields`, with phone under
  * "Phone" — the key the monday sink reads for its phone column.
+ *
+ * Ad pages (`adwords-lp-*` sources) ask for a work email: free mailbox domains
+ * are blocked here and again in /api/leads. The forms have no Company field, so
+ * the email domain goes to monday as the company. On success the page plays a
+ * short ding, shows a spray-paint "You're in!" burst, then scrolls to the
+ * Calendly band (#book). Reduced motion skips the burst and jumps straight there.
  */
 function leadFormScript(source: string): string {
-  return `<script>
+  return `<style>
+.flp-party{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden;animation:flpFade 2.3s ease forwards}
+.flp-party::before{content:"";position:absolute;inset:0;background:var(--navy);opacity:.55}
+.flp-tag{position:relative;text-align:center;transform:rotate(-7deg) scale(.15);animation:flpPop .55s cubic-bezier(.2,1.6,.45,1) forwards}
+.flp-word{position:relative;display:block;font-family:var(--sans);font-weight:900;font-style:italic;font-size:clamp(64px,15vw,168px);line-height:.9;letter-spacing:-.03em;color:var(--amber);-webkit-text-stroke:7px var(--fg);paint-order:stroke fill;text-shadow:7px 7px 0 var(--brand),14px 14px 0 var(--fg)}
+.flp-sub{display:inline-block;margin-top:18px;padding:8px 18px;border-radius:999px;background:var(--fg);color:var(--amber);font:800 clamp(15px,2.4vw,22px)/1.2 var(--sans);letter-spacing:.02em;transform:rotate(3deg)}
+.flp-drip{position:absolute;top:82%;width:clamp(7px,1.1vw,12px);height:0;border-radius:0 0 8px 8px;background:var(--amber);animation:flpDrip 1.2s .5s ease-in forwards}
+.flp-splat{position:absolute;border-radius:50%;transform:scale(0);animation:flpSplat .4s ease-out forwards}
+@keyframes flpPop{to{transform:rotate(-7deg) scale(1)}}
+@keyframes flpDrip{to{height:clamp(40px,9vw,110px)}}
+@keyframes flpSplat{70%{transform:scale(1.15)}to{transform:scale(1)}}
+@keyframes flpFade{0%,78%{opacity:1}to{opacity:0}}
+</style>
+<script>
 (function(){
   var SOURCE=${JSON.stringify(source)};
+  var WORK_ONLY=SOURCE.indexOf('adwords-lp-')===0;
+  var FREE=${JSON.stringify(FREE_MAIL_DOMAINS)};
+  var WORK_MSG=${JSON.stringify(WORK_EMAIL_MESSAGE)};
+  function domainOf(e){return ((e||'').split('@')[1]||'').toLowerCase();}
+  function isFree(e){return FREE.indexOf(domainOf(e))>-1;}
+  function reduced(){return window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;}
+  // Created inside the submit handler so the browser counts it as user-started audio.
+  function audio(){
+    try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;var c=new AC();if(c.resume)c.resume();return c;}catch(_){return null;}
+  }
+  function ding(c){
+    if(!c)return;
+    try{
+      var t=c.currentTime+.02;
+      [[1318.5,.22],[2637,.07],[1975.5,.05]].forEach(function(p){
+        var o=c.createOscillator(),g=c.createGain();
+        o.type='sine';o.frequency.value=p[0];
+        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(p[1],t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+1.3);
+        o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+1.35);
+      });
+      setTimeout(function(){try{c.close();}catch(_){}},1600);
+    }catch(_){}
+  }
+  function toBooking(instant){
+    var b=document.getElementById('book');
+    if(b)b.scrollIntoView({behavior:instant?'auto':'smooth',block:'start'});
+  }
+  function celebrate(){
+    if(reduced()){setTimeout(function(){toBooking(true);},700);return;}
+    var party=document.createElement('div');
+    party.className='flp-party';party.setAttribute('aria-hidden','true');
+    var tag=document.createElement('div');tag.className='flp-tag';
+    tag.innerHTML='<span class="flp-word">You\\u2019re in!</span><span class="flp-sub">Now pick a time below</span>';
+    [18,41,63,84].forEach(function(x,i){
+      var d=document.createElement('span');d.className='flp-drip';
+      d.style.left=x+'%';d.style.animationDelay=(.5+i*.12)+'s';tag.appendChild(d);
+    });
+    var colours=['var(--amber)','var(--brand)','var(--green)','var(--cta)','var(--cream)'];
+    for(var i=0;i<14;i++){
+      var s=document.createElement('span');s.className='flp-splat';
+      var size=10+Math.round(Math.random()*38);
+      s.style.width=s.style.height=size+'px';
+      s.style.left=(4+Math.random()*92)+'%';s.style.top=(6+Math.random()*88)+'%';
+      s.style.background=colours[i%colours.length];
+      s.style.animationDelay=(.15+Math.random()*.5)+'s';
+      party.appendChild(s);
+    }
+    party.appendChild(tag);document.body.appendChild(party);
+    setTimeout(function(){party.remove();toBooking(false);},2300);
+  }
   var forms=document.querySelectorAll('form');
   forms.forEach(function(f){
     if((f.getAttribute('action')||'')!=='#')return;
+    var em=f.querySelector('input[name=email]');
+    if(em&&WORK_ONLY)em.addEventListener('input',function(){em.setCustomValidity('');});
     f.addEventListener('submit',function(e){
       e.preventDefault();
+      if(em&&WORK_ONLY)em.setCustomValidity(isFree(em.value.trim())?WORK_MSG:'');
       if(f.reportValidity&&!f.reportValidity())return;
+      var ac=audio();
       var btn=f.querySelector('button[type=submit],button:not([type])');
       var original=btn?btn.textContent:'';
       var data={};
@@ -162,10 +238,11 @@ function leadFormScript(source: string): string {
         if(['name','email','company','website'].indexOf(k)>-1||!data[k])return;
         fields[k==='phone'?'Phone':k]=data[k];
       });
+      var email=data.email||'';
       var payload={
-        name:data.name||(data.email||'').split('@')[0]||'AdWords lead',
-        email:data.email||'',
-        company:data.company||'',
+        name:data.name||email.split('@')[0]||'AdWords lead',
+        email:email,
+        company:data.company||(isFree(email)?'':domainOf(email)),
         website:data.website||'',
         source:SOURCE,
         fields:fields
@@ -174,14 +251,19 @@ function leadFormScript(source: string): string {
       fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
         .then(function(r){return r.json();})
         .then(function(j){
-          if(!j.ok)throw new Error(j.error||'failed');
-          if(!j.spam)try{(window.dataLayer=window.dataLayer||[]).push({event:'generate_lead',form_source:SOURCE,page_path:location.pathname});}catch(_){}
+          if(!j.ok){var err=new Error(j.error||'failed');err.shown=!!j.error;throw err;}
+          if(!j.spam)try{(window.dataLayer=window.dataLayer||[]).push({event:'generate_lead',form_source:SOURCE,page_path:location.pathname,lp_cta_variant:window.fruitionLpCta||undefined});}catch(_){}
           if(!j.spam)try{if(window.clarity){clarity('event','enquiry_submitted');clarity('set','form_source',SOURCE);}}catch(_){}
+          if(!j.spam)try{if(window.posthog)posthog.capture('lead_submitted',{form_source:SOURCE,page_path:location.pathname});}catch(_){}
           if(!j.spam)try{if(window.fruitionOpenAiLead)window.fruitionOpenAiLead();}catch(_){}
-          f.innerHTML='<div style="text-align:center;padding:18px 0"><div style="font-size:34px;line-height:1">\\u2713</div><h3 style="margin:10px 0 6px;font-size:19px">Request received</h3><p style="font-size:14px;opacity:.75;line-height:1.5">Thanks, a consultant will be in touch within one business day.</p></div>';
+          f.innerHTML='<div role="status" style="text-align:center;padding:18px 0"><div style="font-size:34px;line-height:1">\\u2713</div><h3 style="margin:10px 0 6px;font-size:19px">Request received</h3><p style="font-size:14px;opacity:.75;line-height:1.5">Thanks, a consultant will be in touch within one business day. Want to talk sooner? Pick a time below.</p></div>';
+          ding(ac);
+          celebrate();
         })
-        .catch(function(){
+        .catch(function(err){
           if(btn){btn.disabled=false;btn.textContent=original;}
+          if(ac)try{ac.close();}catch(_){}
+          if(err&&err.shown&&em&&err.message===WORK_MSG){em.setCustomValidity(WORK_MSG);f.reportValidity&&f.reportValidity();return;}
           alert('Sorry, something went wrong sending your request. Please email hello@fruitionservices.io instead.');
         });
     });
@@ -313,7 +395,7 @@ export function withLandingPageLayout(
   const logos = [...proof.logos]
   for (const l of fillLogos) {
     if (logos.length >= 12) break
-    if (!logos.some((x) => x.alt.toLowerCase() === l.alt.toLowerCase())) logos.push(l)
+    if (!logos.some((x) => sameLogo(x, l))) logos.push(l)
   }
   const band = renderProof({
     ...proof,
@@ -330,8 +412,10 @@ export function withLandingPageLayout(
   }
   let insertAt = -1
   if (anchor >= 0) {
-    out = out.slice(0, anchor) + band + out.slice(anchor)
-    insertAt = anchor + band.length
+    // The Star Aviation case study video sits directly above the proof band.
+    const block = renderVideoSection() + band
+    out = out.slice(0, anchor) + block + out.slice(anchor)
+    insertAt = anchor + block.length
   }
 
   // 3. Consultants band, straight under the proof band. Pages that already carry
@@ -514,7 +598,7 @@ export function withLandingPageTracking(
   { source, region }: { source: string; region: LeadRegion },
 ): string {
   let out = html
-  out = out.replace(/<head([^>]*)>/i, (m) => `${m}\n${GTM_HEAD}\n${RYZE_LANDING_HEAD}\n${OAIQ_LANDING_HEAD}\n${CLARITY_LANDING_HEAD}`)
+  out = out.replace(/<head([^>]*)>/i, (m) => `${m}\n${GTM_HEAD}\n${RYZE_LANDING_HEAD}\n${OAIQ_LANDING_HEAD}\n${CLARITY_LANDING_HEAD}\n${POSTHOG_LANDING_HEAD}`)
   if (!/<link[^>]+rel="(?:shortcut )?icon"/i.test(out)) {
     out = out.replace(/<\/head>/i, `${ICON_LINKS}\n</head>`)
   }
@@ -533,6 +617,8 @@ export function withLandingPageTracking(
   if (!out.includes("/api/leads")) {
     out = out.replace(/<\/body>/i, `${leadFormScript(source)}\n</body>`)
   }
+  const cta = ctaTestScript(source)
+  if (cta) out = out.replace(/<\/body>/i, `${cta}\n</body>`)
   return out
 }
 

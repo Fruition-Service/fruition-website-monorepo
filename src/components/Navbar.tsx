@@ -9,6 +9,8 @@ import { NavIcon } from '@/components/common/icons/NavIcons'
 import RegionalCallPopover, { MobileCallList, type CallOffice } from '@/components/RegionalCallPopover'
 import { urlFor } from '@/sanity/image'
 import NavFlipBook, { type NavFlipSlide } from '@/components/NavFlipBook'
+import { useSiteTest } from '@/lib/experiments/useSiteTest'
+import { NAV_CTA_LABEL_FLAG, NAV_CTA_TEST_LABEL } from '@/lib/experiments/siteTests'
 
 interface NavLink {
   label?: string
@@ -178,7 +180,11 @@ export default function Navbar({ siteSettings }: { siteSettings?: SiteSettingsPr
     ? bookingHrefForPath(siteSettings.calendlyLink, pathname)
     : ''
   const navItems: NavItem[] = siteSettings?.navigation || []
-  const ctaLabel = siteSettings?.navbarCtaLabel || ''
+  const settingsCtaLabel = siteSettings?.navbarCtaLabel || ''
+  // nav-cta-label A/B test (lib/experiments/siteTests.ts): control is the Site
+  // Settings label; the test arm swaps it on the client, desktop and drawer alike.
+  const navCtaTest = useSiteTest(NAV_CTA_LABEL_FLAG, settingsCtaLabel ? `[data-exp="${NAV_CTA_LABEL_FLAG}"]` : null)
+  const ctaLabel = settingsCtaLabel && navCtaTest ? NAV_CTA_TEST_LABEL : settingsCtaLabel
   const offices: CallOffice[] = siteSettings?.offices || []
 
   const cancelClose = () => {
@@ -256,7 +262,13 @@ export default function Navbar({ siteSettings }: { siteSettings?: SiteSettingsPr
 
   const cta = (extra: string, onClick?: () => void) =>
     ctaLabel && calendlyUrl ? (
-      <a href={calendlyUrl} onClick={onClick} className={`btn ${extra}`}>
+      <a
+        href={calendlyUrl}
+        onClick={onClick}
+        className={`btn ${extra}`}
+        data-exp={NAV_CTA_LABEL_FLAG}
+        data-cta-label={vercelStegaClean(ctaLabel).trim()}
+      >
         <span className="roll">
           <span>{ctaLabel}</span>
           <span aria-hidden>{vercelStegaClean(ctaLabel)}</span>

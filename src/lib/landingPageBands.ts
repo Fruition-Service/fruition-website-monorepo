@@ -30,9 +30,9 @@ const REGION_TEAM: Record<LeadRegion, { team: string; hours: string }> = {
 }
 
 const MONDAY_PARTNER: BandCopy = {
-  audit: ["Get monday.com right", "the first time.", "A free 30-minute system audit with a certified Platinum Partner consultant.", "Book a free system audit"],
+  audit: ["Get monday.com right", "the first time.", "A free 30-minute call with a certified Platinum Partner consultant.", "Get my rollout plan"],
   booking: ["Book a call with", "{team}.", "A frank read on scope, fit and cost from a certified Platinum Partner, in {hours}."],
-  closing: ["Your monday.com rollout,", "scoped this week.", "Send the form and a consultant replies within one business day with a fixed-fee quote.", "Get my fixed-fee quote"],
+  closing: ["Your monday.com rollout,", "scoped this week.", "Send the form and a consultant replies within one business day with an outcome-focused quote.", "Get my quote"],
 }
 
 export const BAND_COPY: Record<string, BandCopy> = {
@@ -174,9 +174,9 @@ export const BAND_COPY: Record<string, BandCopy> = {
   "monday-implementation-consultants": MONDAY_PARTNER,
   "monday-partner": MONDAY_PARTNER,
   "monday-partner-singapore-malaysia": {
-    audit: ["Get monday.com right", "across ASEAN.", "A free 30-minute system audit with our Singapore team.", "Book a free system audit"],
+    audit: ["Get monday.com right", "across ASEAN.", "A free 30-minute call with our Singapore team.", "Get my rollout plan"],
     booking: ["Book a call with", "{team}.", "A frank read on scope, fit and cost from a certified Platinum Partner, in {hours}."],
-    closing: ["Your monday.com rollout across", "Singapore and Malaysia.", "Send the form and a consultant replies within one business day with a fixed-fee quote.", "Get my fixed-fee quote"],
+    closing: ["Your monday.com rollout across", "Singapore and Malaysia.", "Send the form and a consultant replies within one business day with an outcome-focused quote.", "Get my quote"],
   },
   "monday-project-management": {
     audit: ["Are your projects", "on track, really?", "A free 30-minute audit of how your projects are planned and reported.", "Audit my projects"],
@@ -189,7 +189,7 @@ export const BAND_COPY: Record<string, BandCopy> = {
     closing: ["Training built on", "your own boards.", "Send the form and a trainer replies within one business day with a fixed-fee quote.", "Get my training quote"],
   },
   "implementation-packages": {
-    audit: ["Not sure which package", "fits?", "A free 30-minute system audit to recommend the right one.", "Find my package"],
+    audit: ["Not sure which package", "fits?", "A free 30-minute call to recommend the right one.", "Find my package"],
     booking: ["Find the right", "package.", "30 minutes with {team} to size your rollout and confirm the fixed fee before anything starts."],
     closing: ["A fixed price,", "agreed before we start.", "Send the form and a consultant replies within one business day with your package and quote.", "Get my package quote"],
   },
@@ -243,4 +243,52 @@ export function renderSocialRow(): string {
     ([name, href, d]) =>
       `<a href="${href}" target="_blank" rel="noopener" aria-label="Fruition on ${name}" title="${name}">${ICON(d)}</a>`,
   ).join("")}</div>`
+}
+
+/**
+ * Wordings A/B tested on the audit band button of the monday.com partner pages.
+ * The first is the control the server renders; the rest are swapped in on the
+ * client, so the edge-cached HTML stays the same for every visitor.
+ */
+export const CTA_VARIANTS: { id: string; label: string }[] = [
+  { id: "rollout_plan", label: "Get my rollout plan" },
+  { id: "platinum_partner", label: "Talk to a Platinum Partner" },
+  { id: "what_monday_can_do", label: "See what monday.com can do for us" },
+  { id: "free_30_min_plan", label: "Get my free 30-minute plan" },
+]
+
+const CTA_TEST_TOPICS = new Set(["monday-partner", "monday-partner-singapore-malaysia"])
+
+/**
+ * Client script for the CTA test: picks a variant once per visitor (kept in
+ * localStorage), relabels the audit band button and reports the variant to
+ * GTM: `lp_cta_variant` on exposure, `lp_cta_click` on click and
+ * `lp_cta_booking` when a Calendly booking completes. The lead form script adds
+ * the same variant to `generate_lead`. In PostHog the variant is a super
+ * property, so `booking_scheduled` and `lead_submitted` carry `lp_cta_variant`.
+ * Empty for pages outside the test.
+ */
+export function ctaTestScript(source: string): string {
+  if (!CTA_TEST_TOPICS.has(bandTopic(source))) return ""
+  return `<script>
+(function(){
+  var V=${JSON.stringify(CTA_VARIANTS)},KEY='fr_lp_cta',v=null;
+  try{var s=localStorage.getItem(KEY);for(var i=0;i<V.length;i++)if(V[i].id===s)v=V[i];}catch(_){}
+  if(!v){v=V[Math.floor(Math.random()*V.length)];try{localStorage.setItem(KEY,v.id);}catch(_){}}
+  window.fruitionLpCta=v.id;
+  try{if(window.posthog)posthog.register({lp_cta_variant:v.id});}catch(_){}
+  var dl=window.dataLayer=window.dataLayer||[];
+  dl.push({event:'lp_cta_variant',lp_cta_variant:v.id});
+  var b=document.querySelector('.lp-audit-sec .lp-btn');
+  if(b){
+    if(b.firstChild&&b.firstChild.nodeType===3)b.firstChild.nodeValue=v.label;
+    b.addEventListener('click',function(){dl.push({event:'lp_cta_click',lp_cta_variant:v.id});});
+  }
+  window.addEventListener('message',function(e){
+    if(e.origin!=='https://calendly.com')return;
+    var d=e.data;
+    if(d&&d.event==='calendly.event_scheduled')dl.push({event:'lp_cta_booking',lp_cta_variant:v.id});
+  });
+})();
+</script>`
 }

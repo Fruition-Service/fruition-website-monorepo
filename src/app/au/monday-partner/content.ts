@@ -27,8 +27,8 @@ export const html = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>monday.com Platinum Partner Australia | Fixed-Fee Implementation | Fruition</title>
-<meta name="description" content="Certified monday.com Platinum Partner headquartered in Sydney. Fixed-fee implementation, CRM builds and training delivered in 2-4 weeks by Australian consultants.">
+<title>monday.com Platinum Partner Australia | Outcome-Focused Implementation | Fruition</title>
+<meta name="description" content="Certified monday.com Platinum Partner headquartered in Sydney. Outcome-focused implementation, CRM builds and training delivered in weeks, not months, by Australian consultants.">
 <meta name="robots" content="noindex,follow">
 ${LP_FONTS}
 <style>${LP_CONVERSION_CSS}</style>
@@ -50,46 +50,33 @@ ${LP_FONTS}
 <div>
 <div class="eyebrow">monday.com Platinum Partner</div>
 <h1>Your monday.com <em>Platinum Partner</em> in Australia</h1>
-<p class="sub">Fixed-fee monday.com consulting, CRM builds, integrations and training, scoped by a certified Australian consultant and live in 2-4 weeks, not months.</p>
+<p class="sub">Outcome-focused monday.com consulting, CRM builds, integrations and training, scoped by a certified Australian consultant and live in weeks, not months.</p>
 <ul class="ticks">
-<li>Fixed quote agreed before any build starts, no hourly surprises</li>
+<li>Outcome-focused quote agreed before any build starts, no hourly surprises</li>
 <li>Platinum &amp; Advanced Delivery Partner, monday.com's highest tiers</li>
 <li>900+ implementations incl. Telstra, CSIRO and Transport for NSW</li>
 <li>Australian delivery team, AEST/AEDT and AWST hours, on-site in five cities</li>
 </ul>
 <div class="badges">
-<span class="badge">monday.com Platinum Partner</span>
-<span class="badge">Advanced Delivery Partner</span>
-<span class="badge">900+ implementations</span>
-<span class="badge">NSW Gov ICT Scheme, Advanced supplier</span>
+<img class="badge-img" src="/images/partner-badges/monday.webp" alt="monday.com Platinum Partner" width="387" height="132">
+<img class="badge-img" src="/images/partner-advanced-delivery.png" alt="monday.com Advanced Delivery Partner" width="420" height="128">
+<span class="badge-stat">900+ implementations</span>
 </div>
 </div>
 
 <form class="formcard" id="lead" method="POST" action="#"><!-- FORM-WEBHOOK: Edward -->
-<h2>Get your fixed-fee quote</h2>
-<p class="fsub">An Australian consultant replies within one business day.</p>
+<h2>Get your quote</h2>
 <label for="f-name">Full name</label>
 <input id="f-name" name="name" type="text" autocomplete="name" required>
 <label for="f-email">Work email</label>
 <input id="f-email" name="email" type="email" autocomplete="email" required>
 <label for="f-phone">Phone</label>
 <input id="f-phone" name="phone" type="tel" autocomplete="tel">
-<label for="f-company">Company</label>
-<input id="f-company" name="company" type="text" autocomplete="organization" required>
-<label for="f-need">What do you need?</label>
-<select id="f-need" name="need">
-<option>New monday.com implementation</option>
-<option>monday CRM build / migration</option>
-<option>Integrations &amp; automation</option>
-<option>Training &amp; adoption</option>
-<option>Rescue / optimise an existing setup</option>
-</select>
 <input type="hidden" name="gclid" id="f-gclid">
 <input type="hidden" name="utm_campaign" id="f-utmc">
 <input type="hidden" name="utm_term" id="f-utmt">
 <button class="btn" type="submit">Book My Free Consultation →</button>
 <!-- GTAG-CONVERSION: Vadim &mdash; on success fire gtag conversion, then redirect to thank-you -->
-<p class="fine">No obligation. 100% confidential. We'll tell you if you don't need us.</p>
 </form>
 </div>
 </section>
@@ -147,9 +134,9 @@ ${implementationPackagesSection("Your exact fee is confirmed in your quote. mond
 <div class="wrap">
 <p class="k">What to expect</p>
 <h2 class="sec">How a monday.com <em>implementation works</em></h2>
-<p class="lede">A proven, fixed-fee framework, the same methodology behind 900+ delivered systems.</p>
+<p class="lede">A proven, outcome-focused framework, the same methodology behind 900+ delivered systems.</p>
 <div class="steps">
-<div class="step"><div class="n">1</div><h3>Discovery &amp; scoping</h3><p>We map your workflows and agree a fixed quote before any build starts.</p></div>
+<div class="step"><div class="n">1</div><h3>Discovery &amp; scoping</h3><p>We map your workflows, agree the outcomes and quote before any build starts.</p></div>
 <div class="step"><div class="n">2</div><h3>Solution architecture</h3><p>Boards, automations and dashboards built around how you actually operate.</p></div>
 <div class="step"><div class="n">3</div><h3>Data migration</h3><p>Historical records moved in with everything essential preserved.</p></div>
 <div class="step"><div class="n">4</div><h3>Training &amp; adoption</h3><p>Champions trained, end users enabled, system owned by your team.</p></div>
@@ -161,7 +148,7 @@ ${implementationPackagesSection("Your exact fee is confirmed in your quote. mond
 <div class="wrap">
 <div class="grid4">
 <div><div class="v">900+</div><div class="l">implementations delivered across six offices</div></div>
-<div><div class="v">2-4 wks</div><div class="l">typical kickoff to a live, working system</div></div>
+<div><div class="v">Weeks</div><div class="l">not months, from kickoff to a live, working system</div></div>
 <div><div class="v">260+</div><div class="l">hours saved per year by a typical client team</div></div>
 <div><div class="v">20-30%</div><div class="l">of team time recovered from manual re-keying</div></div>
 </div>
@@ -213,8 +200,8 @@ ${implementationPackagesSection("Your exact fee is confirmed in your quote. mond
 <p class="k">Before you book</p>
 <h2 class="sec">The questions buyers ask <em>us first</em></h2>
 <details open><summary>Is Fruition an official monday.com partner in Australia?</summary><div class="a">Yes, a certified monday.com Platinum Partner and Advanced Delivery Partner headquartered at 64 York Street, Sydney, with consultants delivering on AEST/AEDT and AWST hours. Platinum is monday.com's highest tier, awarded on delivery volume and customer outcomes.</div></details>
-<details><summary>How much does a monday.com implementation cost in Australia?</summary><div class="a">Implementations are quoted as a fixed fee after a scoping call, so the number is agreed before any build starts. A single-team CRM or project workspace sits at the smaller end; multi-department rollouts with migration and integrations sit higher. monday.com licences are billed separately, and we'll tell you which plan tier you actually need.</div></details>
-<details><summary>How long does a rollout take?</summary><div class="a">Most Australian engagements go live in two to four weeks from kickoff. A single-team build can be running inside a week; group-wide rollouts with migration and finance integrations run longer. The schedule is agreed during scoping, not discovered halfway through.</div></details>
+<details><summary>How much does a monday.com implementation cost in Australia?</summary><div class="a">Implementations are quoted around agreed outcomes after a scoping call, so the number is agreed before any build starts. A single-team CRM or project workspace sits at the smaller end; multi-department rollouts with migration and integrations sit higher. monday.com licences are billed separately, and we'll tell you which plan tier you actually need.</div></details>
+<details><summary>How long does a rollout take?</summary><div class="a">Most Australian engagements go live in weeks, not months. A single-team build can be running inside a week; group-wide rollouts with migration and finance integrations run longer. The schedule is agreed during scoping, not discovered halfway through.</div></details>
 <details><summary>Can our data stay in Australia?</summary><div class="a">monday.com offers regional data residency options and publishes its security certifications. We design boards and permissions so data sits where your policy requires, and help you map platform commitments against your compliance needs.</div></details>
 <details><summary>Do you work with Australian government organisations?</summary><div class="a">Yes. Fruition is an approved Advanced-level supplier on the NSW Government ICT Services Scheme (SCM0020) and has delivered through government procurement including QITC frameworks. Insurance certificates and referee details available for tender responses.</div></details>
 </div>

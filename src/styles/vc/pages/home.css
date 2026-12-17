@@ -1133,4 +1133,9 @@
 .vc.vc-p-home .hn-pill img { flex: none; }
 .vc.vc-p-home .ho-ring { z-index: 2; }
 
+/* A/B test home-proof-line (src/lib/experiments/siteTests.ts): the test arm repeats the
+   logo strip's trust line directly under the hero buttons. Client-only, so the control arm
+   and the server HTML never render it. */
+.vc.vc-p-home .hero-proof{margin-top:16px;color:var(--ink-3)}
+
 }

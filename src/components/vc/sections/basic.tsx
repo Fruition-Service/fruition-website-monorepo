@@ -1,4 +1,5 @@
 import { vercelStegaClean } from "@vercel/stega"
+import PartnerBadgeRow from "@/components/sections/PartnerBadgeRow"
 import Link from "next/link"
 import LeadForm from "@/components/sections/LeadForm"
 import { VcFilteredProof } from "./interactive"
@@ -8,12 +9,16 @@ import VcAskPrompt from "./VcAskPrompt"
 import { VcNodes } from "./nodes"
 import { ChannelRows } from "./channelRows"
 import HomeHeroCta from "../HomeHeroCta"
+import ExpCta from "../ExpCta"
+import { ExpLeadForm, HomeProofLine } from "../SiteTests"
+import type { CtaTest } from "@/lib/experiments/siteTests"
 import { Acc, Arrow, Badge, Btn, Ctas, Head, SImg, Sec, SvgIcon, safeSvg } from "../primitives"
 import type {
   VcAuditData,
   VcCardsData,
   VcCasesData,
   VcClosingData,
+  VcCtaData,
   VcHeroData,
   VcItemData,
   VcLogoData,
@@ -141,7 +146,32 @@ function FrameFloatBadges({ badges }: { badges?: VcLogoData[] }) {
  * `homeExperiment` is set for the home page only: its first button runs the
  * `home-hero-cta` A/B test (src/lib/experiments/homeHeroCta.ts).
  */
-export function VcHero({ s, homeExperiment = false }: { s: VcHeroData; homeExperiment?: boolean }) {
+/** The contact hero form; `test` puts its submit label under `contact-form-button`. */
+function HeroForm({ test, ...props }: React.ComponentProps<typeof LeadForm> & { test: boolean }) {
+  return test ? <ExpLeadForm {...props} /> : <LeadForm {...props} />
+}
+
+/** The first button under a label A/B test (siteTests.ts), or the plain button. */
+function testFirst(test?: CtaTest) {
+  return test ? (c: VcCtaData) => <ExpCta cta={c} flag={test.flag} label={test.label} /> : undefined
+}
+
+/**
+ * `homeExperiment`: the home page, whose first button runs `home-hero-cta` and
+ * whose hero carries the `home-proof-line` test. `ctaTest`: a label test on the
+ * first button elsewhere. `formTest`: the contact form's submit label test.
+ */
+export function VcHero({
+  s,
+  homeExperiment = false,
+  ctaTest,
+  formTest = false,
+}: {
+  s: VcHeroData
+  homeExperiment?: boolean
+  ctaTest?: CtaTest
+  formTest?: boolean
+}) {
   const variant = vercelStegaClean(s.variant ?? "")
   const artClass = vercelStegaClean(s.artClass ?? "")
   const isPh = variant === "ph"
@@ -176,7 +206,10 @@ export function VcHero({ s, homeExperiment = false }: { s: VcHeroData; homeExper
         <Acc text={s.heading} />
       </h1>
       {s.lead && <p className="lead">{s.lead}</p>}
-      <Ctas ctas={s.ctas} first={homeExperiment ? (c) => <HomeHeroCta cta={c} /> : undefined} />
+      <Ctas ctas={s.ctas} first={homeExperiment ? (c) => <HomeHeroCta cta={c} /> : testFirst(ctaTest)} />
+      {homeExperiment && <HomeProofLine text={s.trustLabel} />}
+      {/* Region pages: the partner badges for the route (src/data/partnerBadges.ts), from the Partners & badges CMS. */}
+      {s.mapSvg && <PartnerBadgeRow explicitOnly className="mt24" />}
       {!!s.pills?.length && (
         <div className="josh-pills">
           {s.pills.map((p, i) => (
@@ -224,7 +257,8 @@ export function VcHero({ s, homeExperiment = false }: { s: VcHeroData; homeExper
         )}
         {s.form ? (
           <div className="frame">
-            <LeadForm
+            <HeroForm
+              test={formTest}
               variant="vc"
               source="contact-us"
               showCompany={false}
@@ -434,7 +468,7 @@ function CaseHub({ hub }: { hub: NonNullable<VcCasesData["hub"]> }) {
 
 /* ----------------------------------------------------------- audit band */
 
-export function VcAudit({ s }: { s: VcAuditData }) {
+export function VcAudit({ s, ctaTest }: { s: VcAuditData; ctaTest?: CtaTest }) {
   const cls = `cta-band${vercelStegaClean(s.tone ?? "") === "alt" ? " alt" : ""}`
   return (
     <section className={cls} data-sec="audit">
@@ -446,7 +480,11 @@ export function VcAudit({ s }: { s: VcAuditData }) {
             </h2>
             {s.text && <p>{s.text}</p>}
           </div>
-          <Btn cta={s.cta ? { arrow: true, ...s.cta } : null} />
+          {s.cta && ctaTest ? (
+            <ExpCta cta={{ arrow: true, ...s.cta }} flag={ctaTest.flag} label={ctaTest.label} />
+          ) : (
+            <Btn cta={s.cta ? { arrow: true, ...s.cta } : null} />
+          )}
         </div>
       </div>
     </section>
@@ -720,7 +758,7 @@ export function VcProof({ s }: { s: VcProofData }) {
 
 /* --------------------------------------------------------------- closing */
 
-export function VcClosing({ s }: { s: VcClosingData }) {
+export function VcClosing({ s, ctaTest }: { s: VcClosingData; ctaTest?: CtaTest }) {
   return (
     <section className="closing on-dark" data-sec="closing">
       <div className="wrap">
@@ -729,7 +767,7 @@ export function VcClosing({ s }: { s: VcClosingData }) {
           <Acc text={s.heading} em />
         </h2>
         {s.lead && <p className="lead">{s.lead}</p>}
-        <Ctas ctas={s.ctas} />
+        <Ctas ctas={s.ctas} first={testFirst(ctaTest)} />
       </div>
     </section>
   )

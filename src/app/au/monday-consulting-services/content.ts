@@ -36,7 +36,8 @@ ${LP_FONTS}
 <div class="hero-grid">
 <div>
 <div class="badges">
-<span class="badge badge-platinum"><span class="badge-dot"></span> monday.com Platinum Partner</span>
+<img class="badge-img" src="/images/partner-badges/monday.webp" alt="monday.com Platinum Partner" width="387" height="132">
+<img class="badge-img" src="/images/partner-advanced-delivery.png" alt="monday.com Advanced Delivery Partner" width="420" height="128">
 </div>
 <h1>Expert monday.com Consulting Services &amp; Implementation <em>Across Australia</em></h1>
 <p class="sub">Streamline your workflows, maximise efficiency, and build a system your team loves. Book a session with a monday.com Certified Partner today for custom setups, seamless integrations, and end-to-end automation.</p>
@@ -46,24 +47,16 @@ ${LP_FONTS}
 <li>Data migration from spreadsheets and third-party tools</li>
 <li>Champion training for company-wide adoption</li>
 </ul>
-<div class="hero-tags">
-<span>monday.com Platinum Partner</span>
-<span>Advanced Delivery Partner</span>
-<span>900+ implementations</span>
-<span>NSW Gov ICT Scheme, Advanced supplier</span>
-</div>
+<p class="badge-stat">900+ implementations</p>
 </div>
 <div class="form-card hero-card">
 <h2>Get your free workflow blueprint</h2>
-<p class="fsub">An Australian consultant replies within one business day.</p>
 <form action="#" method="post" id="lead">
 <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;overflow:hidden">
 <div class="ff"><label for="h-name">Full Name</label><input type="text" id="h-name" name="name" required placeholder="Your name"></div>
 <div class="ff"><label for="h-email">Business Email</label><input type="email" id="h-email" name="email" required placeholder="you@company.com.au"></div>
 <div class="ff"><label for="h-phone">Phone Number</label><input type="tel" id="h-phone" name="phone" required placeholder="+61 ..."></div>
-<div class="ff"><label for="h-goals">Briefly describe your project or workflow goals</label><textarea id="h-goals" name="goals" placeholder="e.g. We need a CRM and job-tracking system connected to Xero…"></textarea></div>
 <button type="submit" class="form-btn">Book My Free Consultation</button>
-<div class="form-trust">No obligation. 100% confidential.</div>
 </form>
 </div>
 </div>
@@ -188,42 +181,6 @@ ${LP_FONTS}
 <div class="foot">© 2026 Fruition Services Pty Ltd · ABN 12 667 454 006 · 12/64 York Street, Sydney NSW 2000 · Australia &amp; New Zealand</div>
 
 
-<script>
-(function () {
-  var SOURCE = "adwords-lp-au-monday-consulting-services";
-  document.querySelectorAll("form").forEach(function (f) {
-    f.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var btn = f.querySelector("button[type=submit]");
-      var original = btn ? btn.textContent : "";
-      var data = {};
-      new FormData(f).forEach(function (v, k) { data[k] = v; });
-      var payload = {
-        name: (data.name || "").trim() || (data.email || "").split("@")[0] || "AdWords lead",
-        email: data.email || "",
-        source: SOURCE,
-        website: data.website || "",
-        fields: { phone: data.phone || "", goals: data.goals || "" }
-      };
-      if (btn) { btn.disabled = true; btn.textContent = "Sending\\u2026"; }
-      fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      }).then(function (r) { return r.json(); }).then(function (j) {
-        if (!j.ok) throw new Error(j.error || "failed");
-        if (!j.spam) try { (window.dataLayer = window.dataLayer || []).push({ event: "generate_lead", form_source: SOURCE, page_path: location.pathname }); } catch (_) {}
-        if (!j.spam) try { if (window.clarity) { clarity("event", "enquiry_submitted"); clarity("set", "form_source", SOURCE); } } catch (_) {}
-        if (!j.spam) try { if (window.fruitionOpenAiLead) window.fruitionOpenAiLead(); } catch (_) {}
-        f.innerHTML = '<div style="text-align:center;padding:18px 0"><div style="font-size:34px;line-height:1">\\u2713</div><h3 style="margin:10px 0 6px;font-size:19px">Request received</h3><p style="font-size:14px;opacity:.75;line-height:1.5">Thanks \\u2014 our Australian team will be in touch within one business day.</p></div>';
-      }).catch(function () {
-        if (btn) { btn.disabled = false; btn.textContent = original; }
-        alert("Sorry \\u2014 something went wrong sending your request. Please email hello@fruitionservices.io instead.");
-      });
-    });
-  });
-})();
-</script>
 </body>
 </html>
 `
