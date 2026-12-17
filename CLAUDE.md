@@ -12,7 +12,7 @@ No change reaches fruitionservices.io without a preview reviewed by Josh or Edwa
 2. Take the preview URL from the PR's **Preview deployment** link (the Deploy workflow job summary; no PR comment is posted, see #582). For a visual change, also take desktop (1440) and mobile (375) screenshots of the changed page on that preview.
 3. Reply in the Slack thread the request came from (or #fruition-digital when it came another way): the preview link, or the screenshots when the change is visual, plus one line saying what changed.
 4. Wait. Josh or Edward replies approving in that thread. Green CI is not approval, and neither is your own judgement that it looks fine. No reply, no merge. Remind once after a day.
-5. Squash-merge, wait for the Deploy workflow to finish, then reply in the same thread confirming it is live, with the live URL.
+5. Ask Josh or Edward to approve the PR on GitHub, or to squash-merge it themselves. A reply in the Slack thread is the go-ahead, but the branch ruleset only unlocks on a review on the PR, and agents have no bypass. Once it is merged, wait for the Deploy workflow to finish, then reply in the same thread confirming it is live, with the live URL.
 - A revert of a change that is breaking production may ship without waiting; say so in the thread when you do it.
 - Sanity publishes and portal content edits bypass PRs and go live in about two minutes. Treat them the same way: hold the publish until the preview has been approved. Build the preview as a draft or on a preview deployment where the schema allows it, otherwise screenshot the draft in Studio.
 - Open a PR only for a change someone asked for. Nothing else is merged into `production`.
