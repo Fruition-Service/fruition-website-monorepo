@@ -73,6 +73,30 @@ function wantsMarkdown(accept: string | null): boolean {
 // session cookies are.
 const EDITING_HOST = "editing.fruitionservices.io"
 
+// /fruition-team ranked for Indonesian gambling queries ("slot gacor",
+// "winning303") because the page answers 200 with the real team content for
+// any query string, so spam backlinks to /fruition-team?<gambling terms> get
+// crawled and indexed as if they were pages. The page itself carries no spam
+// (checked live as Googlebot). Parameters this page never reads are 301'd to
+// the bare path so those URLs consolidate onto the canonical one. Tracking
+// parameters are kept so campaign attribution still works.
+const TEAM_PATH = "/fruition-team"
+const TEAM_KEEP_PARAM = /^(utm_[a-z0-9_]+|gclid|gbraid|wbraid|fbclid|msclkid|ref)$/i
+
+export function stripTeamSpamParams(url: URL): URL | null {
+  if (url.pathname.replace(/\/+$/, "") !== TEAM_PATH) return null
+  let changed = false
+  for (const key of Array.from(url.searchParams.keys())) {
+    if (!TEAM_KEEP_PARAM.test(key)) {
+      url.searchParams.delete(key)
+      changed = true
+    }
+  }
+  // A bare "?slot-gacor" has a key and no value; searchParams handles it too.
+  if (!changed && !url.search.includes("%") && !/[^a-z0-9_=&.-]/i.test(url.search.slice(1))) return null
+  return changed ? url : null
+}
+
 export function middleware(request: NextRequest) {
   const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase()
   if (host === EDITING_HOST) {
@@ -87,6 +111,8 @@ export function middleware(request: NextRequest) {
     url.port = ""
     return NextResponse.redirect(url, 301)
   }
+  const cleaned = stripTeamSpamParams(request.nextUrl.clone())
+  if (cleaned) return NextResponse.redirect(cleaned, 301)
   const twin = MARKDOWN_TWINS[request.nextUrl.pathname]
   if (twin && wantsMarkdown(request.headers.get("accept"))) {
     const url = request.nextUrl.clone()
