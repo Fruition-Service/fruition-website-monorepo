@@ -6,6 +6,18 @@ This repository is public. Do not commit secret values, `.env*` (except `.env.ex
 
 Verify with `npm test && npm run typecheck && npm run lint` before saying a change is done. `npm run build` takes about 2 minutes and is only needed for build-shape changes (next.config, deps, route structure). Use `npm run preview`, not `next dev`, to debug anything that depends on the Workers runtime.
 
+## Review before publish (since 2026-12-17)
+No change reaches fruitionservices.io without a preview reviewed by Josh or Edward first. Josh asked for this in #fruition-digital on 17 Dec 2026: formatting slips get through when agents push straight to live. The automated gates (CI, branch protection on `production`) check code shape, not how a page looks.
+1. Branch, push, open the PR into `production`. CI runs and `deploy.yml` uploads a preview version.
+2. Take the preview URL from the PR's **Preview deployment** link (the Deploy workflow job summary; no PR comment is posted, see #582). For a visual change, also take desktop (1440) and mobile (375) screenshots of the changed page on that preview.
+3. Reply in the Slack thread the request came from (or #fruition-digital when it came another way): the preview link, or the screenshots when the change is visual, plus one line saying what changed.
+4. Wait. Josh or Edward replies approving in that thread. Green CI is not approval, and neither is your own judgement that it looks fine. No reply, no merge. Remind once after a day.
+5. Squash-merge, wait for the Deploy workflow to finish, then reply in the same thread confirming it is live, with the live URL.
+- A revert of a change that is breaking production may ship without waiting; say so in the thread when you do it.
+- Sanity publishes and portal content edits bypass PRs and go live in about two minutes. Treat them the same way: hold the publish until the preview has been approved. Build the preview as a draft or on a preview deployment where the schema allows it, otherwise screenshot the draft in Studio.
+- Open a PR only for a change someone asked for. Nothing else is merged into `production`.
+- The Fruition delivery bot (`fd.py`) already does this for monday cards: before/after screenshots go to Edward on Telegram and it merges only after he taps Approve. Slack-originated work gets the same treatment by hand in the thread.
+
 ## SEO hold: headings (since 2026-11-11)
 Do not change any H1-H6 heading or subheading text, level or wording on fruitionservices.io pages based on Annica Galang's two suggestion PDFs ('[For SEO Review] Services pages - Copy suggestions' and '[For SEO and Design Review] Site-wide edit suggestions') until Vadim (Fruition SEO) has reviewed them and confirmed in Slack. Frequent layout and heading changes hurt SEO.
 - Other copy and design changes from the monday item 'Website design edit suggestions' may proceed.

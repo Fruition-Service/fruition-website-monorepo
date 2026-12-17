@@ -80,7 +80,9 @@ repo **variables** `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`
 must already exist on the Worker.
 
 ### 3.3 Normal release
-1. PR into `production`; wait for CI and open the preview URL from the PR comment.
+1. PR into `production`; wait for CI and open the preview URL from the PR Preview deployment link
+   (Deploy workflow run summary; no PR comment is posted, see #582). The preview goes to Josh or
+   Edward in Slack for review before the merge, see [Review before publish](../CLAUDE.md).
 2. Squash-merge. `deploy.yml` deploys within a few minutes.
 3. Smoke-test production: home, a region page, `/pricing`, a blog post, `/contact-us#book`, and
    `/internal` login if you touched the portal.
@@ -111,7 +113,7 @@ must already exist on the Worker.
 |---|---|---|
 | Local, Node | `npm run dev` → http://localhost:3000 | `.env.local` (copy `.env.example`) |
 | Local, Workers runtime | `npm run preview` | `.dev.vars` |
-| PR preview | `https://<version>-fruition-landing.<subdomain>.workers.dev` (from the PR comment) | Same Worker secrets as production |
+| PR preview | `https://<version>-fruition-landing.<subdomain>.workers.dev` (from the PR Preview deployment link, or the Deploy workflow run summary) | Same Worker secrets as production |
 | Production | https://www.fruitionservices.io | Worker secrets |
 
 **PR previews share production secrets and data.** A preview talks to the live Sanity dataset,
