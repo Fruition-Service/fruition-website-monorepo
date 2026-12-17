@@ -456,7 +456,9 @@ export const FAQ_CONTACT_EMAIL = "contact@fruitionservices.io"
  */
 export function withFaq(html: string): string {
   if (html.includes('class="lp-faq-head"')) return html
-  const first = html.indexOf("<details")
+  // Skip package disclosures (<details class="pmore">): the FAQ is the first
+  // plain question block.
+  const first = html.search(/<details(?!\s+class=)/)
   if (first < 0) return html
   const at = html.lastIndexOf("<section", first)
   const end = at < 0 ? -1 : elementEnd(html, at, "section")

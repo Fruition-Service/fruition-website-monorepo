@@ -114,7 +114,7 @@ Calendly embed &mdash; UK/EMEA round-robin &mdash; UK team ONLY
 </div>
 </section>
 
-${implementationPackagesSection("Your exact fee is confirmed in your quote. monday.com licences are billed separately by monday.com.")}
+${implementationPackagesSection("Your exact fee is confirmed in your quote. Software licences are billed separately by the provider.")}
 <section>
 <div class="wrap">
 <p class="k">What we deliver</p>
