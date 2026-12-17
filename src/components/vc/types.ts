@@ -178,9 +178,11 @@ export interface VcPriceCardData {
   _key?: string; cardClass?: string; logo?: VcImage; logoShape?: string; kicker?: string; title?: string; body?: string; meta?: string
   priceLabel?: string; price?: string; unit?: string; quote?: string; bestLabel?: string; best?: string; bullets?: string[]
   cta?: VcCtaData; linkLabel?: string; href?: string
+  priceOnsite?: string; moreLabel?: string; moreBody?: string; moreBullets?: string[]
 }
 export interface VcPriceCardsData extends Base {
   _type: "vcPriceCards"; head?: VcHeadData; gridClass?: string; items?: VcPriceCardData[]
+  deliveryToggle?: boolean; deliveryNote?: string
   notes?: { _key?: string; label?: string; body?: string; links?: { _key?: string; label?: string; href?: string }[] }[]
 }
 export interface VcLinkCardsData extends Base { _type: "vcLinkCards"; head?: VcHeadData; gridClass?: string; items?: { _key?: string; title?: string; href?: string }[] }

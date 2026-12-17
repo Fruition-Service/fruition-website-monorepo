@@ -15,6 +15,11 @@ const clean = (s?: string) => vercelStegaClean(s ?? "").trim()
 /** "$2,500", "US$2,500" or "A$18,000" -> 2500 / 18000. */
 const amount = (s?: string) => Number(clean(s).replace(/[^0-9.]/g, "")) || 0
 /** Service rows carry their own currency ("A$8,000", "US$3,000"); a bare "$" there means AUD. */
+/** Package cards are written in AUD ("A$1,250"); an older bare "$2,500" still reads as USD. */
+const priceOf = (s?: string) => {
+  const p = currency.parse(clean(s), "USD")
+  return { amount: p?.amount ?? amount(s), currency: p?.currency ?? "USD" }
+}
 const rowPrice = (s?: string) => {
   const p = currency.parse(clean(s), "AUD")
   return { minPrice: p?.amount ?? amount(s), priceCurrency: p?.currency ?? "AUD" }
@@ -38,8 +43,8 @@ export function buildPricingJsonLd(page: VcPageData, seo: { title?: string; desc
       description: known?.offerDescription ?? clean(it.best),
       url: `${PAGE_URL}#packages`,
       priceSpecification: monthly
-        ? { "@type": "UnitPriceSpecification", price: amount(it.price), priceCurrency: "USD", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" } }
-        : { "@type": "PriceSpecification", minPrice: amount(it.price), priceCurrency: "USD" },
+        ? { "@type": "UnitPriceSpecification", price: priceOf(it.price).amount, priceCurrency: priceOf(it.price).currency, referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" } }
+        : { "@type": "PriceSpecification", minPrice: priceOf(it.price).amount, priceCurrency: priceOf(it.price).currency },
       itemOffered: { "@type": "Service", name: known?.offerServiceName ?? name },
     }
   })

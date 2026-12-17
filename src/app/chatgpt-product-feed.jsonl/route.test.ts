@@ -13,8 +13,8 @@ const page = {
       _type: "vcPriceCards",
       anchor: "packages",
       items: [
-        { title: "Training & Optimisation", price: "$2,500", unit: "one-time", meta: "1 team", best: "teams on monday.com." },
-        { title: "Deployed Engineer", price: "$2,500", unit: "per month" },
+        { title: "Training & Optimisation", price: "A$1,250", unit: "one-time", meta: "1 team", best: "teams on monday.com." },
+        { title: "Monthly Support", price: "A$550", unit: "per month" },
         { title: "Custom", price: "", unit: "" },
       ],
     },
@@ -32,7 +32,7 @@ describe("ChatGPT product feed", () => {
   const rows = buildFeedRows(page)
 
   it("emits one row per priced package and skips unpriced and monday.com service rows", () => {
-    expect(rows.map((r) => r.item_id)).toEqual(["monday-training-optimisation", "monday-deployed-engineer", "atlassian-jira"])
+    expect(rows.map((r) => r.item_id)).toEqual(["monday-training-optimisation", "monday-monthly-support", "atlassian-jira"])
   })
 
   it("fills every required OpenAI feed field", () => {
@@ -40,7 +40,8 @@ describe("ChatGPT product feed", () => {
   })
 
   it("prices everything in USD with two decimals, converting AUD", () => {
-    expect(rows[0].price).toBe("2500.00 USD")
+    expect(rows[0].price).toMatch(/^\d+\.00 USD$/)
+    expect(rows[0].title).toBe("Training & Optimisation implementation package")
     expect(rows[1].title).toMatch(/monthly/)
     expect(rows[2].price).toMatch(/^\d+\.00 USD$/)
     expect(rows[2].url).toBe("https://www.fruitionservices.io/atlassian-consulting#jira")
