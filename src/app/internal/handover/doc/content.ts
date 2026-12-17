@@ -570,7 +570,7 @@ npx wrangler whoami          <span class="c"># confirm it is Fruition, not a per
         <text x="758" y="228" class="s">wrangler rollback</text>
       </svg>
       </div>
-      <figcaption><b>Two workflows run on every PR.</b> <code>ci.yml</code> gates the merge; <code>deploy.yml</code> uploads a new Worker version without moving traffic and comments a <code>*.workers.dev</code> preview URL. After the merge, <code>deploy.yml</code> deploys to the live Worker. ISR pages can keep serving the old render for up to 60s after a deploy or rollback.</figcaption>
+      <figcaption><b>Two workflows run on every PR.</b> <code>ci.yml</code> gates the merge; <code>deploy.yml</code> uploads a new Worker version without moving traffic and links a <code>*.workers.dev</code> preview URL on the PR. After the merge, <code>deploy.yml</code> deploys to the live Worker. ISR pages can keep serving the old render for up to 60s after a deploy or rollback.</figcaption>
     </figure>
     <div class="grid2">
       <div class="card">

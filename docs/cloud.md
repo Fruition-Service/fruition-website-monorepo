@@ -70,7 +70,7 @@ dependency can fail the deploy; see [`architecture.md` §7.3](./architecture.md#
 | Workflow | Trigger | Does |
 |---|---|---|
 | `ci.yml` | PR and push to `production` | Typecheck, test, lint (Node 22), in parallel |
-| `deploy.yml` → `preview` | Every PR | `npm run upload`, comments the `*.workers.dev` preview URL on the PR |
+| `deploy.yml` → `preview` | Every PR | `npm run upload`, links the `*.workers.dev` preview URL on the PR as the Preview deployment (no comment, so no email) |
 | `deploy.yml` → `deploy` | Push to `production` | `npm run deploy` |
 | `vault-sync.yml` | Every push | Mirrors commit metadata to an external notes vault. Not part of the site |
 
