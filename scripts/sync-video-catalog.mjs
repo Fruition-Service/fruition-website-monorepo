@@ -22,7 +22,7 @@ const OUT = "src/lib/videoCatalog.generated.ts"
 
 // Video ids hardcoded in components rather than authored in Sanity. Sanity
 // discovery cannot see these, so list them here.
-const EXTRA_IDS = ["7vtrtlfC1Zg"]
+const EXTRA_IDS = ["7vtrtlfC1Zg", "gA0DrLjNiDM", "S941heCDsWw", "qfU-lauww6E"]
 
 const YT_ID = /(?:youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{8,})/g
 const UA =

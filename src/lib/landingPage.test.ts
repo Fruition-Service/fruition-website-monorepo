@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 import { withLandingPageTracking } from "./landingPage"
 import { REGION_BOOKING } from "./regionBooking"
 import { RYZE_PIXEL_URL } from "./ryzePixel"
+import { CTA_VARIANTS, bandCopy } from "./landingPageBands"
 import { html as legal } from "@/app/au/monday-for-legal-teams/content"
 import { html as aiConsulting } from "@/app/au/ai-business-consulting-services/content"
 import { html as monday } from "@/app/au/monday-consulting-services/content"
@@ -37,10 +38,18 @@ describe("withLandingPageTracking", () => {
     const guarded =
       "try{if(window.clarity){clarity('event','enquiry_submitted');clarity('set','form_source',SOURCE);}}catch(_){}"
     expect(out.split(guarded)).toHaveLength(2)
-    const okCheck = out.indexOf("if(!j.ok)throw")
+    const okCheck = out.indexOf("if(!j.ok)")
     expect(okCheck).toBeGreaterThan(-1)
     expect(out.indexOf(guarded)).toBeGreaterThan(okCheck)
-    expect(out.indexOf(guarded)).toBeLessThan(out.indexOf(".catch(function(){", okCheck))
+    expect(out.indexOf(guarded)).toBeLessThan(out.indexOf(".catch(function(err){", okCheck))
+  })
+
+  it("loads PostHog once in head behind the consent gate and tags Calendly bookings", () => {
+    const out = withLandingPageTracking(legal, opts)
+    expect(out.split("posthog.init(")).toHaveLength(2)
+    expect(out).toContain("phc_kQrn7uDvZwqM3ufvBn2QmP7Lm97RscjApS7gbcKMF6dt")
+    expect(out).toContain('posthog.capture("booking_scheduled"')
+    expect(out.indexOf("posthog.init(")).toBeLessThan(out.indexOf("</head>"))
   })
 
   it("loads Clarity in head behind the live-host and consent gates", () => {
@@ -53,20 +62,40 @@ describe("withLandingPageTracking", () => {
     expect(out.indexOf("clarity.ms/tag")).toBeLessThan(out.indexOf("</head>"))
   })
 
-  it("hand-written lead handlers fire the guarded Clarity event after j.ok", () => {
+  it("gives the two formerly hand-wired AU pages the shared handler", () => {
     for (const page of [aiConsulting, monday]) {
       const out = withLandingPageTracking(page, opts)
-      const guarded = 'try { if (window.clarity) { clarity("event", "enquiry_submitted"); clarity("set", "form_source", SOURCE); } } catch (_) {}'
-      expect(out.split(guarded)).toHaveLength(2)
-      expect(out.indexOf(guarded)).toBeGreaterThan(out.indexOf("if (!j.ok) throw"))
+      expect(out).toContain("fetch('/api/leads'")
+      expect(out.match(/generate_lead/g)).toHaveLength(1)
     }
   })
 
   it("leaves pages with their own /api/leads handler alone", () => {
-    const out = withLandingPageTracking(aiConsulting, opts)
-    expect(out).not.toContain("fetch('/api/leads'")
+    const own = legal.replace("</body>", "<script>fetch('/api/leads');/*generate_lead*/</script></body>")
+    const out = withLandingPageTracking(own, opts)
+    expect(out).not.toContain("flp-party")
     expect(out.match(/generate_lead/g)).toHaveLength(1)
     expect(out).toContain("GTM-PF6XWTL6")
+  })
+
+  it("blocks free mailboxes on ad pages and sends the email domain as company", () => {
+    const out = withLandingPageTracking(legal, opts)
+    expect(out).toContain("var WORK_ONLY=SOURCE.indexOf('adwords-lp-')===0")
+    expect(out).toContain('"gmail.com"')
+    expect(out).toContain('"outlook.com"')
+    expect(out).toContain("em.setCustomValidity(isFree(em.value.trim())?WORK_MSG:'')")
+    expect(out).toContain("company:data.company||(isFree(email)?'':domainOf(email))")
+  })
+
+  it("dings, celebrates and scrolls to the booking band only after the lead is accepted", () => {
+    const out = withLandingPageTracking(legal, opts)
+    const okCheck = out.indexOf("if(!j.ok)")
+    const celebrate = out.indexOf("ding(ac);\n          celebrate();")
+    expect(okCheck).toBeGreaterThan(-1)
+    expect(celebrate).toBeGreaterThan(okCheck)
+    expect(out).toContain("document.getElementById('book')")
+    expect(out).toContain("prefers-reduced-motion: reduce")
+    expect(legal).toContain('id="book"')
   })
 
   it("adds social preview tags built from the page's own title", () => {
@@ -105,5 +134,32 @@ describe("withLandingPageTracking", () => {
     expect(out).toContain('e.origin!=="https://calendly.com"')
     expect(out).toContain('e.data.event!=="calendly.event_scheduled"')
     expect(out).toContain('window.ryzeq.push(["track","lead"])')
+  })
+})
+
+describe("CTA A/B test", () => {
+  it("runs on the monday.com partner pages, after the lead form script", async () => {
+    const { html } = await import("@/app/us/monday-partner/content")
+    const out = withLandingPageTracking(html, { source: "adwords-lp-us-monday-partner", region: "NA" })
+    expect(out).toContain("fr_lp_cta")
+    expect(out).toContain("lp_cta_booking")
+    expect(out.indexOf("fr_lp_cta")).toBeGreaterThan(out.indexOf("/api/leads"))
+    expect(out).toContain("lp_cta_variant:window.fruitionLpCta")
+  })
+
+  it("covers the SEA partner page", async () => {
+    const { html } = await import("@/app/sea/monday-partner-singapore-malaysia/content")
+    const out = withLandingPageTracking(html, { source: "adwords-lp-sea-monday-partner-singapore-malaysia", region: "SEA" })
+    expect(out).toContain("fr_lp_cta")
+  })
+
+  it("leaves other pages alone", () => {
+    const out = withLandingPageTracking(legal, { source: "adwords-lp-au-monday-for-legal-teams", region: "APAC" })
+    expect(out).not.toContain("fr_lp_cta")
+  })
+
+  it("keeps the control as the first variant, matching the server-rendered button", () => {
+    expect(CTA_VARIANTS[0].label).toBe(bandCopy("adwords-lp-us-monday-partner", "NA")!.audit[3])
+    expect(new Set(CTA_VARIANTS.map((v) => v.id)).size).toBe(CTA_VARIANTS.length)
   })
 })

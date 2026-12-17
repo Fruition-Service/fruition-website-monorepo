@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { notifySlack, pushToMonday, type LeadPayload } from "@/lib/leadNotify"
+import { isFreeMail, WORK_EMAIL_MESSAGE } from "@/lib/freeMail"
 
 export const runtime = "nodejs"
 export const maxDuration = 30
@@ -38,6 +39,10 @@ export async function POST(req: Request) {
   if (!name) return NextResponse.json({ ok: false, error: "Name is required." }, { status: 400 })
   if (!EMAIL_RE.test(email)) {
     return NextResponse.json({ ok: false, error: "A valid email is required." }, { status: 400 })
+  }
+  // Ad landing pages ask for a work email; their form script blocks free mail too.
+  if (p.source?.startsWith("adwords-lp-") && isFreeMail(email)) {
+    return NextResponse.json({ ok: false, error: WORK_EMAIL_MESSAGE }, { status: 400 })
   }
 
   const clean: LeadPayload = {

@@ -106,7 +106,9 @@ describe("Version C footer and banner", () => {
   })
 
   it("marks the footer booking CTA as a tracked, same-tab link", () => {
-    expect(html).toMatch(/<a href="\/contact-us#book" data-cta-variant="primary" class="btn inverse sm">/)
+    // Only data-* attributes (the footer-cta-label test's label and flag) may sit between, so no target.
+    expect(html).toMatch(/<a href="\/contact-us#book" data-cta-variant="primary"(?: data-[\w-]+="[^"]*")* class="btn inverse sm">/)
+    expect(html).toContain('data-exp="footer-cta-label"')
   })
 
   it("links LUCA Robotics under Ventures with a followed link", () => {

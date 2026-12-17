@@ -51,6 +51,12 @@ export const GENERATED_VIDEO_CATALOG: Record<string, VideoCatalogEntry> = {
     uploadDate: "2025-11-11T23:01:03-08:00",
     duration: "PT1M31S",
   },
+  // Fruition Services
+  gA0DrLjNiDM: {
+    name: "monday.com Platinum Partner - Case Study with Office Furniture Company by Fruition",
+    uploadDate: "2026-08-31T19:30:18-07:00",
+    duration: "PT1M59S",
+  },
   // Hootsuite
   "7zC5uxk0lc8": {
     name: "How to Use Hootsuite in 15 Minutes",

@@ -23,6 +23,12 @@ describe("withLandingPageLayout", () => {
 
     expect(hero).toBeGreaterThanOrEqual(0)
     expect(proof).toBeGreaterThan(hero)
+    // The Star Aviation video: once, between the hero and the proof band.
+    const video = out.search(/<section class="lpv[ "][^>]*id="case-study-video">/)
+    expect(video).toBeGreaterThan(hero)
+    expect(video).toBeLessThan(proof)
+    expect(out.match(/class="lpv[ "]/g)).toHaveLength(1)
+    expect(out).toContain("7vtrtlfC1Zg")
     if (booking >= 0) {
       expect(booking).toBeGreaterThan(proof)
       expect(booking).toBeLessThan(footer)
@@ -151,5 +157,21 @@ describe("extractProof", () => {
     expect(names).toHaveLength(6)
     expect(names).not.toContain("Acciona")
     expect(names).toContain("Qanstruct")
+  })
+})
+
+describe("logo wall dedupe", () => {
+  it("drops a region logo that reuses a page logo's image under another name", async () => {
+    const { html } = await import("@/app/us/monday-partner/content")
+    const page = extractProof(html).logos.find((l) => l.alt === "Craters & Freighters")!
+    const fill = [
+      { src: page.src.replace(/\?.*$/, "") + "?w=260&fit=max&auto=format", alt: "Craters & Freighters Franchise Co" },
+      { src: "https://cdn.sanity.io/images/x/production/" + "a".repeat(40) + "-10x10.png", alt: "Other Client" },
+    ]
+    const out = withLandingPageLayout(html, shared, "NA", undefined, fill)
+    const grid = out.match(/<div class="lpp-grid">([\s\S]*?)<\/div>\s*<\/div>\s*<\/section>/)![1]
+    const alts = [...grid.matchAll(/alt="([^"]*)"/g)].map((m) => m[1])
+    expect(alts.filter((a) => a.startsWith("Craters"))).toHaveLength(1)
+    expect(alts).toContain("Other Client")
   })
 })

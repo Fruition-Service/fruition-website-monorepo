@@ -53,29 +53,17 @@ ${LP_FONTS}
 </div>
 <form class="formcard" id="lead" method="POST" action="#"><!-- FORM-WEBHOOK: Edward -->
 <h2>Get your fixed-fee quote</h2>
-<p class="fsub">A UK consultant replies within one business day.</p>
 <label for="f-name">Full name</label>
 <input id="f-name" name="name" type="text" autocomplete="name" required>
 <label for="f-email">Work email</label>
 <input id="f-email" name="email" type="email" autocomplete="email" required>
 <label for="f-phone">Phone</label>
 <input id="f-phone" name="phone" type="tel" autocomplete="tel">
-<label for="f-company">Company</label>
-<input id="f-company" name="company" type="text" autocomplete="organization" required>
-<label for="f-need">What do you need?</label>
-<select id="f-need" name="need">
-<option>New base44 app build</option>
-<option>Workflow automation</option>
-<option>Custom forms and dashboards</option>
-<option>Integration with existing tools</option>
-<option>Training and rollout</option>
-</select>
 <input type="hidden" name="gclid" id="f-gclid">
 <input type="hidden" name="utm_campaign" id="f-utmc">
 <input type="hidden" name="utm_term" id="f-utmt">
 <button class="btn" type="submit">Book My Free Consultation &rarr;</button>
 <!-- GTAG-CONVERSION: Vadim &mdash; fire conversion on success, then redirect to /uk/thank-you -->
-<p class="fine">No obligation. 100% confidential. We&rsquo;ll tell you if you don&rsquo;t need us.</p>
 </form>
 </div>
 </section>

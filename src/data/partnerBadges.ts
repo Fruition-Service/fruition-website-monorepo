@@ -45,6 +45,9 @@ export const PARTNER_BADGES: Record<PartnerBadgeKey, ServicePartnerBadge> = {
 
 const AI_BADGES: PartnerBadgeKey[] = ["claude", "openai", "elevenlabs", "googleCloud"]
 
+/** Region pages: monday first, then the other partnerships we hold. */
+const REGION_BADGES: PartnerBadgeKey[] = ["monday", "hubspot", "atlassian", "make", "claude"]
+
 /**
  * Route prefix to badges, most specific first. A prefix matches the path
  * itself and anything under it. Routes not listed get DEFAULT_BADGES.
@@ -72,6 +75,10 @@ const ROUTE_BADGES: Array<[prefix: string, badges: PartnerBadgeKey[]]> = [
   // Other partner pages (Aircall, Hootsuite, guidde, n8n, ...) have no badge
   // in the set yet, so they show none rather than an unrelated monday badge.
   ["/partnerships", []],
+  // The six region pages show the whole partner set beside their country map.
+  ...["australia", "uk", "us", "singapore", "india", "philippines"].map(
+    (c): [string, PartnerBadgeKey[]] => [`/monday-partner-${c}`, REGION_BADGES],
+  ),
   ["/ai-strategy-and-execution", AI_BADGES],
   ["/ai-consulting", AI_BADGES],
 ]

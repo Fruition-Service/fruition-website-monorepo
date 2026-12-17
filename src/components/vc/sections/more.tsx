@@ -6,6 +6,8 @@ import { ChannelRows } from "./channelRows"
 import type { VcBlogListData, VcFaqHubData, VcStoriesData, VcFormEmbedData, VcRemoteData, VcChannelsData, VcLeadershipData, VcOfficesData, VcTeamTabsData, VcSharedData, VcTeamMember, VcAnswerData, VcCoverageData, VcStatsRowData, VcTeamData, VcDirectoryData, VcPartnerStatusData, VcToolkitData, VcFixData, VcIndustryTabsData, VcPara, VcTableData, VcTextPairData, VcTrackData, VcVideoData } from "../types"
 import { VcClock, VcDirectoryGrid, VcFixPicker, VcIndustryTabsView, VcTeamCard, VcTeamTabsShell, VcTrackFinder } from "./interactive"
 import VcVideoPlayer from "./VcVideoPlayer"
+import VcVideoPicker from "./VcVideoPicker"
+import type { FeaturedVideo } from "@/data/featuredVideos"
 import VcStoriesGrid from "./VcStoriesGrid"
 import { VcBlogGrid, VcFaqHubView } from "./hubs"
 import { getVcBlogCards } from "@/sanity/vcQueries"
@@ -23,9 +25,14 @@ function Paras({ paras }: { paras?: VcPara[] }) {
 }
 
 /** Video case study. Emits VideoObject JSON-LD for the one video it shows. */
-export function VcVideo({ s }: { s: VcVideoData }) {
+/** `videos` (region pages) swaps the single Sanity video for a picker of several. */
+export function VcVideo({ s, videos }: { s: VcVideoData; videos?: FeaturedVideo[] }) {
   const id = vercelStegaClean(s.youtubeId ?? "")
-  const ld = id ? buildVideoObject({ id }) : null
+  const ld = videos?.length
+    ? videos.map((v) => buildVideoObject({ id: v.id, title: v.title })).filter(Boolean)
+    : id
+      ? buildVideoObject({ id })
+      : null
   return (
     <Sec tone={s.tone} pageSpecific={s.pageSpecific} anchor={s.anchor} cls={s.sectionClass} inner="wrap case" dataSec="video">
       {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />}
@@ -48,7 +55,7 @@ export function VcVideo({ s }: { s: VcVideoData }) {
           </dl>
         )}
       </div>
-      <VcVideoPlayer id={id} poster={s.poster} alt={s.poster?.alt ?? (s.heading ? vercelStegaClean(s.heading).replace(/\*/g, "") : undefined)} caption={s.caption} />
+      {videos?.length ? <VcVideoPicker videos={videos} /> : <VcVideoPlayer id={id} poster={s.poster} alt={s.poster?.alt ?? (s.heading ? vercelStegaClean(s.heading).replace(/\*/g, "") : undefined)} caption={s.caption} />}
     </Sec>
   )
 }

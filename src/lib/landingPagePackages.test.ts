@@ -23,7 +23,7 @@ describe("Implementation packages on the monday-partner ad pages", () => {
 
       const section = out.slice(pkgs, out.indexOf("</section>", pkgs))
       expect(section).toContain('<h2 class="sec">Implementation packages</h2>')
-      for (const tier of ["Training &amp; Optimisation", "Lock-Step", "Deployed Engineer"]) {
+      for (const tier of ["Quick Start", "US$999", "Lock-Step", "Deployed Engineer"]) {
         expect(section).toContain(tier)
       }
       // Orphaned page: the section only links to the page's own form.

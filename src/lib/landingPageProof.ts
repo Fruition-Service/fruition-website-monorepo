@@ -115,6 +115,16 @@ function initials(name?: string): string {
     .join("")
 }
 
+/** The Sanity asset hash of a logo URL, or the URL without its query when it is not a Sanity asset. */
+function logoAsset(src: string): string {
+  return src.match(/[0-9a-f]{40}/)?.[0] ?? src.split("?")[0]
+}
+
+/** True when two logos are the same client: the same name, or the same image under another name. */
+export function sameLogo(a: ProofLogo, b: ProofLogo): boolean {
+  return a.alt.trim().toLowerCase() === b.alt.trim().toLowerCase() || logoAsset(a.src) === logoAsset(b.src)
+}
+
 /** Pulls the proof content a landing page was authored with. */
 export function extractProof(html: string): ProofContent {
   const quotes: ProofQuote[] = []

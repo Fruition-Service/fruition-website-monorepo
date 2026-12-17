@@ -3,6 +3,8 @@
 import { usePathname } from "next/navigation"
 import { vercelStegaClean } from "@vercel/stega"
 import { bookingHrefForPath } from "@/lib/bookingLink"
+import { useSiteTest } from "@/lib/experiments/useSiteTest"
+import { FOOTER_CTA_LABEL_FLAG, FOOTER_CTA_TEST_LABEL } from "@/lib/experiments/siteTests"
 
 /**
  * The footer's booking CTA.
@@ -16,6 +18,9 @@ import { bookingHrefForPath } from "@/lib/bookingLink"
  * `target`. `data-cta-variant` makes the click a tracked `cta_click`
  * (src/lib/ctaTracking.ts), as it was when this was a CtaButton. Styled by
  * `.vcf .btn` in src/styles/vc/chrome.css.
+ *
+ * The label is under the `footer-cta-label` A/B test (lib/experiments/siteTests.ts):
+ * control is the Site Settings label, the test arm swaps it on the client.
  */
 export default function FooterBookingCta({
   url,
@@ -26,12 +31,20 @@ export default function FooterBookingCta({
   label: string
 }) {
   const pathname = usePathname()
+  const isTest = useSiteTest(FOOTER_CTA_LABEL_FLAG, `[data-exp="${FOOTER_CTA_LABEL_FLAG}"]`)
+  const shown = isTest ? FOOTER_CTA_TEST_LABEL : label
 
   return (
-    <a href={bookingHrefForPath(url, pathname)} data-cta-variant="primary" className="btn inverse sm">
+    <a
+      href={bookingHrefForPath(url, pathname)}
+      data-cta-variant="primary"
+      data-cta-label={vercelStegaClean(shown).trim()}
+      data-exp={FOOTER_CTA_LABEL_FLAG}
+      className="btn inverse sm"
+    >
       <span className="roll">
-        <span>{label}</span>
-        <span aria-hidden>{vercelStegaClean(label)}</span>
+        <span>{shown}</span>
+        <span aria-hidden>{vercelStegaClean(shown)}</span>
       </span>
     </a>
   )
