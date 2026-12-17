@@ -298,6 +298,33 @@ section[style*="--tint"] .card,.alt .card,section[style*="--tint"] .step,.alt .s
 .pkg.feat li::before{background-color:#fff}
 .pnote{font-size:13px;color:var(--faint);margin-top:20px}
 
+/* Delivery toggle and per-package disclosure (Josh Jebathilak review, 17 Dec 2026) */
+.pdel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.pdel-l{font:400 12px/1.3 var(--mono);letter-spacing:.02em;text-transform:uppercase;color:var(--faint)}
+.pdel-i{position:absolute;opacity:0;pointer-events:none}
+.pdel-b{font-size:14px;font-weight:500;line-height:1;padding:9px 16px;border:1px solid var(--lilac);border-radius:var(--pill);background:var(--surface);color:var(--muted);cursor:pointer}
+.pdel-i:checked+.pdel-b{background:var(--navy);border-color:var(--navy);color:#fff}
+.pdel-i:focus-visible+.pdel-b{outline:2px solid var(--brand);outline-offset:2px}
+.pdel-n{font-size:13px;color:var(--faint)}
+.pv-s{display:none}
+.pkgs-wrap:has(#pdel-onsite:checked) .pv-r{display:none}
+.pkgs-wrap:has(#pdel-onsite:checked) .pv-s{display:inline}
+.pmore{margin-top:14px;border-top:1px solid var(--lilac);padding-top:12px}
+.pmore summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;color:var(--brand)}
+.pmore summary::-webkit-details-marker{display:none}
+.pmore summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.pmore[open] summary::after{transform:rotate(-135deg)}
+.pkg .pmore-b{padding-top:10px;font-size:14px;line-height:1.55;color:var(--muted)}
+.pkg .pmore-b p{margin:0 0 10px}
+.pkg .pmore-b ul{list-style:none;margin:0;flex:none}
+.pkg .pmore-b li{font-size:14px;line-height:1.45;padding-left:18px;margin:0 0 8px;color:var(--fg)}
+.pkg .pmore-b li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.pkg.feat .pmore{border-color:rgba(255,255,255,.14)}
+.pkg.feat .pmore summary,.pkg.feat .pmore-b li{color:#fff}
+.pkg.feat .pmore-b{color:rgba(255,255,255,.72)}
+.pkg.feat .pmore-b li::before{background:#fff}
+@media(max-width:820px){.pdel-n{flex-basis:100%}}
+
 /* Booking band: the site's midnight booking section */
 .final{--light:rgba(255,255,255,.72);--purple:#fff;color:#fff;background:var(--navy)}
 .final .inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}

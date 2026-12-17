@@ -23,9 +23,26 @@ describe("Implementation packages on the monday-partner ad pages", () => {
 
       const section = out.slice(pkgs, out.indexOf("</section>", pkgs))
       expect(section).toContain('<h2 class="sec">Implementation packages</h2>')
-      for (const tier of ["Quick Start", "US$999", "Lock-Step", "Deployed Engineer"]) {
-        expect(section).toContain(tier)
+      for (const text of [
+        "Training &amp; Optimisation",
+        "A$1,250",
+        "Lock-Step",
+        "A$4,500",
+        "Monthly Support",
+        "A$550",
+        "A$2,500",
+        "A$9,000",
+        "pdel-remote",
+        "pdel-onsite",
+        "See more on this package",
+      ]) {
+        expect(section).toContain(text)
       }
+      expect(section.match(/<details class="pmore">/g) ?? []).toHaveLength(3)
+      for (const gone of ["Deployed Engineer", "Quick Start", "US$999"]) {
+        expect(section).not.toContain(gone)
+      }
+      expect(section).not.toMatch(/\bboards\b/i)
       // Orphaned page: the section only links to the page's own form.
       expect([...section.matchAll(/href="([^"]+)"/g)].map((m) => m[1])).toEqual(["#lead", "#lead", "#lead"])
     })

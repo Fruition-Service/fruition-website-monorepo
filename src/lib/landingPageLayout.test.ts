@@ -115,7 +115,8 @@ describe("withLandingPageLayout", () => {
 describe("withFaq", () => {
   it.each(pages)("%s: has a proper FAQ in the site's split layout", async (page) => {
     const { html } = await import(`@/app/${page}/content`)
-    const questions = (html.match(/<details\b/g) ?? []).length
+    // Plain FAQ questions, not the package disclosures (<details class="pmore">).
+    const questions = (html.match(/<details(?!\s+class=)/g) ?? []).length
     // Every ad page answers at least four of the questions buyers ask before booking.
     expect(questions).toBeGreaterThanOrEqual(4)
     const out = withLandingPageLayout(html, shared, regionOf(page))
@@ -132,7 +133,7 @@ describe("withFaq", () => {
     expect(faq.slice(head, list)).not.toContain("<details")
     expect(faq.slice(list).match(/<details>/g)).toHaveLength(questions)
     expect(out).not.toContain("<details open")
-    expect(out.match(/<details\b/g)).toHaveLength(questions)
+    expect(out.match(/<details(?!\s+class=)/g)).toHaveLength(questions)
   })
 
   it("is idempotent and leaves pages without questions alone", () => {
