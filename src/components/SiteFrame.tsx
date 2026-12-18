@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation"
 import Breadcrumbs from "./Breadcrumbs"
-import SiteStickyCta from "./SiteStickyCta"
 import AskFruitLauncher from "./AskFruitLauncher"
 import { StickyCtaProvider } from "./sections/StickyCtaContext"
 import type { StickyCtaValue } from "./sections/StickyCtaContext"
@@ -12,10 +11,10 @@ import type { StickyCtaValue } from "./sections/StickyCtaContext"
  * own shell (shadcn sidebar), so we hide the external nav, footer, cookie
  * banner — and the marketing <main> wrapper — on those routes.
  *
- * The floating sticky CTA is rendered here, once, so every marketing page gets
- * it without opting in. Pages that want their own copy declare it with
- * <StickyCtaConfig>; <SiteStickyCta> merges that over the Site Settings
- * default and owns the remaining route exclusions.
+ * The floating bottom sticky CTA banner (<SiteStickyCta>) is switched off
+ * site-wide (18 Dec 2026): PostHog showed 43 clicks vs 462 dismissals in 60
+ * days and it hid screen space. The component is kept; render it here again
+ * to bring it back.
  *
  * The Implementation Calculator launcher is rendered here for the same reason, and inside the
  * same provider: it reads the sticky CTA bar's measured height from there so
@@ -36,8 +35,6 @@ export default function SiteFrame({
   header,
   footer,
   cookie,
-  stickyCtaHeading,
-  stickyCtaDefaults,
   children,
 }: {
   header: React.ReactNode
@@ -60,7 +57,6 @@ export default function SiteFrame({
       <main>{children}</main>
       {footer}
       {cookie}
-      <SiteStickyCta heading={stickyCtaHeading} defaults={stickyCtaDefaults} />
       <AskFruitLauncher />
     </StickyCtaProvider>
   )
