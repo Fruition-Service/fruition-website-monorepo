@@ -37,7 +37,7 @@ type Row = {
 const clean = (s?: string) => vercelStegaClean(s ?? "").replace(/\s+/g, " ").trim()
 const slug = (s: string) => clean(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
 
-/** "$2,500" / "US$2,500" -> USD 2500, "A$18,000" -> AUD 18000; bare "$" is USD (the packages are priced in USD). */
+/** "$2,500" / "US$2,500" -> USD 2500, "A$18,000" -> AUD 18000; bare "$" is USD (the packages are now written in AUD, "A$..."). */
 function parsePrice(raw?: string): { amount: number; code: "USD" | "AUD" } | null {
   const s = clean(raw)
   const amount = Number(s.replace(/[^0-9.]/g, ""))
@@ -72,9 +72,9 @@ export function buildFeedRows(page: VcPageData): Row[] {
     const price = usd(it.price)
     if (!name || !price) continue
     const monthly = /month/i.test(clean(it.unit))
-    const title = `monday.com ${name} implementation package${monthly ? " (monthly)" : ""}`
+    const title = `${name} implementation package${monthly ? " (monthly)" : ""}`
     const description = [
-      `Fixed-fee monday.com implementation package from Fruition Services, a monday.com Platinum Partner.`,
+      `Fixed-fee implementation package from Fruition Services, a monday.com Platinum Partner. Remote or on-site, on monday.com, Claude, OpenAI or your CRM.`,
       clean(it.meta) && `Scope: ${clean(it.meta)}.`,
       clean(it.best) && `Best for ${clean(it.best).replace(/\.$/, "")}.`,
       ...(it.bullets ?? []).map((b) => clean(b)).filter(Boolean).map((b) => (/[.!?]$/.test(b) ? b : `${b}.`)),
@@ -88,7 +88,7 @@ export function buildFeedRows(page: VcPageData): Row[] {
       title,
       description,
       url: `${PAGE_URL}#packages`,
-      image_url: image(`monday.com ${name} package`),
+      image_url: image(`${name} package`),
       price,
       product_category: "Business Services > Software Consulting > monday.com Implementation",
     })

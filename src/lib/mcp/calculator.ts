@@ -126,11 +126,11 @@ export function buildEstimate(platform: EstimatePlatform, users: number | undefi
     const t = teams ?? 1;
     const base = { platform, excludes: EXCLUDES };
     if (!users) {
-      return { ...base, package: "Pick by size: Training & Optimisation (1 team, up to 25 users), Lock-Step (1 to 2 teams, up to 50), Deployed Engineer (multiple teams, up to 250)", from_price: null, billing: "quoted", fits: "Team size not given.", assumptions: ["Send users and teams for a package match."] };
+      return { ...base, package: "Pick by size: Training & Optimisation (1 team, up to 25 users), Lock-Step (1 to 2 teams, up to 50), Monthly Support (multiple teams, up to 250)", from_price: null, billing: "quoted", fits: "Team size not given.", assumptions: ["Send users and teams for a package match."] };
     }
-    if (u <= 25 && t <= 1) return { ...base, package: "Training & Optimisation", from_price: "US$2,500", billing: "one-time", fits: "1 team, up to 25 users.", assumptions: [`${u} users, ${t} team.`] };
-    if (u <= 50 && t <= 2) return { ...base, package: "Lock-Step", from_price: "US$5,000", billing: "one-time", fits: "1 to 2 teams, up to 50 users.", assumptions: [`${u} users, ${t} teams.`] };
-    if (u <= 250) return { ...base, package: "Deployed Engineer", from_price: "US$2,500", billing: "monthly", fits: "Multiple teams, up to 250 users.", assumptions: [`${u} users, ${t} teams.`, "Monthly retainer, so total depends on how long it runs."] };
+    if (u <= 25 && t <= 1) return { ...base, package: "Training & Optimisation", from_price: "A$1,250", billing: "one-time", fits: "1 team, up to 25 users. 5 hours remote; on-site doubles the hours for A$2,500.", assumptions: [`${u} users, ${t} team.`] };
+    if (u <= 50 && t <= 2) return { ...base, package: "Lock-Step", from_price: "A$4,500", billing: "one-time", fits: "1 to 2 teams, up to 50 users. Remote; on-site doubles the hours for A$9,000.", assumptions: [`${u} users, ${t} teams.`] };
+    if (u <= 250) return { ...base, package: "Monthly Support", from_price: "A$550", billing: "monthly", fits: "Multiple teams, up to 250 users.", assumptions: [`${u} users, ${t} teams.`, "Monthly retainer, so total depends on how long it runs."] };
     return { ...base, package: "Enterprise rollout", from_price: null, billing: "quoted", fits: "250+ users or several departments.", assumptions: [`${u} users.`, "Quoted after a scoping call."] };
   }
   const from: Record<Exclude<EstimatePlatform, "monday.com">, string> = {

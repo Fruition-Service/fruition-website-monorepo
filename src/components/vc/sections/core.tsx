@@ -37,6 +37,17 @@ export function VcPriceCards({ s }: { s: VcPriceCardsData }) {
   return (
     <Sec tone={s.tone} pageSpecific={s.pageSpecific} anchor={s.anchor} cls={s.sectionClass} dataSec="pricing">
       <Head head={s.head} />
+      <div className="pkgs-wrap">
+      {s.deliveryToggle && (
+        <div className="pdel" role="group" aria-label="Delivery">
+          <span className="pdel-l">Delivery</span>
+          <input className="pdel-i" type="radio" name={`pdelivery-${s._key}`} id={`pdel-remote-${s._key}`} defaultChecked />
+          <label className="pdel-b" htmlFor={`pdel-remote-${s._key}`}>Remote</label>
+          <input className="pdel-i pdel-on" type="radio" name={`pdelivery-${s._key}`} id={`pdel-onsite-${s._key}`} />
+          <label className="pdel-b" htmlFor={`pdel-onsite-${s._key}`}>On-site</label>
+          {s.deliveryNote && <span className="pdel-n">{s.deliveryNote}</span>}
+        </div>
+      )}
       <div className={grid}>
         {(s.items ?? []).map((it, i) => {
           const pk = vercelStegaClean(it.cardClass ?? "")
@@ -57,7 +68,14 @@ export function VcPriceCards({ s }: { s: VcPriceCardsData }) {
                   {it.priceLabel && <span className="label">{it.priceLabel}</span>}
                   {it.price ? (
                     <b className="price">
-                      <Price value={it.price} />
+                      {it.priceOnsite ? (
+                        <>
+                          <span className="pv-r"><Price value={it.price} /></span>
+                          <span className="pv-s"><Price value={it.priceOnsite} /></span>
+                        </>
+                      ) : (
+                        <Price value={it.price} />
+                      )}
                       {it.unit && <span className="un">{it.unit}</span>}
                     </b>
                   ) : (
@@ -86,9 +104,25 @@ export function VcPriceCards({ s }: { s: VcPriceCardsData }) {
                   {it.linkLabel} <Arrow />
                 </TextLink>
               )}
+              {it.moreLabel && (
+                <details className="pmore">
+                  <summary>{it.moreLabel}</summary>
+                  <div className="pmore-b">
+                    {it.moreBody && <p>{it.moreBody}</p>}
+                    {!!it.moreBullets?.length && (
+                      <ul>
+                        {it.moreBullets.map((b, bi) => (
+                          <li key={bi}>{b}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </details>
+              )}
             </article>
           )
         })}
+      </div>
       </div>
       {!!s.notes?.length && (
         <div className="notes2">

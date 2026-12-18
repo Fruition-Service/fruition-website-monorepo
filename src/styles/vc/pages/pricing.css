@@ -952,3 +952,29 @@ html[data-exp-pricing-feature-tier="test"] .vc-p-pricing .table.pkm .th>div.us{b
 html[data-exp-pricing-feature-tier="test"] .vc-p-pricing .table.pkm .tr>div.us:not(.th>div){background:transparent}
 html[data-exp-pricing-feature-tier="test"] .vc-p-pricing .table.pkm .th>div:nth-child(2){background:var(--midnight);color:var(--on-dark)}
 html[data-exp-pricing-feature-tier="test"] .vc-p-pricing .table.pkm .tr:not(.th)>div:nth-child(2){background:color-mix(in srgb, var(--vc-accent) 5%, transparent)}
+
+/* Remote / On-site toggle and per-package dropdown (Josh Jebathilak video review, 17 Dec 2026).
+   Pure CSS: the On-site radio swaps .pv-r for .pv-s inside the cards. */
+.vc-p-pricing #packages .pdel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.vc-p-pricing #packages .pdel-l{font:400 12px/1.3 var(--mono);letter-spacing:.02em;text-transform:uppercase;color:var(--ink-3)}
+.vc-p-pricing #packages .pdel-i{position:absolute;opacity:0;pointer-events:none}
+.vc-p-pricing #packages .pdel-b{font-size:14px;font-weight:500;line-height:1;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:1px solid var(--line-2);border-radius:var(--pill);background:#fff;color:var(--ink-2);cursor:pointer}
+.vc-p-pricing #packages .pdel-i:checked+.pdel-b{background:var(--midnight);border-color:var(--midnight);color:var(--on-dark)}
+.vc-p-pricing #packages .pdel-i:focus-visible+.pdel-b{outline:2px solid var(--accent);outline-offset:3px}
+.vc-p-pricing #packages .pdel-n{font-size:14px;color:var(--ink-3)}
+.vc-p-pricing #packages .pv-s{display:none}
+.vc-p-pricing #packages .pkgs-wrap:has(.pdel-on:checked) .pv-r{display:none}
+.vc-p-pricing #packages .pkgs-wrap:has(.pdel-on:checked) .pv-s{display:inline}
+.vc-p-pricing #packages .pmore{margin-top:18px;border-top:1px solid var(--line);padding-top:6px}
+.vc-p-pricing #packages .pmore summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;font-size:15px;font-weight:600;color:var(--accent-press)}
+.vc-p-pricing #packages .pmore summary::-webkit-details-marker{display:none}
+.vc-p-pricing #packages .pmore summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.vc-p-pricing #packages .pmore[open] summary::after{transform:rotate(-135deg)}
+.vc-p-pricing #packages .pmore summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vc-p-pricing #packages .pmore-b{padding:6px 0 4px;font-size:15px;line-height:1.55;color:var(--ink-2)}
+.vc-p-pricing #packages .pmore-b p{margin:0 0 12px}
+.vc-p-pricing #packages .pmore-b ul{list-style:disc;margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.vc-p-pricing #packages .pk.feat .pmore{border-color:var(--on-dark-line)}
+.vc-p-pricing #packages .pk.feat .pmore summary{color:var(--on-dark)}
+.vc-p-pricing #packages .pk.feat .pmore-b{color:var(--on-dark-2)}
+.vc-p-pricing #packages .pk.feat .pdel-b:focus-visible{outline-color:var(--on-dark)}

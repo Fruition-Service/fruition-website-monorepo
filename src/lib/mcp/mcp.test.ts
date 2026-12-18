@@ -231,9 +231,9 @@ describe("booking", () => {
 describe("build_quote_estimate", () => {
   it("picks the monday.com tier by size and labels it an estimate", () => {
     const small: any = quoteEstimate({ platform: "monday.com", users: 20, teams: 1 });
-    expect(small.estimate.from_price).toBe("US$2,500");
+    expect(small.estimate.from_price).toBe("A$1,250");
     expect(small.disclaimer).toMatch(/not a binding quote/);
-    expect((quoteEstimate({ platform: "monday.com", users: 40, teams: 2 }) as any).estimate.from_price).toBe("US$5,000");
-    expect((quoteEstimate({ platform: "monday.com", users: 200, teams: 4 }) as any).estimate.package).toBe("Deployed Engineer");
+    expect((quoteEstimate({ platform: "monday.com", users: 40, teams: 2 }) as any).estimate.from_price).toBe("A$4,500");
+    expect((quoteEstimate({ platform: "monday.com", users: 200, teams: 4 }) as any).estimate.package).toBe("Monthly Support");
   });
 });

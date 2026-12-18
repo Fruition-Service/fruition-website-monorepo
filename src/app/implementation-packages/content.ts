@@ -30,8 +30,8 @@ export const PAGE_URL = `${SITE_URL}${PAGE_PATH}`
 
 export const SEO_TITLE = "Pricing: monday.com Implementation Packages & Services | Fruition"
 export const SEO_DESCRIPTION =
-  "Fruition pricing: monday.com implementation packages from $2,500, plus published starting prices for AI consulting, Atlassian, HubSpot, automation and integrations."
-export const DATE_MODIFIED = "2026-10-28"
+  "Fruition pricing: implementation packages from A$1,250, plus published starting prices for AI consulting, Atlassian, HubSpot, automation and integrations."
+export const DATE_MODIFIED = "2026-12-17"
 
 export const PHONE_DISPLAY = "+61 483 955 931"
 export const PHONE_HREF = "tel:+61483955931"
@@ -40,15 +40,17 @@ export const PHONE_HREF = "tel:+61483955931"
 /*  Packages: the single source for every price on the page            */
 /* ------------------------------------------------------------------ */
 
-export type PackageId = "training" | "lockstep" | "deployed"
+export type PackageId = "training" | "lockstep" | "support"
 
 export interface ImplementationPackage {
   id: PackageId
   tag: string
   name: string
   team: string
-  /** USD at the US team rate. Not shown on the cards; used by the hero, FAQs and JSON-LD. */
-  basePriceUsd: number
+  /** AUD, the currency the packages are set in (Josh's 17 Dec 2026 review). The site currency kit converts it per market. */
+  basePriceAud: number
+  /** AUD with on-site delivery (double the hours); one-time packages only. */
+  onsitePriceAud?: number
   cadence: "one-time" | "per month"
   bestFor: string
   highlights: string[]
@@ -64,64 +66,66 @@ export const PACKAGES: ImplementationPackage[] = [
     tag: "Reset and train",
     name: "Training & Optimisation",
     team: "1 team · up to 25 users",
-    basePriceUsd: 2500,
+    basePriceAud: 1250,
+    onsitePriceAud: 2500,
     cadence: "one-time",
-    bestFor: "teams already on monday.com whose boards, automations or adoption need fixing.",
+    bestFor: "teams whose workflows, automations or adoption need a reset, on the tools you already run.",
     highlights: [
-      "Up to 5 boards reviewed and cleaned up",
-      "Up to 10 automations optimised",
-      "2 training sessions",
+      "5 hours of hands-on help, one block or split",
+      "A discovery session plus a team masterclass",
+      "Your existing automations and dashboards tuned up",
     ],
     ctaLabel: "Get started",
     offerDescription:
-      "One-time, 1 team up to 25 users: up to 5 boards reviewed, up to 10 automations optimised, 2 training sessions and a handover guide.",
-    offerServiceName: "monday.com Training & Optimisation",
+      "One-time, 1 team up to 25 users: 5 hours with a consultant, remote or on-site (double the hours), covering a discovery session, up to 5 processes reviewed, up to 10 automations tuned, 2 training sessions and a handover guide.",
+    offerServiceName: "Training & Optimisation",
   },
   {
     id: "lockstep",
     tag: "We build and deploy together",
     name: "Lock-Step",
     team: "1-2 teams · up to 50 users",
-    basePriceUsd: 5000,
+    basePriceAud: 4500,
+    onsitePriceAud: 9000,
     cadence: "one-time",
-    bestFor: "new rollouts and rebuilds of the workflows your business runs on.",
+    bestFor: "new rollouts and rebuilds of the department workflows your business runs on.",
     highlights: [
-      "1-2 workflows mapped and built",
-      "Up to 8 boards + 2 dashboards",
-      "Up to 15 automations + 1 integration",
+      "1-2 department workflows mapped and built",
+      "Up to 8 processes built, 2 live dashboards",
+      "Up to 15 automations plus 1 integration",
     ],
     ctaLabel: "Get quote",
     offerDescription:
-      "We build and deploy together. One-time, 1-2 teams up to 50 users: 1-2 workflows, up to 8 boards and 2 dashboards, up to 15 automations, 1 integration, 3 training sessions and 30 days of go-live support.",
-    offerServiceName: "monday.com Lock-Step implementation",
+      "We build and deploy together. One-time, 1-2 teams up to 50 users: 1-2 workflows, up to 8 processes and 2 dashboards, up to 15 automations, 1 integration, 3 training sessions and 30 days of go-live support.",
+    offerServiceName: "Lock-Step implementation",
   },
   {
-    id: "deployed",
+    id: "support",
     tag: "Ongoing, embedded",
-    name: "Deployed Engineer",
+    name: "Monthly Support",
     team: "Multiple teams · up to 250 users",
-    basePriceUsd: 6500,
+    basePriceAud: 550,
     cadence: "per month",
     bestFor:
-      "organisations whose processes keep changing and want monday.com expertise on the team.",
+      "organisations whose processes keep changing and want an expert on call, without hiring one.",
     highlights: [
-      "1 named forward deployed engineer",
-      "Change requests in 2 business days",
-      "Monthly roadmap review",
+      "A named consultant on your account",
+      "Change requests back in 2 business days",
+      "A roadmap review every month",
     ],
     ctaLabel: "Get your options",
     offerDescription:
-      "Monthly, multiple teams up to 250 users: a named forward deployed engineer for ongoing builds, automations and integrations, change requests within 2 business days and monthly roadmap reviews.",
-    offerServiceName: "monday.com Deployed Engineer",
+      "Monthly, multiple teams up to 250 users: a named forward deployed consultant for ongoing builds, automations and integrations, change requests within 2 business days and monthly roadmap reviews.",
+    offerServiceName: "Monthly Support",
   },
 ]
 
-/** "$2,500" in USD, the crawler-visible default and the JSON-LD figure. */
-export function usd(n: number): string {
-  return `$${n.toLocaleString("en-US")}`
+/** "A$1,250": every package figure is AUD, the crawler-visible default and the JSON-LD figure. */
+export function packageAud(n: number): string {
+  return `A$${n.toLocaleString("en-US")}`
 }
 
-const [TRAINING, LOCKSTEP, DEPLOYED] = PACKAGES
+const [TRAINING, LOCKSTEP, SUPPORT] = PACKAGES
 
 /** One row of the comparison table. `null` renders as "Not included". */
 export interface CompareRow {
@@ -132,9 +136,9 @@ export interface CompareRow {
 export const COMPARE_ROWS: CompareRow[] = [
   { label: "Team size", cells: ["1 team, up to 25 users", "1-2 teams, up to 50 users", "Multiple teams, up to 250 users"] },
   { label: "Best for", cells: ["Existing accounts that need a reset", "New rollouts and core rebuilds, built and deployed together", "Continuous change and scale"] },
-  { label: "Process mapping", cells: ["Review of current boards and workflows", "1-2 workflows mapped end to end", "Every new workflow, as needed"] },
+  { label: "Process mapping", cells: ["Review of current workflows", "1-2 workflows mapped end to end", "Every new workflow, as needed"] },
   { label: "Solution design", cells: ["Written recommendations", "✓ Signed off before build", "✓ For each new build"] },
-  { label: "Boards and dashboards", cells: ["Up to 5 boards cleaned up", "Up to 8 boards + 2 dashboards built", "New boards and dashboards each month"] },
+  { label: "Processes and dashboards", cells: ["Up to 5 processes cleaned up", "Up to 8 processes + 2 dashboards built", "New processes and dashboards each month"] },
   { label: "Automations", cells: ["Up to 10 optimised", "Up to 15 built", "✓ Ongoing"] },
   { label: "Integrations and data migration", cells: [null, "1 integration + 1 data import", "✓ Ongoing"] },
   { label: "Working sessions", cells: ["1 discovery session", "4 build sessions with your team", "Weekly check-in"] },
@@ -245,12 +249,12 @@ export function groupFrom(g: ServiceGroup): number {
 export const OVERVIEW = {
   eyebrow: "Pricing at a glance",
   heading: "What Fruition costs, by service",
-  lead: "Starting prices for every service line. monday.com packages are priced in USD; everything else is quoted in AUD, with local pricing in each region.",
-  mondayTitle: "monday.com implementation",
+  lead: "Starting prices for every service line. Every package and service is priced in AUD and shown in your currency, with local pricing in each region.",
+  mondayTitle: "Implementation packages",
   mondayNote: "Three fixed-scope packages",
   groupNote: "Fixed-fee initial phase",
   licencesTitle: "Software licences",
-  licencesNote: "monday.com, Atlassian and HubSpot licences bought through Fruition",
+  licencesNote: "Software licences bought through Fruition",
   licencesPrice: "Quoted per vendor",
   from: "From",
   view: "See prices",
@@ -294,7 +298,7 @@ export const HERO = {
   h1Accent: "published up front",
   h1After: ", fixed before work starts.",
   /** Answer-first summary: the WebPage speakable selector points at it. */
-  answer: `Three monday.com packages from ${usd(TRAINING.basePriceUsd)} one-time, ${usd(LOCKSTEP.basePriceUsd)} one-time and ${usd(DEPLOYED.basePriceUsd)} per month, and a fixed-fee first phase for every AI, Atlassian, HubSpot and automation project.`,
+  answer: `Three implementation packages from ${packageAud(TRAINING.basePriceAud)} one-time, ${packageAud(LOCKSTEP.basePriceAud)} one-time and ${packageAud(SUPPORT.basePriceAud)} per month, and a fixed-fee first phase for every AI, Atlassian, HubSpot and automation project.`,
   /** No longer shown in the hero (Nikki's 3 Nov 2026 review cut it to one sentence); kept for Studio. */
   lead: "Every engagement is priced per phase and agreed in writing before anything is built. Pick a package, or start with a free 30-minute system audit and we'll recommend one.",
   /** Short proof points under the credentials, one line on desktop. */
@@ -345,7 +349,7 @@ export const AT_A_GLANCE: Array<[string, string]> = [
   ["Other partnerships", "Atlassian partner · OpenAI partner · Anthropic Claude partner"],
   ["Recognition", "2026 Rising Star awards · Finalist, 2026 Australian AI Awards · NSW Government ICT Services Scheme (SCM0020, Advanced)"],
   ["Clients", "900+ small and mid-sized organisations"],
-  ["Implementation packages", PACKAGES.map((p) => `${p.name} (from ${usd(p.basePriceUsd)} ${p.cadence})`).join(" · ")],
+  ["Implementation packages", PACKAGES.map((p) => `${p.name} (from ${packageAud(p.basePriceAud)} ${p.cadence})`).join(" · ")],
   ["Other services", SERVICE_PRICES.map((g) => `${g.eyebrow} (from ${aud(groupFrom(g))})`).join(" · ")],
   ["monday.com products", "Work Management, monday CRM, monday Service, monday dev, monday AI and Vibe apps"],
   ["Regions", "Australia & NZ, South-East Asia, India & UAE, UK & Europe, US & Canada"],
@@ -353,15 +357,15 @@ export const AT_A_GLANCE: Array<[string, string]> = [
 ]
 
 export const PACKAGES_INTRO = {
-  eyebrow: "monday.com implementation pricing",
-  heading: "monday.com implementation packages, sized to your team",
-  lead: "Choose by team size and what you need done. Every package starts with your workflows, not a template, and every price is fixed before work starts.",
+  eyebrow: "Implementation pricing",
+  heading: "Implementation packages, sized to your team",
+  lead: "Three ways to work with us, sized by team and priced per engagement. Remote or on-site, on monday.com, Claude, OpenAI or your CRM: pick the one that fits and your exact fee is confirmed in writing before we start.",
   enterprise: "More than 250 users or several departments? We scope enterprise rollouts separately.",
   enterpriseCta: "Get quote",
-  compareHeading: "What's included in each monday.com implementation package",
+  compareHeading: "What's included in each implementation package",
   compareToggle: "See what's included",
   footnote:
-    "One package is purchased per monday.com product. monday.com licences are paid separately to monday.com.",
+    "One package is purchased per product. Software licences are paid separately to the provider.",
 }
 
 export const CTA = {
@@ -376,13 +380,13 @@ export const CTA = {
 export const METHOD = {
   eyebrow: "Our implementation method",
   heading: "How a Fruition monday.com implementation runs",
-  lead: "The same five stages sit behind every package. Training & Optimisation compresses them; Lock-Step and Deployed Engineer run each one in full.",
+  lead: "The same five stages sit behind every package. Training & Optimisation compresses them; Lock-Step and Monthly Support run each one in full.",
   steps: [
     { title: "Discovery and process analysis", body: "We map team structures, current tools and the steps people actually follow, then agree the future process with the people who run it." },
-    { title: "Configuration and customisation", body: "Boards, columns, views, dashboards, forms and permissions built to the agreed design, using monday.com's native features first." },
+    { title: "Configuration and customisation", body: "Workflows, dashboards, forms and permissions built to the agreed design, using the platform's native features first." },
     { title: "Data migration and integration", body: "Data moved from spreadsheets or legacy tools, and integrations set up to systems such as Xero, HubSpot, Salesforce, Outlook, Slack or Jira." },
     { title: "Training and onboarding", body: "Role-based training for end users, champions and admins, with documentation written for your workflows rather than generic guides." },
-    { title: "Go-live and ongoing support", body: "A supported go-live, adoption checks and a clear path to a Deployed Engineer or ad-hoc help as your processes change." },
+    { title: "Go-live and ongoing support", body: "A supported go-live, adoption checks and a clear path to Monthly Support or ad-hoc help as your processes change." },
   ],
 }
 
@@ -431,8 +435,8 @@ export const FAQ_INTRO = {
 
 export const FAQS: Array<{ q: string; a: string }> = [
   {
-    q: "How much does a monday.com implementation cost?",
-    a: `A monday.com implementation with Fruition costs from ${usd(TRAINING.basePriceUsd)} one-time for Training & Optimisation (1 team, up to 25 users), from ${usd(LOCKSTEP.basePriceUsd)} one-time for a Lock-Step build (1-2 teams, up to 50 users), or from ${usd(DEPLOYED.basePriceUsd)} per month for a Deployed Engineer (multiple teams, up to 250 users). Prices are in USD at the US team rate and fixed before work starts. monday.com licences are paid separately.`,
+    q: "How much does an implementation cost?",
+    a: `An implementation with Fruition costs from ${packageAud(TRAINING.basePriceAud)} one-time for Training & Optimisation (1 team, up to 25 users), from ${packageAud(LOCKSTEP.basePriceAud)} one-time for a Lock-Step build (1-2 teams, up to 50 users), or from ${packageAud(SUPPORT.basePriceAud)} per month for Monthly Support (multiple teams, up to 250 users). On-site doubles the hours on the one-time packages. Prices are set in AUD, shown in your currency, and fixed before work starts. Software licences are paid separately.`,
   },
   {
     q: "How much do Fruition's AI, Atlassian, HubSpot and integration services cost?",
@@ -440,7 +444,7 @@ export const FAQS: Array<{ q: string; a: string }> = [
   },
   {
     q: "How long does a monday.com implementation take?",
-    a: "Training & Optimisation is typically completed in 1-2 weeks. A Lock-Step implementation of one or two workflows typically takes 3-6 weeks from discovery to go-live, followed by 30 days of go-live support. A Deployed Engineer works with you month to month, with change requests handled within 2 business days.",
+    a: "Training & Optimisation is typically completed in 1-2 weeks. A Lock-Step implementation of one or two workflows typically takes 3-6 weeks from discovery to go-live, followed by 30 days of go-live support. Monthly Support works with you month to month, with change requests handled within 2 business days.",
   },
   {
     q: "What are the steps in a monday.com implementation?",
@@ -448,31 +452,31 @@ export const FAQS: Array<{ q: string; a: string }> = [
   },
   {
     q: "Which monday.com implementation package should I choose?",
-    a: "Choose Training & Optimisation if you already use monday.com and need boards, automations and adoption fixed for one team. Choose Lock-Step if you are rolling out monday.com or rebuilding a core workflow for up to 50 users. Choose Deployed Engineer if several teams need ongoing builds, integrations and change requests.",
+    a: "Choose Training & Optimisation if you already have your tools in place and need workflows, automations and adoption fixed for one team. Choose Lock-Step if you are rolling out a platform or rebuilding a core workflow for up to 50 users. Choose Monthly Support if several teams need ongoing builds, integrations and change requests.",
   },
   {
-    q: `What is included in the ${usd(LOCKSTEP.basePriceUsd)} Lock-Step package?`,
-    a: "Lock-Step includes mapping of 1-2 workflows, a signed-off solution design, up to 8 boards and 2 dashboards, up to 15 automations, 1 integration and 1 data import, 4 build sessions with your team, 3 training sessions, handover and admin documentation, and 30 days of go-live support.",
+    q: `What is included in the ${packageAud(LOCKSTEP.basePriceAud)} Lock-Step package?`,
+    a: "Lock-Step includes mapping of 1-2 workflows, a signed-off solution design, up to 8 processes and 2 dashboards, up to 15 automations, 1 integration and 1 data import, 4 build sessions with your team, 3 training sessions, handover and admin documentation, and 30 days of go-live support.",
   },
   {
-    q: "How does Deployed Engineer pricing work?",
-    a: `Deployed Engineer starts at ${usd(DEPLOYED.basePriceUsd)} per month and gives you a named Fruition engineer for ongoing monday.com builds, automations, integrations and admin support. Change requests are handled within 2 business days, with a weekly check-in and a monthly roadmap review. Pricing scales with the number of teams and users supported.`,
+    q: "How does Monthly Support pricing work?",
+    a: `Monthly Support starts at ${packageAud(SUPPORT.basePriceAud)} per month and gives you a named Fruition consultant for ongoing builds, automations, integrations and admin support. Change requests are handled within 2 business days, with a monthly roadmap review. Pricing scales with the number of teams and users supported.`,
   },
   {
-    q: "Do implementation prices include monday.com licences?",
-    a: "No. Fruition's implementation pricing covers consulting, configuration, integrations and training. monday.com seat licences are purchased separately from monday.com, and we can advise on the right plan (Basic, Standard, Pro or Enterprise) during your free system audit.",
+    q: "Do implementation prices include software licences?",
+    a: "No. Fruition's implementation pricing covers consulting, configuration, integrations and training. Software licences are purchased separately from the provider, and we can advise on the right plan during your free system audit.",
   },
   {
     q: "Are data migration and integrations included?",
-    a: "Lock-Step includes 1 integration and 1 data import, for example from spreadsheets or a legacy CRM. Deployed Engineer includes integrations and migrations on an ongoing basis. Larger migrations, such as moving from Salesforce or HubSpot to monday CRM, are scoped and quoted separately.",
+    a: "Lock-Step includes 1 integration and 1 data import, for example from spreadsheets or a legacy CRM. Monthly Support includes integrations and migrations on an ongoing basis. Larger migrations, such as moving from Salesforce or HubSpot to monday CRM, are scoped and quoted separately.",
   },
   {
     q: "What if we have more than 250 users or several departments?",
-    a: "Rollouts above 250 users, or across several departments and monday.com products, are scoped as an enterprise implementation. We combine a Lock-Step build per department with a Deployed Engineer for ongoing change, and quote it after a free system audit.",
+    a: "Rollouts above 250 users, or across several departments and products, are scoped as an enterprise implementation. We combine a Lock-Step build per department with Monthly Support for ongoing change, and quote it after a free system audit.",
   },
   {
     q: "Do monday.com implementation prices differ by region?",
-    a: "Yes. Prices on this page are in USD at the US team rate. Fruition has local rates for Australia & NZ, South-East Asia, India & UAE and UK & Europe, delivered by consultants in your time zone.",
+    a: "Yes. Prices on this page are set in AUD and shown in your currency. Fruition has local rates for Australia & NZ, South-East Asia, India & UAE and UK & Europe, delivered by consultants in your time zone.",
   },
   {
     q: "Is Fruition a certified monday.com partner?",
@@ -606,11 +610,11 @@ export function buildJsonLd(c: PageContent = DEFAULT_CONTENT) {
               p.cadence === "per month"
                 ? {
                     "@type": "UnitPriceSpecification",
-                    price: p.basePriceUsd,
-                    priceCurrency: "USD",
+                    price: p.basePriceAud,
+                    priceCurrency: "AUD",
                     referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
                   }
-                : { "@type": "PriceSpecification", minPrice: p.basePriceUsd, priceCurrency: "USD" },
+                : { "@type": "PriceSpecification", minPrice: p.basePriceAud, priceCurrency: "AUD" },
             itemOffered: { "@type": "Service", name: p.offerServiceName },
           })),
         },
