@@ -7,6 +7,7 @@ import { pageProduct } from "@/lib/bookingProducts"
 import BookingCallOptions from "@/components/BookingCallOptions"
 import { FALLBACK_BOOKING_URL } from "@/lib/regionBooking"
 import { zoneAbbr } from "@/lib/meetingTime"
+import { isFreeMail, WORK_EMAIL_MESSAGE } from "@/lib/freeMail"
 import { useEffect, useMemo, useRef, useState } from "react"
 import type { ChangeEvent, CSSProperties, ReactNode } from "react"
 import { useOfficeStrap } from "@/components/OfficeStrapProvider"
@@ -793,7 +794,15 @@ export function BookingCard({ duration, askTeamSize, calendlyUrl, forceRegion, t
    * simply won't submit.
    */
   const emailValue = (f.email ?? "").trim()
-  const emailError = emailValue && !EMAIL_RE.test(emailValue) ? "Enter a valid email, like you@company.com" : undefined
+  // Personal mailboxes are refused by /api/scheduling/lead as well; saying so
+  // here keeps the visitor on the form instead of a silent fallback.
+  const emailError = !emailValue
+    ? undefined
+    : !EMAIL_RE.test(emailValue)
+      ? "Enter a valid email, like you@company.com"
+      : isFreeMail(emailValue)
+        ? WORK_EMAIL_MESSAGE
+        : undefined
   const missing = !f.name?.trim()
     ? "Add your name to continue"
     : !emailValue

@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { trackLead } from "@/lib/leadTracking"
+import { isFreeMail, WORK_EMAIL_MESSAGE } from "@/lib/freeMail"
 import { stashThankYouMessage, THANK_YOU_PATH } from "@/lib/thankYou"
 
 export interface LeadFormField {
@@ -72,9 +73,15 @@ export default function LeadForm({
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    const fd = new FormData(e.currentTarget)
+    // Same rule /api/leads applies; checked here so the message shows at once.
+    if (isFreeMail(String(fd.get("email") ?? ""))) {
+      setStatus("error")
+      setError(WORK_EMAIL_MESSAGE)
+      return
+    }
     setStatus("sending")
     setError("")
-    const fd = new FormData(e.currentTarget)
     const extra: Record<string, string> = {}
     for (const f of fields) {
       const key = f.name || f.label

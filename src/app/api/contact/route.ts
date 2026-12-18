@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { submitContact } from "@/lib/contactSubmit"
+import { isFreeMail, WORK_EMAIL_MESSAGE } from "@/lib/freeMail"
 
 export const runtime = "nodejs"
 export const maxDuration = 30
@@ -58,6 +59,9 @@ export async function POST(req: Request) {
   if (!firstName) return NextResponse.json({ ok: false, error: "First name is required." }, { status: 400 })
   if (!EMAIL_RE.test(email)) {
     return NextResponse.json({ ok: false, error: "A valid email is required." }, { status: 400 })
+  }
+  if (isFreeMail(email)) {
+    return NextResponse.json({ ok: false, error: WORK_EMAIL_MESSAGE }, { status: 400 })
   }
   if (!message) return NextResponse.json({ ok: false, error: "A message is required." }, { status: 400 })
 

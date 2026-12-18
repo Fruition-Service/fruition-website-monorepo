@@ -1,4 +1,4 @@
-import { classifyLead, type EnquiryCategory } from "@/lib/leadClassify"
+import { classifyLead } from "@/lib/leadClassify"
 import { changeColumnValues, createItem, createUpdate, findItemByColumnValue, moveItemToGroup, moveItemToGroupTop } from "@/lib/mondayClient"
 import { consultantByMondayUserId } from "@/lib/consultants"
 import { formatMeetingTime } from "@/lib/meetingTime"
@@ -6,10 +6,12 @@ import { formatMeetingTime } from "@/lib/meetingTime"
 /**
  * Shared lead-notification sinks used by the intake forms.
  *
- * Every submission is first screened by an LLM classifier (leadClassify):
- * vendor pitches and other non-leads land on the Website Enquiries board
- * instead of a CRM, grouped by category with the classifier's reason. The
- * classifier fails open — when it errors, the submission is treated as a lead.
+ * Every form submission is first screened by an LLM classifier (leadClassify):
+ * sales pitches (people selling to, partnering with or job-seeking at
+ * Fruition) still land on the ILE board, but with Status SPAM in the
+ * Unqualified group, so ile-regional-linker never copies them to a regional
+ * CRM. The classifier fails open: when it errors, the submission is a lead.
+ * The booking flow (pushSchedulerLead) is not screened.
  *
  * monday.com is the primary sink: leads land as structured items on Fruition
  * CRM (ILE) — the Inbound Lead Engine board, counterpart to Fruition CRM
@@ -157,30 +159,12 @@ export const CALENDLY_DIRECT_SOURCE = "calendly"
 
 
 /**
- * Website Enquiries board (5030270944) — where non-lead submissions land,
- * grouped by classifier category. Same lead-shaped column ids as the CRMs so
- * a misclassified enquiry moves back to a CRM cleanly.
+ * Where classifier pitches land on ILE. The board has no Spam group; the team
+ * files SPAM items under Unqualified, and creating straight into it also keeps
+ * clear of the legacy automation that resets Status to "New Lead" on items
+ * created in New Leads (see ILE_BOOKING_GROUP).
  */
-const ENQUIRIES_BOARD: LeadBoard = {
-  boardId: 5030270944,
-  groupId: "group_mm5qewhh",
-  cols: {
-    email: "lead_email",
-    contactName: "text3",
-    phone: "lead_phone",
-    company: "company_name",
-    utmSource: "short_textqfwxowxd",
-    creationDate: "mirror4",
-    notes: "long_text66rcx0qu",
-  },
-}
-
-const ENQUIRY_GROUPS: Record<Exclude<EnquiryCategory, "lead">, { groupId: string; label: string }> = {
-  vendor_pitch: { groupId: "group_mm5q3z6d", label: "Vendor Pitch" },
-  spam: { groupId: "group_mm5q36a1", label: "Spam / Fake" },
-  job_application: { groupId: "group_mm5qewhh", label: "Job Application" },
-  other: { groupId: "group_mm5qewhh", label: "Other" },
-}
+export const ILE_SPAM_GROUP = "new_group25042__1"
 
 /**
  * Regional desks. Each region maps to the consultant who owns its leads, the
@@ -660,7 +644,7 @@ export async function promoteLeadToBooked(
  * The screening that `pushToMonday` does is right for an open contact form,
  * where most non-leads arrive. It is the wrong trade here: someone who picked a
  * slot and is being handed to a calendar has already shown booking intent, and
- * a false "vendor_pitch" on that path files a real meeting where nobody looks.
+ * a false "pitch" on that path files a real meeting where nobody looks.
  * A stray junk row in the CRM is cheap; a lost booking is not. The honeypot in
  * the route still stops naive bots before this is reached.
  *
@@ -676,36 +660,31 @@ export async function pushSchedulerLead(p: LeadPayload): Promise<string | null> 
 }
 
 export async function pushToMonday(p: LeadPayload): Promise<string | null> {
-  // Screen first: vendor pitches / spam / other non-leads go to the Website
-  // Enquiries board, not a CRM. Fails open to "lead".
+  // Screen first: a sales pitch is still recorded on ILE, but as SPAM in the
+  // Unqualified group rather than a New Lead. Fails open to "lead".
   const verdict = await classifyLead(p)
   if (verdict.category !== "lead") {
-    const dest = ENQUIRY_GROUPS[verdict.category]
-    const enquiryId = await pushToBoard(
-      p,
-      { ...ENQUIRIES_BOARD, groupId: dest.groupId },
-      `enquiries:${verdict.category}`,
-    )
-    if (enquiryId) {
+    const spamId = await pushToBoard(p, { ...ILE_BOARD, groupId: ILE_SPAM_GROUP }, `ILE:${verdict.category}`, "SPAM")
+    if (spamId) {
       try {
-        await changeColumnValues(ENQUIRIES_BOARD.boardId, enquiryId, {
-          enquiry_type: { label: dest.label },
-          ai_reason: verdict.reason,
-        })
+        await createUpdate(
+          spamId,
+          `Marked SPAM by the website lead classifier (${verdict.category}): ${verdict.reason}\n` +
+            "If this is a real enquiry, set Status to New Lead and move it to New Leads.",
+        )
       } catch (err) {
-        console.warn("[leads] enquiry labeling failed:", errMsg(err))
+        console.warn("[leads] spam note failed:", errMsg(err))
       }
-      return enquiryId
+      return spamId
     }
-    // Enquiries board unreachable — fall through to the lead path so the
-    // submission still lands somewhere visible.
-    console.warn("[leads] enquiries push failed, falling back to lead path")
+    // Could not write it as SPAM; fall through so it still lands somewhere visible.
+    console.warn("[leads] spam push failed, falling back to lead path")
   }
 
   const viaIle = await pushToBoard(p, ILE_BOARD, "ILE")
   if (viaIle) return viaIle
 
-  // ILE board unreachable — land the lead on the fallback intake board.
+  // ILE board unreachable: land the lead on the fallback intake board.
   const fallback = fallbackBoard()
   if (!fallback) return null
   return pushToBoard(p, fallback, "fallback")
