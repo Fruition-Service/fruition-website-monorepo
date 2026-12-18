@@ -978,3 +978,10 @@ html[data-exp-pricing-feature-tier="test"] .vc-p-pricing .table.pkm .tr:not(.th)
 .vc-p-pricing #packages .pk.feat .pmore summary{color:var(--on-dark)}
 .vc-p-pricing #packages .pk.feat .pmore-b{color:var(--on-dark-2)}
 .vc-p-pricing #packages .pk.feat .pdel-b:focus-visible{outline-color:var(--on-dark)}
+
+/* Dead space fix (monday 2939586371): cards stretch to the tallest one, and the CTA has margin-top:auto,
+   so opening one dropdown pushed the other cards' button and dropdown away from their content.
+   While any dropdown is open the cards size to their own content, so each dropdown sits directly
+   under its card's button. Closed, cards stay equal height with aligned buttons. */
+.vc-p-pricing #packages .grid3:has(.pmore[open]){align-items:start}
+.vc-p-pricing #packages .grid3:has(.pmore[open]) .pk .btn{margin-top:0}
