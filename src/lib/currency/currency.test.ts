@@ -1,4 +1,4 @@
-import { describe, expect, it, beforeEach } from "vitest"
+import { describe, expect, it, beforeEach, vi } from "vitest"
 import { createCurrencyKit, currency } from "./kit"
 import { mountCurrency } from "./dom"
 import { copySegments, currencyScript, pageHasPrice, withCurrencyFooter } from "./inline"
@@ -122,6 +122,41 @@ describe("DOM converter", () => {
     document.body.innerHTML = `<p id="a">From US$2,500</p>`
     mountCurrency(window, currency, { pageDefault: "AUD" })
     expect(document.getElementById("a")!.textContent).toBe("From NZ$4,600")
+  })
+  describe("first-visit detection", () => {
+    const flush = () => new Promise((r) => setTimeout(r, 0))
+    const stub = (body: unknown | null) =>
+      Object.defineProperty(window, "fetch", {
+        configurable: true,
+        writable: true,
+        value: vi.fn(() => (body === null ? Promise.reject(new Error("offline")) : Promise.resolve({ ok: true, json: () => Promise.resolve(body) }))),
+      })
+
+    it("shows GBP for a UK visitor and remembers it", async () => {
+      stub({ region: "UK", country: "GB" })
+      const c = mountCurrency(window, currency, { detect: true })
+      await flush()
+      expect(c.get()).toEqual({ code: "GBP", source: "geo" })
+      expect(JSON.parse(localStorage.getItem("fruition-currency")!).code).toBe("GBP")
+    })
+
+    it("does not remember the USD fallback when the lookup fails", async () => {
+      stub(null)
+      // A zone the kit cannot place, so the test does not depend on the machine's time zone.
+      vi.spyOn(Intl, "DateTimeFormat").mockReturnValue({ resolvedOptions: () => ({ timeZone: "Pacific/Fiji" }) } as unknown as Intl.DateTimeFormat)
+      mountCurrency(window, currency, { detect: true })
+      await flush()
+      expect(localStorage.getItem("fruition-currency")).toBeNull()
+      vi.restoreAllMocks()
+    })
+
+    it("looks again when the stored detection predates v2", async () => {
+      localStorage.setItem("fruition-currency", JSON.stringify({ code: "USD", source: "geo", at: Date.now() }))
+      stub({ region: "UK", country: "GB" })
+      const c = mountCurrency(window, currency, { detect: true })
+      await flush()
+      expect(c.get()?.code).toBe("GBP")
+    })
   })
 })
 

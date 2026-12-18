@@ -3,7 +3,9 @@
 Every price on the site shows in one display currency, picked per visitor.
 
 - **Detection:** first visit asks `/api/visitor-region` for the Cloudflare country (falls back to the
-  browser time zone, then USD). AUD, USD, GBP, EUR, SGD, NZD, INR, AED, CAD.
+  browser time zone, then USD). AUD, USD, GBP, EUR, SGD, NZD, INR, AED, CAD. A detection is stored
+  for 1 day, and only when it found a country or time zone: a failed lookup shows USD for that view
+  but is not remembered.
 - **Switcher:** the site footer (`src/components/currency/CurrencySwitcher.tsx`, styles in
   `src/styles/vc/chrome.css` `.vcf .cur`), designed in Claude Design ("Footer currency switcher").
   The choice is stored in `localStorage["fruition-currency"]` and wins everywhere.
