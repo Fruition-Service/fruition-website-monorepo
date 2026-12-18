@@ -49,7 +49,9 @@ export interface MountOptions {
 export function mountCurrency(win: Window, kit: CurrencyKit, opts: MountOptions): CurrencyController {
   const STORAGE_KEY = "fruition-currency"
   const EVENT = "fruition:currency"
-  const GEO_TTL = 30 * 24 * 3600 * 1000
+  const GEO_TTL = 24 * 3600 * 1000
+  // Detections stored before v2 could be the USD fallback from a failed lookup: look again once.
+  const GEO_VERSION = 2
   const doc = win.document
   let listeners: Array<(s: CurrencyState) => void> = []
   let state: CurrencyState | null = null
@@ -61,7 +63,7 @@ export function mountCurrency(win: Window, kit: CurrencyKit, opts: MountOptions)
   const SKIP_TAGS: Record<string, boolean> = { SCRIPT: true, STYLE: true, NOSCRIPT: true, TEXTAREA: true, INPUT: true, SELECT: true, OPTION: true, CODE: true, PRE: true, TEMPLATE: true }
   const QUICK = /\d/
 
-  function read(): { code: CurrencyCode; source: "user" | "geo"; at: number } | null {
+  function read(): { code: CurrencyCode; source: "user" | "geo"; at: number; v?: number } | null {
     try {
       const raw = win.localStorage.getItem(STORAGE_KEY)
       if (!raw) return null
@@ -71,7 +73,7 @@ export function mountCurrency(win: Window, kit: CurrencyKit, opts: MountOptions)
     return null
   }
   function write(code: CurrencyCode, source: "user" | "geo") {
-    try { win.localStorage.setItem(STORAGE_KEY, JSON.stringify({ code: code, source: source, at: Date.now() })) } catch { /* storage blocked */ }
+    try { win.localStorage.setItem(STORAGE_KEY, JSON.stringify({ code: code, source: source, at: Date.now(), v: GEO_VERSION })) } catch { /* storage blocked */ }
   }
 
   function apply(next: CurrencyState) {
@@ -184,8 +186,11 @@ export function mountCurrency(win: Window, kit: CurrencyKit, opts: MountOptions)
     const done = function (country: string | null) {
       const cur = read()
       if (cur && cur.source === "user") return
-      const code = kit.forCountry(country) || fromTz || kit.FALLBACK
-      write(code, "geo")
+      const found = kit.forCountry(country) || fromTz
+      const code = found || kit.FALLBACK
+      // Only remember a real signal. A failed lookup or an unplaceable visitor shows the
+      // fallback for this page view but is not stored, so the next visit detects again.
+      if (found) write(code, "geo")
       apply({ code: code, source: "geo" })
     }
     try {
@@ -201,9 +206,9 @@ export function mountCurrency(win: Window, kit: CurrencyKit, opts: MountOptions)
   const saved = read()
   if (saved && saved.source === "user") state = { code: saved.code, source: "user" }
   else if (opts.pageDefault && kit.isCode(opts.pageDefault)) state = { code: opts.pageDefault, source: "page" }
-  else if (saved) state = { code: saved.code, source: "geo" }
+  else if (saved && saved.v === GEO_VERSION) state = { code: saved.code, source: "geo" }
   if (state) apply(state)
-  if (opts.detect && (!saved || (saved.source === "geo" && Date.now() - (saved.at || 0) > GEO_TTL))) detect()
+  if (opts.detect && (!saved || (saved.source === "geo" && (saved.v !== GEO_VERSION || Date.now() - (saved.at || 0) > GEO_TTL)))) detect()
   else if (!state) apply({ code: kit.FALLBACK, source: "geo" })
 
   if (opts.defer) {
