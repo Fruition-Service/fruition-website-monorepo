@@ -5,7 +5,7 @@ import { html } from "./content"
 // with GTM, the lead-form wiring and the booking calendar added at serve time.
 // Prerendered at build, refreshed in the background. See src/lib/landingPage.ts.
 export const dynamic = "force-static"
-export const revalidate = 60
+export const revalidate = 86400
 
 export function GET() {
   return landingPageResponse(html, { source: "adwords-lp-uk-claude-consulting", region: "UK" })

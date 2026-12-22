@@ -178,7 +178,16 @@ export const viewport: Viewport = {
 // NOTE: this only governs cache entries written from here on. Existing 1-year
 // entries must be cleared once with a Cloudflare "Purge Everything" AFTER this
 // ships; thereafter the site stays fresh on its own.
-export const revalidate = 60
+//
+// Raised from 60 to 86400 (Dec 2026). At 60 s every visited page re-rendered
+// once a minute and re-ran all its Sanity queries, which used up the Sanity
+// project's monthly API CDN request quota (alert 22 Dec 2026). Freshness no
+// longer depends on this timer: a Sanity publish revalidates every page and
+// bumps the edge content version (src/app/api/webhooks/sanity/route.ts), the
+// HubSpot blog sync and portal publishes revalidate their own paths, and a
+// deploy changes BUILD_ID, which starts both the ISR cache and fruition-edge's
+// cache fresh. The daily timer is only a safety net.
+export const revalidate = 86400
 
 export async function generateMetadata(): Promise<Metadata> {
   const [s, ogImage] = await Promise.all([getSiteSettings(), defaultOgImage()])
