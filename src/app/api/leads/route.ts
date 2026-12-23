@@ -19,6 +19,9 @@ interface LeadRequest extends LeadPayload {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+/** Forms that may take a personal email: not enquiries, just a result sent back. */
+const FREE_MAIL_OK_SOURCES = new Set(["ai-readiness-blueprint"])
+
 export async function POST(req: Request) {
   let p: LeadRequest
   try {
@@ -40,8 +43,9 @@ export async function POST(req: Request) {
   if (!EMAIL_RE.test(email)) {
     return NextResponse.json({ ok: false, error: "A valid email is required." }, { status: 400 })
   }
-  // Ad landing pages ask for a work email; their form script blocks free mail too.
-  if (p.source?.startsWith("adwords-lp-") && isFreeMail(email)) {
+  // Every enquiry form asks for a work email and checks it before submit too.
+  // The readiness quiz only emails a blueprint back, so it stays open to anyone.
+  if (!FREE_MAIL_OK_SOURCES.has(p.source ?? "") && isFreeMail(email)) {
     return NextResponse.json({ ok: false, error: WORK_EMAIL_MESSAGE }, { status: 400 })
   }
 

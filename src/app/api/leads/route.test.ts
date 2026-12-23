@@ -32,8 +32,15 @@ describe("POST /api/leads work-email rule", () => {
     expect(pushToMonday).toHaveBeenCalledWith(expect.objectContaining({ company: "acme.co.uk" }))
   })
 
-  it("leaves other forms free to use personal email", async () => {
+  it("rejects free mailboxes from the contact form too", async () => {
     const res = await post({ name: "A", email: "a@gmail.com", source: "contact-us" })
+    expect(res.status).toBe(400)
+    expect(await res.json()).toMatchObject({ ok: false, error: "Please use your work email address." })
+    expect(pushToMonday).not.toHaveBeenCalled()
+  })
+
+  it("leaves the readiness quiz open to personal email", async () => {
+    const res = await post({ name: "A", email: "a@gmail.com", source: "ai-readiness-blueprint" })
     expect(res.status).toBe(200)
   })
 })
