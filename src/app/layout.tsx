@@ -384,20 +384,6 @@ export default async function RootLayout({
         url: BASE,
         publisher: { "@id": `${BASE}/#organization` },
       },
-      // One named Service alongside the OfferCatalog above: the catalog lists
-      // what we sell, this gives the flagship practice its own typed node with
-      // a provider link and the markets it is actually delivered in.
-      {
-        "@type": "Service",
-        "@id": `${BASE}/#service-monday-consulting`,
-        name: "monday.com consulting and implementation",
-        serviceType: "monday.com consulting and implementation",
-        url: `${BASE}/monday-partner-australia`,
-        description:
-          "Discovery, solution design, build, data migration, go-live and enablement on monday.com and monday CRM, delivered as fixed-fee phases by a monday.com Platinum Partner.",
-        provider: { "@id": `${BASE}/#organization` },
-        areaServed,
-      },
     ],
   }
 
